@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/noto-sans-arabic';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.9853 0.002856 84.56);
+  --foreground: oklch(0.2086 0.00194 106.6);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2086 0.00194 106.6);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2086 0.00194 106.6);
+  --primary: oklch(0.2086 0.00194 106.6);
+  --primary-foreground: oklch(0.9853 0.002856 84.56);
+  --secondary: oklch(0.9523 0.007 88.64);
+  --secondary-foreground: oklch(0.2086 0.00194 106.6);
+  --muted: oklch(0.9523 0.007 88.64);
+  --muted-foreground: oklch(0.4728 0.009452 106.8);
+  --accent: oklch(0.9344 0.009906 87.47);
+  --accent-foreground: oklch(0.2086 0.00194 106.6);
+  --destructive: oklch(0.5771 0.2152 27.33);
+  --border: oklch(0.9188 0.008342 91.49);
+  --input: oklch(0.8916 0.0113 89.73);
+  --ring: oklch(0.5109 0.08606 186.4);
+
+  --brand: oklch(0.5109 0.08606 186.4);
+  --brand-foreground: oklch(1 0 0);
+
+  /* Charts: teal (brand), amber, indigo, rose, lime. */
+  --chart-1: oklch(0.5109 0.08606 186.4);
+  --chart-2: oklch(0.5553 0.1455 49);
+  --chart-3: oklch(0.5106 0.2301 277);
+  --chart-4: oklch(0.5246 0.199 3.958);
+  --chart-5: oklch(0.6482 0.1754 131.7);
+
+  --sidebar: oklch(0.9523 0.007 88.64);
+  --sidebar-foreground: oklch(0.2086 0.00194 106.6);
+  --sidebar-primary: oklch(0.5109 0.08606 186.4);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.9344 0.009906 87.47);
+  --sidebar-accent-foreground: oklch(0.2086 0.00194 106.6);
+  --sidebar-border: oklch(0.9188 0.008342 91.49);
+  --sidebar-ring: oklch(0.5109 0.08606 186.4);
+}
+
+.dark {
+  --background: oklch(0.1626 0.001654 197);
+  --foreground: oklch(0.9548 0.005429 95.1);
+  --card: oklch(0.1976 0.003694 164.6);
+  --card-foreground: oklch(0.9548 0.005429 95.1);
+  --popover: oklch(0.2152 0.003619 164.7);
+  --popover-foreground: oklch(0.9548 0.005429 95.1);
+  --primary: oklch(0.9548 0.005429 95.1);
+  --primary-foreground: oklch(0.1626 0.001654 197);
+  --secondary: oklch(0.2239 0.003584 164.7);
+  --secondary-foreground: oklch(0.9548 0.005429 95.1);
+  --muted: oklch(0.2239 0.003584 164.7);
+  --muted-foreground: oklch(0.7164 0.01138 106.7);
+  --accent: oklch(0.2485 0.004799 174);
+  --accent-foreground: oklch(0.9548 0.005429 95.1);
+  --destructive: oklch(0.7106 0.1661 22.22);
+  --border: oklch(0.2689 0.005667 156.8);
+  --input: oklch(0.3164 0.006563 164.6);
+  --ring: oklch(0.8549 0.1251 181.1);
+
+  --brand: oklch(0.8549 0.1251 181.1);
+  --brand-foreground: oklch(0.2396 0.03826 180.6);
+
+  --chart-1: oklch(0.8549 0.1251 181.1);
+  --chart-2: oklch(0.8369 0.1644 84.43);
+  --chart-3: oklch(0.6801 0.1583 276.9);
+  --chart-4: oklch(0.7253 0.1752 349.8);
+  --chart-5: oklch(0.8493 0.2073 128.8);
+
+  --sidebar: oklch(0.1976 0.003694 164.6);
+  --sidebar-foreground: oklch(0.9548 0.005429 95.1);
+  --sidebar-primary: oklch(0.8549 0.1251 181.1);
+  --sidebar-primary-foreground: oklch(0.2396 0.03826 180.6);
+  --sidebar-accent: oklch(0.2485 0.004799 174);
+  --sidebar-accent-foreground: oklch(0.9548 0.005429 95.1);
+  --sidebar-border: oklch(0.2689 0.005667 156.8);
+  --sidebar-ring: oklch(0.8549 0.1251 181.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: 'Noto Sans Arabic Variable', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth motion-reduce:scroll-auto;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.6;
+  }
+
+  /* Arabic: its own typeface, more line height, and no letter-spacing (it breaks joined letters). */
+  :lang(ar) body {
+    @apply font-arabic;
+    font-feature-settings: normal;
+    line-height: 1.85;
+  }
+  :lang(ar) :is(h1, h2, h3) {
+    line-height: 1.35;
+    letter-spacing: 0 !important;
+  }
+  ::selection {
+    @apply bg-brand text-brand-foreground;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+
+  /* Arabic: keep the Arabic face, drop uppercase and tracking. */
+  :lang(ar) & {
+    font-family: var(--font-arabic);
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+
+@utility portrait-mask {
+  mask-image: linear-gradient(to bottom, #000 68%, transparent);
+}
