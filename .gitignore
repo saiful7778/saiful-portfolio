@@ -217,11 +217,6 @@ storybook-static
 # ============================================================
 graphify-out/
 
-# ============================================================
-# Agent tooling (vendored skills/plugins)
-# ============================================================
-.opencode/
-
 # Inlang / Paraglide compile cache (messages/ is the source)
 project.inlang/cache/
 
