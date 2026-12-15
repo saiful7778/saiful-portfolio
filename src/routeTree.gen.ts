@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PublicLayoutRouteImport } from './routes/_publicLayout'
+import { Route as SiteDotwebmanifestRouteImport } from './routes/site[.]webmanifest'
 import { Route as PublicLayoutIndexRouteImport } from './routes/_publicLayout/index'
 import { Route as PublicLayoutAboutRouteImport } from './routes/_publicLayout/about'
 import { Route as PublicLayoutContactRouteImport } from './routes/_publicLayout/contact'
@@ -19,6 +20,11 @@ import { Route as PublicLayoutWorkRouteImport } from './routes/_publicLayout/wor
 
 const PublicLayoutRoute = PublicLayoutRouteImport.update({
   id: '/_publicLayout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteDotwebmanifestRoute = SiteDotwebmanifestRouteImport.update({
+  id: '/site.webmanifest',
+  path: '/site.webmanifest',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicLayoutIndexRoute = PublicLayoutIndexRouteImport.update({
@@ -54,6 +60,7 @@ const PublicLayoutWorkRoute = PublicLayoutWorkRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicLayoutIndexRoute
+  '/site.webmanifest': typeof SiteDotwebmanifestRoute
   '/about': typeof PublicLayoutAboutRoute
   '/contact': typeof PublicLayoutContactRoute
   '/services': typeof PublicLayoutServicesRoute
@@ -61,6 +68,7 @@ export interface FileRoutesByFullPath {
   '/work': typeof PublicLayoutWorkRoute
 }
 export interface FileRoutesByTo {
+  '/site.webmanifest': typeof SiteDotwebmanifestRoute
   '/about': typeof PublicLayoutAboutRoute
   '/contact': typeof PublicLayoutContactRoute
   '/services': typeof PublicLayoutServicesRoute
@@ -71,6 +79,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_publicLayout': typeof PublicLayoutRouteWithChildren
+  '/site.webmanifest': typeof SiteDotwebmanifestRoute
   '/_publicLayout/about': typeof PublicLayoutAboutRoute
   '/_publicLayout/contact': typeof PublicLayoutContactRoute
   '/_publicLayout/services': typeof PublicLayoutServicesRoute
@@ -80,12 +89,27 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact' | '/services' | '/stack' | '/work'
+  fullPaths:
+    | '/'
+    | '/site.webmanifest'
+    | '/about'
+    | '/contact'
+    | '/services'
+    | '/stack'
+    | '/work'
   fileRoutesByTo: FileRoutesByTo
-  to: '/about' | '/contact' | '/services' | '/stack' | '/work' | '/'
+  to:
+    | '/site.webmanifest'
+    | '/about'
+    | '/contact'
+    | '/services'
+    | '/stack'
+    | '/work'
+    | '/'
   id:
     | '__root__'
     | '/_publicLayout'
+    | '/site.webmanifest'
     | '/_publicLayout/about'
     | '/_publicLayout/contact'
     | '/_publicLayout/services'
@@ -96,6 +120,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   PublicLayoutRoute: typeof PublicLayoutRouteWithChildren
+  SiteDotwebmanifestRoute: typeof SiteDotwebmanifestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -105,6 +130,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof PublicLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/site.webmanifest': {
+      id: '/site.webmanifest'
+      path: '/site.webmanifest'
+      fullPath: '/site.webmanifest'
+      preLoaderRoute: typeof SiteDotwebmanifestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_publicLayout/': {
@@ -176,6 +208,7 @@ const PublicLayoutRouteWithChildren = PublicLayoutRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   PublicLayoutRoute: PublicLayoutRouteWithChildren,
+  SiteDotwebmanifestRoute: SiteDotwebmanifestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
