@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saiful-portfolio",
+  "compatibility_date": "2026-11-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "src/server.ts",
+  "observability": {
+    "enabled": true,
+  },
+  "workers_dev": true,
+  "upload_source_maps": true,
+  "vars": {
+    "ENVIRONMENT": "development",
+    "VITE_ENVIRONMENT": "development",
+  },
+  "env": {
+    "production": {
+      "vars": {
+        "ENVIRONMENT": "production",
+        "VITE_ENVIRONMENT": "production",
+      },
+    },
+  },
+}
