@@ -1,0 +1,84 @@
+import * as msg from "#paraglide/messages";
+import { Link } from "@tanstack/react-router";
+
+import { GithubIcon } from "#/assets/icons/github-icon";
+import { LinkedinIcon } from "#/assets/icons/linkedin-icon";
+import { TextAnimate } from "#/components/ui/text-animate";
+import { GITHUB_URL, LINKEDIN_URL } from "#/constant";
+
+const year = new Date().getFullYear();
+
+const social = [
+  { label: "GitHub", href: GITHUB_URL, Icon: GithubIcon },
+  { label: "LinkedIn", href: LINKEDIN_URL, Icon: LinkedinIcon },
+] as const;
+
+export function Footer() {
+  const nav = [
+    { to: "/", label: msg.nav_home() },
+    { to: "/work", label: msg.nav_work() },
+    { to: "/services", label: msg.nav_services() },
+    { to: "/about", label: msg.nav_about() },
+    { to: "/stack", label: msg.nav_stack() },
+    { to: "/contact", label: msg.nav_contact() },
+  ] as const;
+
+  return (
+    <footer className="mt-12 border-t border-border">
+      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr]">
+        <div>
+          <TextAnimate
+            by="word"
+            animation="blurIn"
+            once
+            className="text-base font-semibold tracking-tight"
+          >
+            {msg.name()}
+          </TextAnimate>
+          <p className="mt-2 max-w-xs text-sm text-muted-foreground">
+            {`${msg.role()}. ${msg.footer_blurb()}`}
+          </p>
+
+          <ul className="mt-6 flex items-center gap-2">
+            {social.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  aria-label={label}
+                  className="flex size-10 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                >
+                  <Icon className="size-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="eyebrow mb-4">{msg.footer_pages()}</p>
+          <ul className="space-y-2.5">
+            {nav.map((n) => (
+              <li key={n.to}>
+                <Link
+                  to={n.to}
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-border">
+        <div className="wrap flex flex-wrap items-center justify-between gap-2 py-6 text-[13px] text-muted-foreground">
+          <p>{`© ${year} ${msg.name()}`}</p>
+          <p>{msg.footer_built_with()}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
