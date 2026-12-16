@@ -3,17 +3,23 @@ import { Link } from "@tanstack/react-router";
 
 import { GithubIcon } from "#/assets/icons/github-icon";
 import { LinkedinIcon } from "#/assets/icons/linkedin-icon";
+import { XIcon } from "#/assets/icons/x-icon";
 import { TextAnimate } from "#/components/ui/text-animate";
-import { GITHUB_URL, LINKEDIN_URL } from "#/constant";
-
-const year = new Date().getFullYear();
+import { GITHUB_URL, LINKEDIN_URL, X_URL } from "#/constant";
+import { currentLocale } from "#/lib/i18n";
+import { formatDateTz } from "#/utils/formatDate";
 
 const social = [
   { label: "GitHub", href: GITHUB_URL, Icon: GithubIcon },
   { label: "LinkedIn", href: LINKEDIN_URL, Icon: LinkedinIcon },
+  { label: "X", href: X_URL, Icon: XIcon },
 ] as const;
 
 export function Footer() {
+  const year = formatDateTz(__BUILD_TIME__, "yyyy", undefined, {
+    locale: currentLocale(),
+  });
+
   const nav = [
     { to: "/", label: msg.nav_home() },
     { to: "/work", label: msg.nav_work() },

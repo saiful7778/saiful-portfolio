@@ -15,7 +15,7 @@ function applyTheme(theme: Theme) {
 }
 
 // Applies the stored theme before paint; generated from applyTheme so the two cannot drift.
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"&&t!=="system")t="system";(${applyTheme})(t)}catch(e){}})();`;
+export const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"&&t!=="system")t="system";(${applyTheme})(t)}catch(e){}})();`;
 
 type ThemeProviderProps = { children: ReactNode };
 
@@ -50,11 +50,6 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   return (
     <ThemeContext value={{ theme, setTheme: saveTheme }}>
-      <script
-        suppressHydrationWarning
-        // eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml
-        dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}
-      />
       {children}
     </ThemeContext>
   );
