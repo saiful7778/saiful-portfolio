@@ -8,6 +8,8 @@ type ImageInput =
       type?: string;
     };
 
+export type JsonLd = Record<string, unknown>;
+
 export interface Metadata {
   title?: string | { default?: string; template?: string; absolute?: string };
   description?: string;
@@ -22,6 +24,8 @@ export interface Metadata {
   themeColorLight?: string;
   themeColorDark?: string;
   manifest?: string | false;
+  scripts?: Array<Record<string, any>>;
+  jsonLd?: JsonLd | Array<JsonLd>;
   openGraph?: {
     title?: string;
     description?: string;
@@ -36,6 +40,7 @@ export interface Metadata {
     card?: "summary" | "summary_large_image";
     title?: string;
     description?: string;
+    url?: string;
     site?: string;
     creator?: string;
     images?: ImageInput | Array<ImageInput> | false;
@@ -45,6 +50,7 @@ export interface Metadata {
 export type Head = {
   meta: Array<Record<string, any>>;
   links: Array<Record<string, any>>;
+  scripts: Array<Record<string, any>>;
 };
 
 type DiscoveredImage = {
@@ -61,14 +67,46 @@ export interface Discovered {
   twitterImage: DiscoveredImage | null;
 }
 
+/**
+ * Locale publishing model. Omit it for a single-language site; a config with
+ * one locale behaves the same (canonical and `og:locale`, no alternates).
+ */
 export interface LocaleConfig {
+  /** Every locale the site publishes. More than one enables hreflang + alternates. */
   locales: ReadonlyArray<string>;
-  current: () => string;
-  ogLocale: (locale: string) => string;
-  /** Canonical path (unlocalized, e.g. "/about") -> localized path for locale. */
-  pathFor: (path: string, locale: string) => string;
-  baseLocale: string;
+  /** Locale served without a prefix and used for x-default. Defaults to the first. */
+  baseLocale?: string;
+  /** Locale of the current request. Defaults to `baseLocale`. */
+  currentLocale?: string;
+  /** Canonical path (unlocalized, e.g. "/about") -> localized path. Defaults to identity. */
+  pathFor?: (path: string, locale: string) => string;
+  /** Locale -> Open Graph locale (e.g. "en" -> "en_US"). Defaults to identity. */
+  ogLocale?: (locale: string) => string;
 }
+
+type LocaleResolver = {
+  all: ReadonlyArray<string>;
+  base: string;
+  current: string;
+  /** More than one locale: emit hreflang and `og:locale:alternate`. */
+  multi: boolean;
+  pathFor: (path: string, locale: string) => string;
+  ogLocale: (locale: string) => string;
+};
+
+const resolveLocale = (locale?: LocaleConfig): LocaleResolver | undefined => {
+  const fallback = locale?.locales[0];
+  if (!locale || !fallback) return undefined;
+  const base = locale.baseLocale ?? fallback;
+  return {
+    all: locale.locales,
+    base,
+    current: locale.currentLocale ?? base,
+    multi: locale.locales.length > 1,
+    pathFor: locale.pathFor ?? ((path) => path),
+    ogLocale: locale.ogLocale ?? ((l) => l),
+  };
+};
 
 export interface CreateMetadataOptions {
   /** Site-wide defaults. metadataBase is required. May be a function so locale-dependent values resolve per call. */
@@ -83,12 +121,19 @@ export interface CreateMetadataOptions {
 const first = <T>(v: T | Array<T> | undefined | false): T | undefined =>
   !v ? undefined : Array.isArray(v) ? v[0] : v;
 const norm = (i?: ImageInput) => (typeof i === "string" ? { url: i } : i);
+// Escape chars that could close the <script> tag or break out of it.
+const serializeJsonLd = (data: JsonLd) =>
+  JSON.stringify(data).replace(
+    /[<>&\u2028\u2029]/g,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`
+  );
 
 export const mergeHead = (
   ...heads: Array<Partial<Head> | undefined>
 ): Head => ({
   meta: heads.flatMap((h) => h?.meta ?? []),
   links: heads.flatMap((h) => h?.links ?? []),
+  scripts: heads.flatMap((h) => h?.scripts ?? []),
 });
 
 export function createMetadata({
@@ -104,13 +149,18 @@ export function createMetadata({
     if (!t) return undefined;
     if (typeof t === "string") return isGlobal ? t : applyTemplate(tpl, t);
     if (t.absolute) return t.absolute;
-    return t.default;
+    return t.default && !isGlobal ? applyTemplate(tpl, t.default) : t.default;
   }
 
   const applyTemplate = (tpl: string | undefined, text: string) =>
     tpl ? tpl.split("%s").join(text) : text;
 
-  function build(m: Metadata, isGlobal: boolean, tpl?: string): Head {
+  function build(
+    m: Metadata,
+    isGlobal: boolean,
+    tpl?: string,
+    lc = resolveLocale(locale)
+  ): Head {
     const base = String(m.metadataBase ?? resolveDefaults().metadataBase);
     const abs = (u: string) => {
       try {
@@ -121,6 +171,7 @@ export function createMetadata({
     };
     const meta: Array<Record<string, any>> = [];
     const links: Array<Record<string, any>> = [];
+    const scripts: Array<Record<string, any>> = [];
     const name = (k: string, v?: string) =>
       v && meta.push({ name: k, content: v });
     const prop = (k: string, v?: string | number) =>
@@ -158,28 +209,28 @@ export function createMetadata({
           : `${m.robots.index === false ? "noindex" : "index"}, ${m.robots.follow === false ? "nofollow" : "follow"}`
       );
 
-    const current = locale?.current();
+    // Pages opt in to canonical via alternates.canonical; the root must not set one, or it conflicts with theirs.
     const canonicalPath = m.alternates?.canonical;
-    const localizedCanonical =
-      canonicalPath && locale && current
-        ? locale.pathFor(canonicalPath, current)
+    const canonicalHref =
+      canonicalPath && lc
+        ? lc.pathFor(canonicalPath, lc.current)
         : canonicalPath;
-    if (localizedCanonical)
-      links.push({ rel: "canonical", href: abs(localizedCanonical) });
+    if (canonicalHref)
+      links.push({ rel: "canonical", href: abs(canonicalHref) });
 
-    // Emit hreflang alternates when a canonical path is known (per-page) or for the global root.
-    if (canonicalPath && locale) {
-      for (const l of locale.locales) {
+    // hreflang only means something when the site publishes several locales.
+    if (canonicalPath && lc?.multi) {
+      for (const l of lc.all) {
         links.push({
           rel: "alternate",
           hrefLang: l,
-          href: abs(locale.pathFor(canonicalPath, l)),
+          href: abs(lc.pathFor(canonicalPath, l)),
         });
       }
       links.push({
         rel: "alternate",
         hrefLang: "x-default",
-        href: abs(locale.pathFor(canonicalPath, locale.baseLocale)),
+        href: abs(lc.pathFor(canonicalPath, lc.base)),
       });
     }
     if (m.alternates?.languages) {
@@ -200,22 +251,15 @@ export function createMetadata({
     prop("og:description", ogDesc);
     prop("og:type", og.type);
     prop("og:site_name", og.siteName);
-    const localeAware = Boolean(
-      locale && current && (isGlobal || canonicalPath)
-    );
-    const ogLocale =
-      og.locale ?? (localeAware ? locale!.ogLocale(current!) : undefined);
-    prop("og:locale", ogLocale);
+    prop("og:locale", og.locale ?? (lc ? lc.ogLocale(lc.current) : undefined));
     const alt =
       og.alternateLocale ??
-      (localeAware
-        ? locale!.locales
-            .filter((l) => l !== current)
-            .map((l) => locale!.ogLocale(l))
+      (lc?.multi
+        ? lc.all.filter((l) => l !== lc.current).map((l) => lc.ogLocale(l))
         : undefined);
     for (const a of Array.isArray(alt) ? alt : alt ? [alt] : [])
       prop("og:locale:alternate", a);
-    const ogUrl = og.url ?? localizedCanonical;
+    const ogUrl = og.url ?? canonicalHref;
     if (ogUrl) prop("og:url", abs(ogUrl));
     if (ogImg) {
       prop("og:image", abs(ogImg.url));
@@ -240,11 +284,20 @@ export function createMetadata({
     name("twitter:description", tw.description ?? ogDesc);
     name("twitter:site", tw.site);
     name("twitter:creator", tw.creator);
+    name("twitter:url", tw.url);
     if (twImg) {
       name("twitter:image", abs(twImg.url));
       name("twitter:image:alt", twImg.alt);
     }
-    return { meta, links };
+
+    for (const s of m.scripts ?? []) scripts.push(s);
+    for (const data of m.jsonLd ? [m.jsonLd].flat() : [])
+      scripts.push({
+        type: "application/ld+json",
+        children: serializeJsonLd(data),
+      });
+
+    return { meta, links, scripts };
   }
 
   const merge = (a: Metadata, b: Metadata): Metadata => ({
@@ -253,6 +306,7 @@ export function createMetadata({
     alternates: { ...a.alternates, ...b.alternates },
     openGraph: { ...a.openGraph, ...b.openGraph },
     twitter: { ...a.twitter, ...b.twitter },
+    scripts: [...(a.scripts ?? []), ...(b.scripts ?? [])],
   });
 
   /** Root route. Applies defaults + files discovered in this app's public/. */
@@ -260,7 +314,7 @@ export function createMetadata({
     const d = resolveDefaults();
     const m = merge(d, config);
     const tpl = typeof d.title === "object" ? d.title.template : undefined;
-    const head = build(m, true, tpl);
+    const head = build(m, true, tpl, resolveLocale(locale));
     head.meta.unshift(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" }
@@ -275,13 +329,16 @@ export function createMetadata({
   function pageMetadata(config: Metadata, extra?: Partial<Head>): Head {
     const d = resolveDefaults();
     const tpl = typeof d.title === "object" ? d.title.template : undefined;
-    return mergeHead(build(config, false, tpl), extra);
+    return mergeHead(build(config, false, tpl, resolveLocale(locale)), extra);
   }
 
   /** Bind a different title template to a group of pages. */
   function createPageMetadata(opts: { titleTemplate: string }) {
     return (config: Metadata, extra?: Partial<Head>): Head =>
-      mergeHead(build(config, false, opts.titleTemplate), extra);
+      mergeHead(
+        build(config, false, opts.titleTemplate, resolveLocale(locale)),
+        extra
+      );
   }
 
   return { globalMetadata, pageMetadata, createPageMetadata };
