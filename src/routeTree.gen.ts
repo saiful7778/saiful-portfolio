@@ -10,21 +10,52 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PublicLayoutRouteImport } from './routes/_publicLayout'
+import { Route as HumansDottxtRouteImport } from './routes/humans[.]txt'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SiteDotwebmanifestRouteImport } from './routes/site[.]webmanifest'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PublicLayoutIndexRouteImport } from './routes/_publicLayout/index'
 import { Route as PublicLayoutAboutRouteImport } from './routes/_publicLayout/about'
 import { Route as PublicLayoutContactRouteImport } from './routes/_publicLayout/contact'
 import { Route as PublicLayoutServicesRouteImport } from './routes/_publicLayout/services'
 import { Route as PublicLayoutStackRouteImport } from './routes/_publicLayout/stack'
-import { Route as PublicLayoutWorkRouteImport } from './routes/_publicLayout/work'
+import { Route as PublicLayoutWorkIndexRouteImport } from './routes/_publicLayout/work/index'
+import { Route as PublicLayoutWorkWordSlugRouteImport } from './routes/_publicLayout/work/$wordSlug'
 
 const PublicLayoutRoute = PublicLayoutRouteImport.update({
   id: '/_publicLayout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HumansDottxtRoute = HumansDottxtRouteImport.update({
+  id: '/humans.txt',
+  path: '/humans.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SiteDotwebmanifestRoute = SiteDotwebmanifestRouteImport.update({
   id: '/site.webmanifest',
   path: '/site.webmanifest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicLayoutIndexRoute = PublicLayoutIndexRouteImport.update({
@@ -52,75 +83,122 @@ const PublicLayoutStackRoute = PublicLayoutStackRouteImport.update({
   path: '/stack',
   getParentRoute: () => PublicLayoutRoute,
 } as any)
-const PublicLayoutWorkRoute = PublicLayoutWorkRouteImport.update({
-  id: '/work',
-  path: '/work',
+const PublicLayoutWorkIndexRoute = PublicLayoutWorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
   getParentRoute: () => PublicLayoutRoute,
 } as any)
+const PublicLayoutWorkWordSlugRoute =
+  PublicLayoutWorkWordSlugRouteImport.update({
+    id: '/work/$wordSlug',
+    path: '/work/$wordSlug',
+    getParentRoute: () => PublicLayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicLayoutIndexRoute
+  '/humans.txt': typeof HumansDottxtRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/site.webmanifest': typeof SiteDotwebmanifestRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/about': typeof PublicLayoutAboutRoute
   '/contact': typeof PublicLayoutContactRoute
   '/services': typeof PublicLayoutServicesRoute
   '/stack': typeof PublicLayoutStackRoute
-  '/work': typeof PublicLayoutWorkRoute
+  '/work/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
+  '/work/': typeof PublicLayoutWorkIndexRoute
 }
 export interface FileRoutesByTo {
+  '/humans.txt': typeof HumansDottxtRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/site.webmanifest': typeof SiteDotwebmanifestRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/about': typeof PublicLayoutAboutRoute
   '/contact': typeof PublicLayoutContactRoute
   '/services': typeof PublicLayoutServicesRoute
   '/stack': typeof PublicLayoutStackRoute
-  '/work': typeof PublicLayoutWorkRoute
   '/': typeof PublicLayoutIndexRoute
+  '/work/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
+  '/work': typeof PublicLayoutWorkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_publicLayout': typeof PublicLayoutRouteWithChildren
+  '/humans.txt': typeof HumansDottxtRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/site.webmanifest': typeof SiteDotwebmanifestRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_publicLayout/about': typeof PublicLayoutAboutRoute
   '/_publicLayout/contact': typeof PublicLayoutContactRoute
   '/_publicLayout/services': typeof PublicLayoutServicesRoute
   '/_publicLayout/stack': typeof PublicLayoutStackRoute
-  '/_publicLayout/work': typeof PublicLayoutWorkRoute
   '/_publicLayout/': typeof PublicLayoutIndexRoute
+  '/_publicLayout/work/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
+  '/_publicLayout/work/': typeof PublicLayoutWorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/humans.txt'
+    | '/llms-full.txt'
+    | '/llms.txt'
+    | '/robots.txt'
     | '/site.webmanifest'
+    | '/sitemap.xml'
     | '/about'
     | '/contact'
     | '/services'
     | '/stack'
-    | '/work'
+    | '/work/$wordSlug'
+    | '/work/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/humans.txt'
+    | '/llms-full.txt'
+    | '/llms.txt'
+    | '/robots.txt'
     | '/site.webmanifest'
+    | '/sitemap.xml'
     | '/about'
     | '/contact'
     | '/services'
     | '/stack'
-    | '/work'
     | '/'
+    | '/work/$wordSlug'
+    | '/work'
   id:
     | '__root__'
     | '/_publicLayout'
+    | '/humans.txt'
+    | '/llms-full.txt'
+    | '/llms.txt'
+    | '/robots.txt'
     | '/site.webmanifest'
+    | '/sitemap.xml'
     | '/_publicLayout/about'
     | '/_publicLayout/contact'
     | '/_publicLayout/services'
     | '/_publicLayout/stack'
-    | '/_publicLayout/work'
     | '/_publicLayout/'
+    | '/_publicLayout/work/$wordSlug'
+    | '/_publicLayout/work/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   PublicLayoutRoute: typeof PublicLayoutRouteWithChildren
+  HumansDottxtRoute: typeof HumansDottxtRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SiteDotwebmanifestRoute: typeof SiteDotwebmanifestRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -132,11 +210,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/humans.txt': {
+      id: '/humans.txt'
+      path: '/humans.txt'
+      fullPath: '/humans.txt'
+      preLoaderRoute: typeof HumansDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/site.webmanifest': {
       id: '/site.webmanifest'
       path: '/site.webmanifest'
       fullPath: '/site.webmanifest'
       preLoaderRoute: typeof SiteDotwebmanifestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_publicLayout/': {
@@ -174,11 +287,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicLayoutStackRouteImport
       parentRoute: typeof PublicLayoutRoute
     }
-    '/_publicLayout/work': {
-      id: '/_publicLayout/work'
+    '/_publicLayout/work/': {
+      id: '/_publicLayout/work/'
       path: '/work'
-      fullPath: '/work'
-      preLoaderRoute: typeof PublicLayoutWorkRouteImport
+      fullPath: '/work/'
+      preLoaderRoute: typeof PublicLayoutWorkIndexRouteImport
+      parentRoute: typeof PublicLayoutRoute
+    }
+    '/_publicLayout/work/$wordSlug': {
+      id: '/_publicLayout/work/$wordSlug'
+      path: '/work/$wordSlug'
+      fullPath: '/work/$wordSlug'
+      preLoaderRoute: typeof PublicLayoutWorkWordSlugRouteImport
       parentRoute: typeof PublicLayoutRoute
     }
   }
@@ -189,8 +309,9 @@ interface PublicLayoutRouteChildren {
   PublicLayoutContactRoute: typeof PublicLayoutContactRoute
   PublicLayoutServicesRoute: typeof PublicLayoutServicesRoute
   PublicLayoutStackRoute: typeof PublicLayoutStackRoute
-  PublicLayoutWorkRoute: typeof PublicLayoutWorkRoute
   PublicLayoutIndexRoute: typeof PublicLayoutIndexRoute
+  PublicLayoutWorkWordSlugRoute: typeof PublicLayoutWorkWordSlugRoute
+  PublicLayoutWorkIndexRoute: typeof PublicLayoutWorkIndexRoute
 }
 
 const PublicLayoutRouteChildren: PublicLayoutRouteChildren = {
@@ -198,8 +319,9 @@ const PublicLayoutRouteChildren: PublicLayoutRouteChildren = {
   PublicLayoutContactRoute: PublicLayoutContactRoute,
   PublicLayoutServicesRoute: PublicLayoutServicesRoute,
   PublicLayoutStackRoute: PublicLayoutStackRoute,
-  PublicLayoutWorkRoute: PublicLayoutWorkRoute,
   PublicLayoutIndexRoute: PublicLayoutIndexRoute,
+  PublicLayoutWorkWordSlugRoute: PublicLayoutWorkWordSlugRoute,
+  PublicLayoutWorkIndexRoute: PublicLayoutWorkIndexRoute,
 }
 
 const PublicLayoutRouteWithChildren = PublicLayoutRoute._addFileChildren(
@@ -208,7 +330,12 @@ const PublicLayoutRouteWithChildren = PublicLayoutRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   PublicLayoutRoute: PublicLayoutRouteWithChildren,
+  HumansDottxtRoute: HumansDottxtRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SiteDotwebmanifestRoute: SiteDotwebmanifestRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

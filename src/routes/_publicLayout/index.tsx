@@ -9,13 +9,21 @@ import { Marquee } from "#/components/ui/marquee";
 import { TechLogo } from "#/components/ui/tech-logo";
 import { pageMetadata } from "#/lib/build-metadata";
 import { isRtl } from "#/lib/i18n";
+import { webPageJsonLD } from "#/lib/json-ld";
 import { spring } from "#/lib/motion";
 
 export const Route = createFileRoute("/_publicLayout/")({
-  head: () =>
+  head: ({ match }) =>
     pageMetadata({
-      title: msg.index_title(),
-      alternates: { canonical: "/" },
+      title: {
+        absolute: msg.index_title(),
+      },
+      alternates: { canonical: match.pathname },
+      jsonLd: webPageJsonLD({
+        pathname: match.pathname,
+        name: msg.index_title(),
+        description: msg.description(),
+      }),
     }),
   component: Home,
 });

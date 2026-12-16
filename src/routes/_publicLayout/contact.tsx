@@ -3,12 +3,18 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { TextAnimate } from "#/components/ui/text-animate";
 import { pageMetadata } from "#/lib/build-metadata";
+import { webPageJsonLD } from "#/lib/json-ld";
 
 export const Route = createFileRoute("/_publicLayout/contact")({
-  head: () =>
+  head: ({ match }) =>
     pageMetadata({
       title: msg.nav_contact(),
-      alternates: { canonical: "/contact" },
+      alternates: { canonical: match.pathname },
+      jsonLd: webPageJsonLD({
+        pathname: match.pathname,
+        name: msg.nav_contact(),
+        description: msg.nav_contact_summary(),
+      }),
     }),
   component: ContactPage,
 });

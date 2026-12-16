@@ -1,10 +1,14 @@
 import * as msg from "#paraglide/messages";
+import { localizeUrl } from "#paraglide/runtime.js";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { MotionProvider } from "#/components/motion/provider";
-import { ThemeProvider } from "#/components/providers/theme-provider";
+import {
+  THEME_SCRIPT,
+  ThemeProvider,
+} from "#/components/providers/theme-provider";
 import { PublicNotFound } from "#/components/shared/PublicNotFound";
 import { DirectionProvider } from "#/components/ui/direction";
 import { TooltipProvider } from "#/components/ui/tooltip";
@@ -18,7 +22,20 @@ export const Route = createRootRoute({
     globalMetadata(
       {},
       {
-        links: [{ rel: "stylesheet", href: appCss }],
+        links: [
+          { rel: "stylesheet", href: appCss },
+          {
+            rel: "alternate",
+            type: "text/plain",
+            href: localizeUrl("/llms.txt", { locale: currentLocale() }).href,
+            title: "LLM-readable summary",
+          },
+          {
+            rel: "author",
+            href: localizeUrl("/humans.txt", { locale: currentLocale() }).href,
+          },
+        ],
+        scripts: [{ children: THEME_SCRIPT }],
       }
     ),
   shellComponent: RootComponent,

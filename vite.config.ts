@@ -10,6 +10,9 @@ import { publicMetadata } from "./plugins/metadata-plugin.ts";
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  define: {
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+  },
   server: {
     port: 3000,
   },
