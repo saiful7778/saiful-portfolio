@@ -21,7 +21,7 @@
     "format": "prettier --write \"src/**/*.{ts,tsx}\" && eslint --fix",
     "check": "prettier --check \"src/**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "deploy:prod": "CLOUDFLARE_ENV=production pnpm run build && wrangler deploy",
+    "deploy:prod": "CLOUDFLARE_ENV=production cf deploy",
     "cf-typegen": "wrangler types",
     "commit": "cz",
     "prepare": "husky",
