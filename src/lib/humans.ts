@@ -1,0 +1,43 @@
+import * as msg from "#paraglide/messages";
+import { locales } from "#paraglide/runtime";
+
+import {
+  EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  LOCATION,
+  X_USERNAME,
+} from "#/constant";
+import { currentLocale } from "#/lib/i18n";
+import { formatDateTz } from "#/utils/formatDate";
+
+import pkg from "../../package.json";
+
+const LIBRARIES = Object.keys(pkg.dependencies).sort();
+
+export function makeHumansTxt(): string {
+  const lastUpdate = formatDateTz(__BUILD_TIME__, "yyyy/MM/dd", undefined, {
+    locale: currentLocale(),
+  });
+
+  return [
+    "/* TEAM */",
+    `Name: ${msg.name()}`,
+    `Role: ${msg.role()}`,
+    `Contact: ${EMAIL}`,
+    `X: @${X_USERNAME}`,
+    `GitHub: ${GITHUB_URL}`,
+    `LinkedIn: ${LINKEDIN_URL}`,
+    `From: ${LOCATION}`,
+    "",
+    "/* THANKS */",
+    "Libraries used to build this site:",
+    ...LIBRARIES.map((name) => `- ${name}`),
+    "",
+    "/* SITE */",
+    `Last update: ${lastUpdate}`,
+    `Language: ${locales.join(", ")}`,
+    "Doctype: HTML5",
+    "",
+  ].join("\n");
+}
