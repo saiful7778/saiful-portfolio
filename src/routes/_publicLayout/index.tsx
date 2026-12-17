@@ -1,16 +1,56 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import * as msg from "#paraglide/messages";
-import { createFileRoute } from "@tanstack/react-router";
-import { inView, m } from "motion/react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Clock,
+  Layers,
+  MessagesSquare,
+  Package,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import {
+  inView,
+  m,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
 
-import { Hero } from "#/components/sections/Hero";
+import profileImage from "#/assets/images/saiful.jpg";
+import { Aurora } from "#/components/fx/aurora";
+import { ChipCloud } from "#/components/fx/chip-cloud";
+import { DotGrid } from "#/components/fx/dot-grid";
+import { DrawX } from "#/components/fx/draw";
+import { Magnetic } from "#/components/fx/magnetic";
+import { Spotlight } from "#/components/fx/spotlight";
+import { ArchitectureDiagram } from "#/components/graphics/architecture-diagram";
+import { OrbitScene } from "#/components/graphics/orbit-scene";
+import { Reveal } from "#/components/motion/reveal";
+import { ProjectCard } from "#/components/ProjectCard";
+import { RainCanvas } from "#/components/RainCanvas";
+import { Section } from "#/components/Section";
+import { Badge } from "#/components/ui/badge";
+import { Button } from "#/components/ui/button";
+import { Card } from "#/components/ui/card";
 import { Marquee } from "#/components/ui/marquee";
+import { Separator } from "#/components/ui/separator";
 import { TechLogo } from "#/components/ui/tech-logo";
+import { WordRotate } from "#/components/ui/text-animate";
+import { FACTS } from "#/constant/contents/fact";
+import { PATHS } from "#/constant/contents/path";
+import { PRINCIPLES } from "#/constant/contents/principles";
+import { PROJECTS } from "#/constant/contents/projects";
+import { SERVICES } from "#/constant/contents/services";
+import { WORK_PROCESSES } from "#/constant/contents/work";
 import { pageMetadata } from "#/lib/build-metadata";
 import { isRtl } from "#/lib/i18n";
 import { webPageJsonLD } from "#/lib/json-ld";
-import { spring } from "#/lib/motion";
+import { rise, softSpring, spring } from "#/lib/motion";
 
 export const Route = createFileRoute("/_publicLayout/")({
   head: ({ match }) =>
@@ -54,29 +94,16 @@ function Home() {
     <>
       <SectionTicks />
       <Hero />
-      <div
-        role="region"
-        aria-label={msg.marquee_label()}
-        className="border-y bg-card/40 mask-[linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
-      >
-        <Marquee
-          dir="ltr"
-          pauseOnHover
-          reverse={isRtl()}
-          className="py-5 [--gap:0.75rem]"
-        >
-          {items.map((it) => (
-            <span
-              key={it.name}
-              dir="ltr"
-              className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-1.5 font-mono text-[13px] text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground"
-            >
-              <TechLogo slug={it.slug} className="size-3.5" />
-              {it.name}
-            </span>
-          ))}
-        </Marquee>
-      </div>
+      <TechMarquee />
+      <Facts />
+      <Paths />
+      <Work />
+      <Architecture />
+      <Help />
+      <Process />
+      <Principles />
+      <Snapshot />
+      <FinalCta />
     </>
   );
 }
@@ -140,5 +167,590 @@ function SectionTicks() {
         );
       })}
     </m.nav>
+  );
+}
+
+function Hero() {
+  const heroRoles = [msg.hero_role_1(), msg.hero_role_2(), msg.hero_role_3()];
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const visible = useInView(ref, { amount: 0.15 });
+
+  // Soft pointer parallax for the portrait.
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const sx = useSpring(px, softSpring);
+  const sy = useSpring(py, softSpring);
+  const x = useTransform(sx, [-1, 1], [-12, 12]);
+  const y = useTransform(sy, [-1, 1], [-8, 8]);
+
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = ref.current?.getBoundingClientRect();
+    if (!r) return;
+    px.set(((e.clientX - r.left) / r.width) * 2 - 1);
+    py.set(((e.clientY - r.top) / r.height) * 2 - 1);
+  };
+
+  return (
+    <section
+      ref={ref}
+      id="home"
+      onPointerMove={onPointerMove}
+      className="relative isolate flex min-h-svh items-center overflow-hidden pb-16 pt-28 lg:pt-24"
+    >
+      {!reduce && <RainCanvas active={visible} />}
+      <Aurora />
+      <DotGrid />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_50%_at_50%_48%,color-mix(in_oklab,var(--brand)_13%,transparent),transparent_70%)]"
+      />
+
+      <m.div
+        initial="hidden"
+        animate="show"
+        className="mx-auto grid w-full max-w-336 items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:gap-10 xl:gap-16"
+      >
+        {/* Left: role heading + buttons */}
+        <div className="order-1 lg:ps-8 xl:ps-14">
+          <h1 className="text-2xl font-semibold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
+            <span className="sr-only">{`${msg.name()}, `}</span>
+            <m.span
+              variants={rise}
+              custom={0.15}
+              className="relative block min-h-[3.3em] overflow-hidden pb-[0.12em] sm:min-h-[2.3em] lg:min-h-[3.4em]"
+            >
+              <WordRotate
+                words={heroRoles}
+                duration={3400}
+                paused={reduce || !visible}
+                mode="popLayout"
+                initial={false}
+                className="block text-balance"
+                motionProps={{
+                  initial: { y: "105%", opacity: 0 },
+                  animate: { y: 0, opacity: 1, transition: { duration: 0.7 } },
+                  exit: {
+                    y: "-105%",
+                    opacity: 0,
+                    transition: { duration: 0.45 },
+                  },
+                }}
+              />
+            </m.span>
+          </h1>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-2">
+            <m.div variants={rise} custom={0.5}>
+              <Button
+                variant="ghost"
+                size="lg"
+                nativeButton={false}
+                className="rounded-full h-11 px-6"
+                render={<Link to="/about" />}
+              >
+                {msg.hero_secondary_cta_label()}
+              </Button>
+            </m.div>
+            <m.div variants={rise} custom={0.6}>
+              <Magnetic>
+                <Button
+                  variant="glow"
+                  size="lg"
+                  nativeButton={false}
+                  className="rounded-full h-11 px-6"
+                  render={<Link to="/" hash="work" />}
+                >
+                  {msg.hero_primary_cta_label()}
+                  <ArrowUpRight className="rtl:-scale-x-100" />
+                </Button>
+              </Magnetic>
+            </m.div>
+          </div>
+
+          <m.p
+            variants={rise}
+            custom={1.2}
+            className="mt-8 hidden items-center gap-2 text-[13px] text-muted-foreground lg:flex"
+          >
+            <m.span
+              aria-hidden
+              className="h-2 w-2 rounded-full bg-brand"
+              animate={{ opacity: [1, 0.35, 1] }}
+              transition={{
+                duration: 2.4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+            {msg.hero_availability()}
+          </m.p>
+        </div>
+
+        {/* Centre: portrait */}
+        <m.div
+          variants={rise}
+          custom={0.35}
+          className="order-2 mx-auto w-[min(68vw,300px)] lg:w-85 xl:w-95"
+        >
+          <m.div style={{ x, y }}>
+            <m.div
+              className="relative"
+              animate={reduce ? undefined : { y: [0, -9, 0] }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <div className="portrait-mask relative aspect-4/5 overflow-hidden rounded-t-[999px] border border-b-0 bg-card">
+                <img
+                  src={profileImage}
+                  alt={msg.about_avatar_alt({ name: msg.name() })}
+                  width={640}
+                  height={640}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <OrbitScene px={px} py={py} />
+            </m.div>
+          </m.div>
+        </m.div>
+
+        {/* Right: statements */}
+        <div className="order-3 max-w-md space-y-4 lg:pe-8">
+          <m.p variants={rise} custom={0.7} className="text-base font-medium">
+            {msg.hero_statement_1()}
+          </m.p>
+          <m.p
+            variants={rise}
+            custom={0.8}
+            className="text-lg text-muted-foreground text-pretty"
+          >
+            {msg.hero_statement_2()}
+          </m.p>
+          <m.p
+            variants={rise}
+            custom={0.9}
+            className="text-base leading-relaxed text-muted-foreground text-pretty"
+          >
+            {msg.hero_statement_3()}
+          </m.p>
+          <m.p
+            variants={rise}
+            custom={1.1}
+            className="flex items-center gap-2 pt-2 text-[13px] text-muted-foreground lg:hidden"
+          >
+            <m.span
+              aria-hidden
+              className="h-2 w-2 rounded-full bg-brand"
+              animate={{ opacity: [1, 0.35, 1] }}
+              transition={{
+                duration: 2.4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+            {msg.hero_availability()}
+          </m.p>
+        </div>
+      </m.div>
+    </section>
+  );
+}
+
+function TechMarquee() {
+  return (
+    <div
+      role="region"
+      aria-label={msg.marquee_label()}
+      className="border-y bg-card/40 mask-[linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
+    >
+      <Marquee
+        dir="ltr"
+        pauseOnHover
+        reverse={isRtl()}
+        className="py-5 [--gap:0.75rem]"
+      >
+        {items.map((it) => (
+          <span
+            key={it.name}
+            dir="ltr"
+            className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-1.5 font-mono text-[13px] text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground"
+          >
+            <TechLogo slug={it.slug} className="size-3.5" />
+            {it.name}
+          </span>
+        ))}
+      </Marquee>
+    </div>
+  );
+}
+
+const factIcons: Array<LucideIcon> = [Clock, Package, Layers, MessagesSquare];
+
+function Facts() {
+  return (
+    <section aria-label={msg.fact_heading()} className="bg-card/50">
+      <dl className="wrap grid grid-cols-2 gap-px lg:grid-cols-4">
+        {FACTS.map((f, i) => {
+          const Icon = factIcons[i] ?? Layers;
+          return (
+            <Reveal key={f.title} delay={i * 80} className="group py-8 pe-4">
+              <m.span
+                aria-hidden
+                className="mb-4 flex size-9 items-center justify-center rounded-full bg-brand/10 text-brand ring-1 ring-brand/20"
+                whileHover={{ scale: 1.12, rotate: -6 }}
+              >
+                <Icon size={17} strokeWidth={1.75} />
+              </m.span>
+              <dt className="text-2xl font-semibold tracking-tight">
+                {f.title}
+              </dt>
+              <dd className="mt-1 text-sm text-muted-foreground text-pretty">
+                {f.body}
+              </dd>
+            </Reveal>
+          );
+        })}
+      </dl>
+    </section>
+  );
+}
+
+function SeeMoreLink({
+  to,
+  children,
+}: {
+  to: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      to={to}
+      className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand"
+    >
+      <span className="underline-offset-4 group-hover:underline">
+        {children}
+      </span>
+      <ArrowRight
+        aria-hidden
+        className="size-3.5 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+      />
+    </Link>
+  );
+}
+
+function Paths() {
+  return (
+    <Section eyebrow={msg.home_paths_eyebrow()} title={msg.home_paths_title()}>
+      <div className="grid gap-5 md:grid-cols-2">
+        {PATHS.map((p, i) => (
+          <Reveal key={p.id} delay={i * 90}>
+            <Spotlight className="h-full rounded-2xl">
+              <Card className="h-full gap-0 p-7">
+                <p className="eyebrow">{p.eyebrow}</p>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance">
+                  {p.title}
+                </h3>
+                <p className="my-3 text-[15px] text-muted-foreground text-pretty">
+                  {p.body}
+                </p>
+                <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2">
+                  {p.links.map((l) => (
+                    <SeeMoreLink key={l.to} to={l.to}>
+                      {l.label}
+                    </SeeMoreLink>
+                  ))}
+                </div>
+              </Card>
+            </Spotlight>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Work() {
+  return (
+    <Section
+      id="work"
+      eyebrow={msg.home_work_eyebrow()}
+      title={msg.home_work_title()}
+      action={<SeeMoreLink to="/work">{msg.home_work_all()}</SeeMoreLink>}
+    >
+      <div className="grid gap-5 lg:grid-cols-3">
+        {PROJECTS.filter((p) => p.featured).map((p, i) => (
+          <Reveal key={p.slug} delay={i * 90}>
+            <ProjectCard project={p} />
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="mt-6">
+        <p className="max-w-2xl mx-auto text-center text-sm text-muted-foreground">
+          {msg.home_work_note()}
+        </p>
+      </Reveal>
+    </Section>
+  );
+}
+
+function Architecture() {
+  return (
+    <Section
+      eyebrow={msg.home_arch_eyebrow()}
+      title={msg.home_arch_title()}
+      className="border-t"
+      action={
+        <Link
+          to="/work/$wordSlug"
+          params={{ wordSlug: "business-data-dashboard" }}
+          className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand"
+        >
+          <span className="underline-offset-4 group-hover:underline">
+            {msg.home_arch_more()}
+          </span>
+          <ArrowRight
+            aria-hidden
+            className="size-3.5 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+          />
+        </Link>
+      }
+    >
+      <Reveal>
+        <Card className="overflow-hidden p-4 sm:p-8">
+          <div className="overflow-x-auto">
+            <div className="min-w-140">
+              <ArchitectureDiagram />
+            </div>
+          </div>
+        </Card>
+        <p className="mt-4 max-w-2xl text-sm text-muted-foreground">
+          {msg.home_arch_note()}
+        </p>
+      </Reveal>
+    </Section>
+  );
+}
+
+function Help() {
+  return (
+    <Section
+      id="help"
+      eyebrow={msg.home_help_eyebrow()}
+      title={msg.home_help_title()}
+      className="border-t"
+    >
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map((s, i) => (
+          <Reveal key={s.id} delay={(i % 3) * 80}>
+            <Spotlight className="h-full rounded-2xl">
+              <Link
+                to="/services"
+                hash={s.id}
+                className="group block h-full rounded-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              >
+                <Card className="h-full gap-0 p-6 transition-colors duration-200 group-hover:border-foreground/40">
+                  <m.span
+                    aria-hidden
+                    className="mb-5 flex size-11 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20"
+                    whileHover={{ rotate: -8, scale: 1.1 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 14 }}
+                  >
+                    <s.icon size={20} strokeWidth={1.75} />
+                  </m.span>
+                  <h3 className="flex items-center justify-between gap-3 text-lg font-semibold tracking-tight text-balance">
+                    {s.title}
+                    <ArrowRight
+                      aria-hidden
+                      className="size-4 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1 shrink-0 text-muted-foreground group-hover:text-brand"
+                    />
+                  </h3>
+                  <p className="mt-2 text-[15px] text-muted-foreground text-pretty">
+                    {s.summary}
+                  </p>
+                </Card>
+              </Link>
+            </Spotlight>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Process() {
+  return (
+    <Section
+      id="process"
+      eyebrow={msg.home_process_eyebrow()}
+      title={msg.home_process_title()}
+      className="border-t"
+    >
+      <div className="relative">
+        <DrawX className="absolute inset-x-0 top-[0.8rem] hidden md:block" />
+        <ol className="grid gap-8 md:grid-cols-5 md:gap-5">
+          {WORK_PROCESSES.map((s, i) => (
+            <li key={s.step} className="list-none">
+              <Reveal delay={i * 120}>
+                <span className="relative flex size-7 items-center justify-center rounded-full border bg-background font-mono text-[11px] text-brand ring-4 ring-background">
+                  {s.step}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold tracking-tight">
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground text-pretty">
+                  {s.output}
+                </p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <Reveal className="mt-10">
+        <SeeMoreLink to="/services">{msg.home_process_more()}</SeeMoreLink>
+      </Reveal>
+    </Section>
+  );
+}
+
+function Principles() {
+  return (
+    <Section
+      id="principles"
+      eyebrow={msg.home_principles_eyebrow()}
+      title={msg.home_principles_title()}
+      className="border-t"
+      action={
+        <SeeMoreLink to="/about">{msg.home_principles_more()}</SeeMoreLink>
+      }
+    >
+      <div className="grid gap-8 md:grid-cols-3">
+        {PRINCIPLES.slice(0, 3).map((p, i) => (
+          <Reveal key={p.title} delay={i * 80}>
+            <h3 className="text-xl font-semibold leading-snug tracking-tight text-balance">
+              {p.title}
+            </h3>
+            <p className="mt-3 text-[15px] text-muted-foreground text-pretty">
+              {p.body}
+            </p>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+const STACK_SNAPSHOTS = [
+  {
+    label: "Frontend",
+    items: [
+      { name: "React", slug: "react" },
+      { name: "TanStack Start", slug: "tanstack" },
+      { name: "Next.js", slug: "nextdotjs" },
+      { name: "TypeScript", slug: "typescript" },
+    ],
+  },
+  {
+    label: "Backend",
+    items: [
+      { name: "Node.js", slug: "nodedotjs" },
+      { name: "Express.js", slug: "express" },
+      { name: "Hono", slug: "hono" },
+      { name: "NestJS", slug: "nestjs" },
+    ],
+  },
+  {
+    label: "Data",
+    items: [
+      { name: "PostgreSQL", slug: "postgresql" },
+      { name: "Cloudflare D1", slug: "cloudflare" },
+      { name: "Prisma", slug: "prisma" },
+      { name: "Drizzle", slug: "drizzle" },
+      { name: "Redis", slug: "redis" },
+    ],
+  },
+  {
+    label: "Delivery",
+    items: [
+      { name: "Docker", slug: "docker" },
+      { name: "GitHub Actions", slug: "githubactions" },
+      { name: "Cloudflare", slug: "cloudflare" },
+      { name: "Linux VPS", slug: "linux" },
+    ],
+  },
+];
+
+function Snapshot() {
+  return (
+    <Section
+      id="stack-snapshot"
+      eyebrow={msg.home_stack_eyebrow()}
+      title={msg.home_stack_title()}
+      className="border-t"
+      action={<SeeMoreLink to="/stack">{msg.home_stack_more()}</SeeMoreLink>}
+    >
+      <div className="grid gap-6 sm:grid-cols-2">
+        {STACK_SNAPSHOTS.map((g) => (
+          <div key={g.label}>
+            <p className="eyebrow mb-3">{g.label}</p>
+            <ChipCloud
+              items={g.items}
+              getKey={(it) => it.slug}
+              className="flex flex-wrap gap-2"
+              render={(it) => (
+                <Badge variant="outline" className="gap-1.5">
+                  <TechLogo slug={it.slug} className="size-3" />
+                  {it.name}
+                </Badge>
+              )}
+            />
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function FinalCta() {
+  return (
+    <section className="wrap pb-8 pt-8">
+      <Reveal>
+        <Card className="relative gap-0 overflow-hidden rounded-3xl p-8 sm:p-12">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-e-24 -top-24 size-72 rounded-full bg-brand/15 blur-3xl"
+          />
+          <h2 className="relative max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            {msg.cta_title()}
+          </h2>
+          <p className="relative mt-4 max-w-xl text-lg text-muted-foreground text-pretty">
+            {msg.cta_body()}
+          </p>
+          <Separator className="relative my-8 max-w-xs" />
+          <div className="relative flex flex-wrap gap-3">
+            <Magnetic>
+              <Button
+                size="lg"
+                className="rounded-full h-11 px-6"
+                render={<Link to="/contact" />}
+              >
+                {msg.cta_start()}
+                <ArrowRight
+                  aria-hidden
+                  className="size-4 transition-transform duration-200 rtl:-scale-x-100 rtl:group-hover:-translate-x-1 shrink-0 text-muted-foreground group-hover:text-brand group-hover:translate-x-0"
+                />
+              </Button>
+            </Magnetic>
+            <Button
+              variant="outline"
+              className="rounded-full h-11 px-6"
+              size="lg"
+              render={<Link to="/about" />}
+            >
+              {msg.cta_about()}
+            </Button>
+          </div>
+        </Card>
+      </Reveal>
+    </section>
   );
 }
