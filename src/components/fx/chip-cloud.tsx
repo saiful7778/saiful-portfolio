@@ -5,13 +5,19 @@ import { m } from "motion/react";
 
 import { pop, stagger } from "#/lib/motion";
 
-type ChipCloudProps = {
-  items: ReadonlyArray<string>;
-  render: (item: string) => ReactNode;
+type ChipCloudProps<T> = {
+  items: ReadonlyArray<T>;
+  render: (item: T) => ReactNode;
   className?: string;
+  getKey?: (item: T) => string;
 };
 
-export function ChipCloud({ items, render, className }: ChipCloudProps) {
+export function ChipCloud<T>({
+  items,
+  render,
+  className,
+  getKey,
+}: ChipCloudProps<T>) {
   return (
     <m.div
       className={cn(className)}
@@ -21,7 +27,11 @@ export function ChipCloud({ items, render, className }: ChipCloudProps) {
       viewport={{ once: true, amount: 0.3 }}
     >
       {items.map((it) => (
-        <m.span key={it} variants={pop} className="inline-flex">
+        <m.span
+          key={getKey ? getKey(it) : (it as string)}
+          variants={pop}
+          className="inline-flex"
+        >
           {render(it)}
         </m.span>
       ))}
