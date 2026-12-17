@@ -7,6 +7,13 @@ export default {
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "src/server.ts",
     domains: ["saifulislamrafi.com"],
+    env: {
+      RATE_LIMITER: {
+        type: "rate-limit",
+        namespace: "1001",
+        simple: { limit: 60, period: 60 },
+      },
+    },
     observability: { enabled: true },
   },
 } satisfies CloudflareConfig;

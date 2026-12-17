@@ -9,12 +9,26 @@
   },
   "workers_dev": true,
   "upload_source_maps": true,
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 60, "period": 60 },
+    },
+  ],
   "vars": {
     "ENVIRONMENT": "development",
     "VITE_ENVIRONMENT": "development",
   },
   "env": {
     "production": {
+      "ratelimits": [
+        {
+          "name": "RATE_LIMITER",
+          "namespace_id": "1001",
+          "simple": { "limit": 60, "period": 60 },
+        },
+      ],
       "routes": [
         {
           "pattern": "saifulislamrafi.com",
