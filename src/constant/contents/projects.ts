@@ -4,6 +4,7 @@ import dashboardAnim from "#/assets/lottie/dashboard.json";
 import nodesAnim from "#/assets/lottie/nodes.json";
 
 import { bullets } from "./md";
+import type { TechStackItem } from "./tech-stacks";
 
 export type Decision = { title: string; body: string; tradeoff?: string };
 
@@ -18,7 +19,7 @@ export type Project = {
   role: string;
   engagement: string;
   featured: boolean;
-  stack: Array<string>;
+  stack: Array<TechStackItem>;
   context: string;
   problem: string;
   approach: Array<string>;
@@ -42,21 +43,21 @@ export const PROJECTS: Array<Project> = [
     engagement: "Project-based contract, working directly with the founder",
     featured: true,
     stack: [
-      "React",
-      "Vite",
-      "TanStack Router",
-      "TanStack Query",
-      "TanStack Table",
-      "Express.js",
-      "PostgreSQL",
-      "Prisma",
+      { name: "React", slug: "react" },
+      { name: "Vite", slug: "vite" },
+      { name: "TanStack Router", slug: "tanstack" },
+      { name: "TanStack Query", slug: "tanstack" },
+      { name: "TanStack Table", slug: "tanstack" },
+      { name: "Express.js", slug: "express" },
+      { name: "PostgreSQL", slug: "postgresql" },
+      { name: "Prisma", slug: "prisma" },
       "gRPC",
-      "Docker",
-      "Caddy",
-      "GitHub Actions",
-      "GHCR",
-      "Turborepo",
-      "pnpm",
+      { name: "Docker", slug: "docker" },
+      { name: "Caddy", slug: "caddy" },
+      { name: "GitHub Actions", slug: "githubactions" },
+      { name: "GHCR", slug: "github" },
+      { name: "Turborepo", slug: "turborepo" },
+      { name: "pnpm", slug: "pnpm" },
     ],
     context:
       "The company owner needed software to manage the company’s data. I was the only developer and spoke with the founder directly, so there was no layer between the business need and the engineering work.",
@@ -119,7 +120,13 @@ export const PROJECTS: Array<Project> = [
     role: "Author",
     engagement: "Self-directed",
     featured: true,
-    stack: ["TypeScript", "Express.js", "TSyringe", "Zod", "OpenAPI"],
+    stack: [
+      { name: "TypeScript", slug: "typescript" },
+      { name: "Express.js", slug: "express" },
+      "TSyringe",
+      { name: "Zod", slug: "zod" },
+      { name: "OpenAPI", slug: "openapiinitiative" },
+    ],
     context:
       "I have used NestJS, and I like to understand how my tools work internally. Building a small framework was the most direct way to learn how framework-level architecture is put together.",
     problem:
@@ -198,7 +205,7 @@ export function projectsMd() {
       `Type: ${p.kindLabel} · Status: ${p.status}`,
       `Role: ${p.role}`,
       `Engagement: ${p.engagement}`,
-      `Stack: ${p.stack.join(", ")}`,
+      `Stack: ${p.stack.map((it) => (typeof it === "string" ? it : it.name)).join(", ")}`,
       "",
       p.summary,
       "",

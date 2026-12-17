@@ -9,6 +9,7 @@ import { spring } from "#/lib/motion";
 
 import { Spotlight } from "./fx/spotlight";
 import { Card } from "./ui/card";
+import { TechLogo } from "./ui/tech-logo";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
@@ -28,17 +29,29 @@ export function ProjectCard({ project }: { project: Project }) {
               <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance">
                 {project.title}
               </h3>
-              <p className="mt-3 text-[15px] text-muted-foreground text-pretty">
+              <p className="mt-3 text-sm text-muted-foreground text-pretty">
                 {project.summary}
               </p>
               <p
                 dir="ltr"
-                className="mt-5 text-start text-[13px] text-muted-foreground rtl:text-right"
+                className="mt-5 flex items-center gap-2 text-start text-xs text-muted-foreground rtl:text-right"
               >
-                {project.stack.slice(0, 4).join(" · ")}
+                {project.stack.slice(0, 4).map((it, i) => {
+                  const name = typeof it === "string" ? it : it.name;
+                  const slug = typeof it === "string" ? null : it.slug;
+                  return (
+                    <span key={name} className="inline-flex items-center gap-1">
+                      {slug && <TechLogo slug={slug} className="size-3" />}
+                      {name}
+                      {i < Math.min(project.stack.length, 4) - 1 && (
+                        <span className="text-muted-foreground/50">·</span>
+                      )}
+                    </span>
+                  );
+                })}
               </p>
               <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-brand">
-                {msg.pc_read_case()}
+                {msg.project_read_case()}
                 <ArrowRight
                   aria-hidden
                   className="size-3.5 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
@@ -52,12 +65,10 @@ export function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-function ProjectGraphic({ lottieIconData }: { lottieIconData: object }) {
+export function ProjectGraphic({ lottieIconData }: { lottieIconData: object }) {
   return (
     <div className="relative w-full h-24 max-h-24">
-      <LottieInteractions
-        interactions={[lottieInView({ margin: "-20% 0px -20% 0px" })]}
-      >
+      <LottieInteractions interactions={[lottieInView()]}>
         <Lottie
           className="absolute inset-0 w-full h-full"
           src={lottieIconData}
