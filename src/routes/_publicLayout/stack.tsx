@@ -142,7 +142,7 @@ function StackPage() {
                 <CardContent>
                   <ChipCloud
                     items={g.items}
-                    getKey={(it) => (typeof it === "string" ? it : it.slug)}
+                    getKey={(it) => (typeof it === "string" ? it : it.name)}
                     render={(it) => {
                       const name = typeof it === "string" ? it : it.name;
                       const slug = typeof it === "string" ? null : it.slug;
@@ -162,7 +162,7 @@ function StackPage() {
         className="border-t"
       >
         <div className="grid gap-4 md:grid-cols-3">
-          {DEPLOYMENT_PLATFORMS.map((d, i) => (
+          {DEPLOYMENT_PLATFORMS().map((d, i) => (
             <Reveal key={d.title} delay={i * 70} className="h-full">
               <Card className="h-full">
                 <CardContent>

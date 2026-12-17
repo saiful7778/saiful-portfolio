@@ -1,6 +1,9 @@
 import * as msg from "#paraglide/messages";
 
-export const DEPLOYMENT_PLATFORMS: Array<{ title: string; body: string }> = [
+export const DEPLOYMENT_PLATFORMS = (): Array<{
+  title: string;
+  body: string;
+}> => [
   {
     title: msg.deploy_platform_1_title(),
     body: msg.deploy_platform_1_body(),
@@ -19,6 +22,6 @@ export function deploymentPlatformsMd() {
   return [
     "### Deployment patterns",
     "",
-    ...DEPLOYMENT_PLATFORMS.map((p) => `- **${p.title}:** ${p.body}`),
+    ...DEPLOYMENT_PLATFORMS().map((p) => `- **${p.title}:** ${p.body}`),
   ].join("\n");
 }

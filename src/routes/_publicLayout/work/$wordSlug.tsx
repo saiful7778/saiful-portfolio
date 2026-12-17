@@ -136,7 +136,7 @@ function RouteComponent() {
                     <dd>
                       <ChipCloud
                         items={project.stack}
-                        getKey={(it) => (typeof it === "string" ? it : it.slug)}
+                        getKey={(it) => (typeof it === "string" ? it : it.name)}
                         render={(it) => {
                           const name = typeof it === "string" ? it : it.name;
                           const slug = typeof it === "string" ? null : it.slug;

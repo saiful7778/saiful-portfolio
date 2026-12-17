@@ -394,7 +394,7 @@ function Facts() {
   return (
     <section aria-label={msg.home_fact_heading()} className="bg-card/50">
       <dl className="wrap grid grid-cols-2 gap-px lg:grid-cols-4">
-        {FACTS.map((f, i) => {
+        {FACTS().map((f, i) => {
           const Icon = factIcons[i] ?? Layers;
           return (
             <Reveal key={f.title} delay={i * 80} className="group py-8 pe-4">
@@ -446,7 +446,7 @@ function Paths() {
   return (
     <Section eyebrow={msg.home_paths_eyebrow()} title={msg.home_paths_title()}>
       <div className="grid gap-5 md:grid-cols-2">
-        {PATHS.map((p, i) => (
+        {PATHS().map((p, i) => (
           <Reveal key={p.id} delay={i * 90}>
             <Spotlight className="h-full rounded-2xl">
               <Card className="h-full gap-0 p-7">
@@ -546,7 +546,7 @@ function Help() {
       className="border-t"
     >
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {SERVICES.map((s, i) => (
+        {SERVICES().map((s, i) => (
           <Reveal key={s.id} delay={(i % 3) * 80}>
             <Spotlight className="h-full rounded-2xl">
               <Link
@@ -594,7 +594,7 @@ function Process() {
       <div className="relative">
         <DrawX className="absolute inset-x-0 top-[0.8rem] hidden md:block" />
         <ol className="grid gap-8 md:grid-cols-5 md:gap-5">
-          {WORK_PROCESSES.map((s, i) => (
+          {WORK_PROCESSES().map((s, i) => (
             <li key={s.step} className="list-none">
               <Reveal delay={i * 120}>
                 <span className="relative flex size-7 items-center justify-center rounded-full border bg-background font-mono text-xs text-brand ring-4 ring-background">
@@ -630,16 +630,18 @@ function Principles() {
       }
     >
       <div className="grid gap-8 md:grid-cols-3">
-        {PRINCIPLES.slice(0, 3).map((p, i) => (
-          <Reveal key={p.title} delay={i * 80}>
-            <h3 className="text-xl font-semibold leading-snug tracking-tight text-balance">
-              {p.title}
-            </h3>
-            <p className="mt-3 text-sm text-muted-foreground text-pretty">
-              {p.body}
-            </p>
-          </Reveal>
-        ))}
+        {PRINCIPLES()
+          .slice(0, 3)
+          .map((p, i) => (
+            <Reveal key={p.title} delay={i * 80}>
+              <h3 className="text-xl font-semibold leading-snug tracking-tight text-balance">
+                {p.title}
+              </h3>
+              <p className="mt-3 text-sm text-muted-foreground text-pretty">
+                {p.body}
+              </p>
+            </Reveal>
+          ))}
       </div>
     </Section>
   );
@@ -700,7 +702,7 @@ function Snapshot() {
             <p className="eyebrow mb-3">{g.label}</p>
             <ChipCloud
               items={g.items}
-              getKey={(it) => it.slug}
+              getKey={(it) => it.name}
               render={(it) => <TechBadge name={it.name} slug={it.slug} />}
             />
           </div>

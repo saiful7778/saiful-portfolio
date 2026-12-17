@@ -83,7 +83,7 @@ function AboutPage() {
         title={msg.about_journey_title()}
       >
         <ol className="max-w-3xl border-l space-y-6">
-          {WORK_TIMELINE.map((t, i) => (
+          {WORK_TIMELINE().map((t, i) => (
             <Reveal key={t.title} delay={i * 70}>
               <li className="relative list-none pb-10 ps-8 last:pb-0">
                 <span
@@ -114,7 +114,7 @@ function AboutPage() {
         className="border-t"
       >
         <div className="grid gap-4 md:grid-cols-2">
-          {PRINCIPLES.map((p, i) => (
+          {PRINCIPLES().map((p, i) => (
             <Reveal key={p.title} delay={(i % 2) * 70} className="h-full">
               <article className="group h-full rounded-2xl border bg-card/40 p-6 transition-colors duration-200 hover:bg-card/70">
                 <p className="font-mono text-xs font-medium tracking-[0.18em] text-brand">
@@ -150,7 +150,7 @@ function AboutPage() {
           </Reveal>
           <Reveal delay={80}>
             <ol className="grid gap-3">
-              {AI_WORKFLOW_STEPS.map((s, i) => (
+              {AI_WORKFLOW_STEPS().map((s, i) => (
                 <li
                   key={s}
                   className="grid grid-cols-[2.75rem_1fr] items-start gap-4 rounded-2xl border bg-background/60 px-4 py-4 sm:px-5"
@@ -212,7 +212,7 @@ function AboutPage() {
                   {msg.about_in_role()}
                 </h3>
                 <ul className="mt-4 space-y-3 text-sm text-foreground/90">
-                  {LOOKING_FOR_ROLES.map((r) => (
+                  {LOOKING_FOR_ROLES().map((r) => (
                     <li key={r} className="text-pretty">
                       {r}
                     </li>
@@ -228,7 +228,7 @@ function AboutPage() {
                   {msg.about_in_project()}
                 </h3>
                 <ul className="mt-4 space-y-3 text-sm text-foreground/90">
-                  {LOOKING_FOR_PROJECTS.map((r) => (
+                  {LOOKING_FOR_PROJECTS().map((r) => (
                     <li key={r} className="text-pretty">
                       {r}
                     </li>

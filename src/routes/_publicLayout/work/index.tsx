@@ -91,7 +91,7 @@ function WorkPage() {
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PROJECT_EXPERIENCES.map((e, i) => (
+            {PROJECT_EXPERIENCES().map((e, i) => (
               <Reveal key={e.title} delay={(i % 3) * 70}>
                 <Spotlight className="h-full rounded-2xl">
                   <Card className="h-full gap-1.5 p-5">

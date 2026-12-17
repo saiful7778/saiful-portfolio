@@ -47,12 +47,12 @@ export const Route = createFileRoute("/_publicLayout/services")({
           description: msg.nav_services_summary(),
         }),
         breadcrumbJsonLD(match.pathname, msg.nav_services()),
-        faqJsonLD(FAQS),
+        faqJsonLD(FAQS()),
         itemListJsonLD({
           pathname: match.pathname,
           name: msg.nav_services(),
           type: "Service",
-          items: SERVICES.map((s) => ({
+          items: SERVICES().map((s) => ({
             name: s.title,
             description: s.summary,
             pathname: `/services#${s.id}`,
@@ -88,7 +88,7 @@ function ServicesPage() {
 
       <section className="wrap mb-20" aria-label={msg.services_list_label()}>
         <div className="grid gap-5 md:grid-cols-2">
-          {SERVICES.map((s, i) => (
+          {SERVICES().map((s, i) => (
             <Reveal key={s.id} delay={(i % 2) * 80}>
               <Spotlight className="h-full rounded-2xl">
                 <Card
@@ -156,7 +156,7 @@ function ServicesPage() {
       >
         <DrawX className="mb-6 hidden md:block" />
         <ol className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-5">
-          {WORK_PROCESSES.map((s, i) => (
+          {WORK_PROCESSES().map((s, i) => (
             <li key={s.step} className="list-none bg-background">
               <Reveal delay={i * 70} className="h-full p-6">
                 <p className="font-mono text-sm text-brand">{s.step}</p>
@@ -194,7 +194,7 @@ function ServicesPage() {
             </CardHeader>
             <CardContent>
               <ul className="space-y-3">
-                {GOOD_FITS.map((g) => (
+                {GOOD_FITS().map((g) => (
                   <li
                     key={g}
                     className="flex gap-2.5 text-sm text-foreground/90"
@@ -222,7 +222,7 @@ function ServicesPage() {
           <Card>
             <CardContent>
               <Accordion multiple defaultValue={["q0"]}>
-                {FAQS.map((f, i) => (
+                {FAQS().map((f, i) => (
                   <AccordionItem key={f.q} value={`q${i}`}>
                     <AccordionTrigger>{f.q}</AccordionTrigger>
                     <AccordionContent className="text-muted-foreground">

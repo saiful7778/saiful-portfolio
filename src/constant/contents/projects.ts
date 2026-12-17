@@ -159,7 +159,10 @@ export const PROJECTS: Array<Project> = [
   },
 ];
 
-export const PROJECT_EXPERIENCES: Array<{ title: string; body: string }> = [
+export const PROJECT_EXPERIENCES = (): Array<{
+  title: string;
+  body: string;
+}> => [
   {
     title: msg.project_experience_1_title(),
     body: msg.project_experience_1_body(),
@@ -191,9 +194,7 @@ export const PROJECT_EXPERIENCES: Array<{ title: string; body: string }> = [
 ];
 
 export function projectExperiencesMd() {
-  return `### ${msg.project_experience_title()}\n\n${bullets(
-    PROJECT_EXPERIENCES.map((e) => `${e.title}: ${e.body}`)
-  )}\n`;
+  return `### ${msg.project_experience_title()}\n\n${bullets(PROJECT_EXPERIENCES().map((e) => `${e.title}: ${e.body}`))}\n`;
 }
 
 export function projectsMd() {

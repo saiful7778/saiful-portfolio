@@ -1,6 +1,6 @@
 import * as msg from "#paraglide/messages";
 
-export const PATHS: Array<{
+export const PATHS = (): Array<{
   id: string;
   eyebrow: string;
   title: string;
@@ -9,7 +9,7 @@ export const PATHS: Array<{
     label: string;
     to: string;
   }>;
-}> = [
+}> => [
   {
     id: "hiring",
     eyebrow: msg.home_hiring_eyebrow(),

@@ -47,7 +47,7 @@ export const TECH_STACKS: Array<{
       "dnd-kit",
       "xyflow",
       "Recharts",
-      { name: "Tiptap", slug: "tiptap" },
+      "Tiptap",
       { name: "Storybook", slug: "storybook" },
       "react-email",
     ],
@@ -158,7 +158,7 @@ export const TECH_STACKS: Array<{
     title: "Payments and media",
     items: [
       { name: "Stripe", slug: "stripe" },
-      { name: "Polar", slug: "polar" },
+      "Polar",
       { name: "FFmpeg", slug: "ffmpeg" },
     ],
   },

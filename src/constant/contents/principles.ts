@@ -1,6 +1,6 @@
 import * as msg from "#paraglide/messages";
 
-export const PRINCIPLES: Array<{ title: string; body: string }> = [
+export const PRINCIPLES = (): Array<{ title: string; body: string }> => [
   { title: msg.principles_1_title(), body: msg.principles_1_body() },
   { title: msg.principles_2_title(), body: msg.principles_2_body() },
   { title: msg.principles_3_title(), body: msg.principles_3_body() },
@@ -12,6 +12,6 @@ export function principlesMd() {
   return [
     "### Principles",
     "",
-    ...PRINCIPLES.map((p) => `- **${p.title}** ${p.body}`),
+    ...PRINCIPLES().map((p) => `- **${p.title}** ${p.body}`),
   ].join("\n");
 }

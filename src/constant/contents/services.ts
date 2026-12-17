@@ -10,14 +10,14 @@ import type { LucideIcon } from "lucide-react";
 
 import { bullets } from "./md";
 
-export const SERVICES: Array<{
+export const SERVICES = (): Array<{
   id: string;
   title: string;
   summary: string;
   icon: LucideIcon;
   gets: Array<string>;
   goodFor: string;
-}> = [
+}> => [
   {
     id: "idea",
     title: msg.services_idea_title(),
@@ -83,7 +83,7 @@ export const SERVICES: Array<{
 
 export function servicesMd() {
   const lines = ["## Services", "", msg.services_intro(), ""];
-  for (const s of SERVICES) {
+  for (const s of SERVICES()) {
     lines.push(
       `### ${s.title}`,
       "",

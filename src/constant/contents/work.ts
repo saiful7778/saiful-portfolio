@@ -1,10 +1,10 @@
 import * as msg from "#paraglide/messages";
 
-export const WORK_TIMELINE: Array<{
+export const WORK_TIMELINE = (): Array<{
   title: string;
   period: string;
   body: string;
-}> = [
+}> => [
   {
     title: msg.about_journey_1_title(),
     body: msg.about_journey_1_body(),
@@ -23,17 +23,17 @@ export const WORK_TIMELINE: Array<{
 ];
 
 export function workTimeLineMd() {
-  return `### Journey\n\n${WORK_TIMELINE.map(
-    (t) => `- **${t.title}** (${t.period}): ${t.body}`
-  ).join("\n")}`;
+  return `### Journey\n\n${WORK_TIMELINE()
+    .map((t) => `- **${t.title}** (${t.period}): ${t.body}`)
+    .join("\n")}`;
 }
 
-export const WORK_PROCESSES: Array<{
+export const WORK_PROCESSES = (): Array<{
   step: string;
   title: string;
   body: string;
   output: string;
-}> = [
+}> => [
   {
     step: msg.process_1_step(),
     title: msg.process_1_title(),
@@ -67,7 +67,7 @@ export const WORK_PROCESSES: Array<{
 ];
 
 export function workProcessesMd() {
-  return `### How a project runs\n\n${WORK_PROCESSES.map(
-    (p) => `${p.step}. **${p.title}**: ${p.body} (Output: ${p.output})`
-  ).join("\n")}`;
+  return `### How a project runs\n\n${WORK_PROCESSES()
+    .map((p) => `${p.step}. **${p.title}**: ${p.body} (Output: ${p.output})`)
+    .join("\n")}`;
 }

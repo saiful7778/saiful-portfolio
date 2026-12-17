@@ -1,6 +1,6 @@
 import * as msg from "#paraglide/messages";
 
-export const FACTS: Array<{ title: string; body: string }> = [
+export const FACTS = (): Array<{ title: string; body: string }> => [
   {
     title: msg.home_fact_1_title(),
     body: msg.home_fact_1_body(),
@@ -20,7 +20,7 @@ export const FACTS: Array<{ title: string; body: string }> = [
 ];
 
 export function factsMd() {
-  return `### ${msg.home_fact_heading()}\n\n${FACTS.map(
-    (f) => `- ${f.title}: ${f.body}`
-  ).join("\n\n")}\n`;
+  return `### ${msg.home_fact_heading()}\n\n${FACTS()
+    .map((f) => `- ${f.title}: ${f.body}`)
+    .join("\n\n")}\n`;
 }

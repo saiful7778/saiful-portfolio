@@ -1,6 +1,6 @@
 import * as msg from "#paraglide/messages";
 
-export const FAQS: Array<{ q: string; a: string }> = [
+export const FAQS = (): Array<{ q: string; a: string }> => [
   { q: msg.faq_1_question(), a: msg.faq_1_answer() },
   { q: msg.faq_2_question(), a: msg.faq_2_answer() },
   { q: msg.faq_3_question(), a: msg.faq_3_answer() },
@@ -11,7 +11,7 @@ export const FAQS: Array<{ q: string; a: string }> = [
 ];
 
 export function faqsMd() {
-  return `### ${msg.faq_title()}\n\n${FAQS.map((f) => `**${f.q}** ${f.a}`).join(
-    "\n\n"
-  )}\n`;
+  return `### ${msg.faq_title()}\n\n${FAQS()
+    .map((f) => `**${f.q}** ${f.a}`)
+    .join("\n\n")}\n`;
 }
