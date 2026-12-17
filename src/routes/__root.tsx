@@ -61,7 +61,7 @@ function RootComponent({ children }: { children: React.ReactNode }) {
                   href="#main"
                   className="sr-only focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-60 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
                 >
-                  {msg.skip_to_content()}
+                  {msg.common_skip_to_content()}
                 </a>
                 {children}
               </TooltipProvider>

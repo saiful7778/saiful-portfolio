@@ -15,7 +15,9 @@ export function ThemeToggle() {
       variant="outline"
       size="icon"
       onClick={() => setTheme(dark ? "light" : "dark")}
-      aria-label={dark ? msg.theme_to_light() : msg.theme_to_dark()}
+      aria-label={
+        dark ? msg.common_theme_to_light() : msg.common_theme_to_dark()
+      }
       className="size-11 rounded-full"
     >
       <AnimatePresence mode="wait" initial={false}>

@@ -34,9 +34,9 @@ const icons = [
 
 const manifest = (locale: AppLocale, dir: "rtl" | "ltr") => ({
   id: "/",
-  name: msg.name(),
-  short_name: msg.short_name(),
-  description: msg.description(),
+  name: msg.site_name(),
+  short_name: msg.site_short_name(),
+  description: msg.site_description(),
   lang: locale,
   dir,
   start_url: locale === "ar" ? "/ar/" : "/",

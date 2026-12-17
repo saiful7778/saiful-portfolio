@@ -20,69 +20,69 @@ export const SERVICES: Array<{
 }> = [
   {
     id: "idea",
-    title: msg.service_idea_title(),
-    summary: msg.service_idea_summary(),
+    title: msg.services_idea_title(),
+    summary: msg.services_idea_summary(),
     icon: Lightbulb,
     gets: [
-      msg.service_idea_gets_1(),
-      msg.service_idea_gets_2(),
-      msg.service_idea_gets_3(),
+      msg.services_idea_gets_1(),
+      msg.services_idea_gets_2(),
+      msg.services_idea_gets_3(),
     ],
-    goodFor: msg.service_idea_good_for(),
+    goodFor: msg.services_idea_good_for(),
   },
   {
     id: "dashboards",
-    title: msg.service_dashboards_title(),
-    summary: msg.service_dashboards_summary(),
+    title: msg.services_dashboards_title(),
+    summary: msg.services_dashboards_summary(),
     icon: LayoutDashboard,
     gets: [
-      msg.service_dashboards_gets_1(),
-      msg.service_dashboards_gets_2(),
-      msg.service_dashboards_gets_3(),
+      msg.services_dashboards_gets_1(),
+      msg.services_dashboards_gets_2(),
+      msg.services_dashboards_gets_3(),
     ],
-    goodFor: msg.service_dashboards_good_for(),
+    goodFor: msg.services_dashboards_good_for(),
   },
   {
     id: "backend",
-    title: msg.service_backend_title(),
-    summary: msg.service_backend_summary(),
+    title: msg.services_backend_title(),
+    summary: msg.services_backend_summary(),
     icon: Server,
     gets: [
-      msg.service_backend_gets_1(),
-      msg.service_backend_gets_2(),
-      msg.service_backend_gets_3(),
-      msg.service_backend_gets_4(),
+      msg.services_backend_gets_1(),
+      msg.services_backend_gets_2(),
+      msg.services_backend_gets_3(),
+      msg.services_backend_gets_4(),
     ],
-    goodFor: msg.service_backend_good_for(),
+    goodFor: msg.services_backend_good_for(),
   },
   {
     id: "ai",
-    title: msg.service_ai_title(),
-    summary: msg.service_ai_summary(),
+    title: msg.services_ai_title(),
+    summary: msg.services_ai_summary(),
     icon: Sparkles,
     gets: [
-      msg.service_ai_gets_1(),
-      msg.service_ai_gets_2(),
-      msg.service_ai_gets_3(),
+      msg.services_ai_gets_1(),
+      msg.services_ai_gets_2(),
+      msg.services_ai_gets_3(),
     ],
-    goodFor: msg.service_ai_good_for(),
+    goodFor: msg.services_ai_good_for(),
   },
   {
     id: "deploy",
-    title: msg.service_deploy_title(),
-    summary: msg.service_deploy_summary(),
+    title: msg.services_deploy_title(),
+    summary: msg.services_deploy_summary(),
     icon: CloudUpload,
     gets: [
-      msg.service_deploy_gets_1(),
-      msg.service_deploy_gets_2(),
-      msg.service_deploy_gets_3(),
+      msg.services_deploy_gets_1(),
+      msg.services_deploy_gets_2(),
+      msg.services_deploy_gets_3(),
     ],
-    goodFor: msg.service_deploy_good_for(),
+    goodFor: msg.services_deploy_good_for(),
   },
 ];
 
 export function servicesMd() {
-  const lines = ["## Services", "", msg.service_intro(), ""];
+  const lines = ["## Services", "", msg.services_intro(), ""];
   for (const s of SERVICES) {
     lines.push(
       `### ${s.title}`,
@@ -93,7 +93,7 @@ export function servicesMd() {
       "",
       bullets(s.gets),
       "",
-      `${msg.service_good_for()}: ${s.goodFor}`,
+      `${msg.services_good_for()}: ${s.goodFor}`,
       ""
     );
   }

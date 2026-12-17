@@ -26,10 +26,10 @@ export function PublicNotFound() {
         <div className="wrap">
           <p className="eyebrow mb-4">404</p>
           <h1 className="max-w-xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            {msg.nf_title()}
+            {msg.not_found_title()}
           </h1>
           <p className="mt-4 max-w-md text-muted-foreground text-pretty">
-            {msg.nf_body()}
+            {msg.not_found_body()}
           </p>
 
           <div className="mt-10">

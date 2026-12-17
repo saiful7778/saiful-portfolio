@@ -22,8 +22,8 @@ export function makeHumansTxt(): string {
 
   return [
     "/* TEAM */",
-    `Name: ${msg.name()}`,
-    `Role: ${msg.role()}`,
+    `Name: ${msg.site_name()}`,
+    `Role: ${msg.site_role()}`,
     `Contact: ${EMAIL}`,
     `X: @${X_USERNAME}`,
     `GitHub: ${GITHUB_URL}`,

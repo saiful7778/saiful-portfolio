@@ -12,36 +12,36 @@ export const PATHS: Array<{
 }> = [
   {
     id: "hiring",
-    eyebrow: msg.hiring_eyebrow(),
-    title: msg.hiring_title(),
-    body: msg.hiring_body(),
+    eyebrow: msg.home_hiring_eyebrow(),
+    title: msg.home_hiring_title(),
+    body: msg.home_hiring_body(),
     links: [
       {
-        label: msg.hiring_link_1_label(),
+        label: msg.nav_work(),
         to: "/work",
       },
       {
-        label: msg.hiring_link_2_label(),
+        label: msg.nav_stack(),
         to: "/stack",
       },
       {
-        label: msg.hiring_link_3_label(),
+        label: msg.nav_about(),
         to: "/about",
       },
     ],
   },
   {
     id: "idea",
-    eyebrow: msg.idea_eyebrow(),
-    title: msg.idea_title(),
-    body: msg.idea_body(),
+    eyebrow: msg.home_idea_eyebrow(),
+    title: msg.home_idea_title(),
+    body: msg.home_idea_body(),
     links: [
       {
-        label: msg.idea_link_1_label(),
+        label: msg.nav_services(),
         to: "/services",
       },
       {
-        label: msg.idea_link_2_label(),
+        label: msg.home_idea_contact_label(),
         to: "/contact",
       },
     ],

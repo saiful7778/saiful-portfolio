@@ -3,10 +3,10 @@ import * as msg from "#paraglide/messages";
 import { numbered } from "./md";
 
 export const BRIEFS: Array<string> = [
-  msg.brief_1(),
-  msg.brief_2(),
-  msg.brief_3(),
-  msg.brief_4(),
+  msg.brief_item_1(),
+  msg.brief_item_2(),
+  msg.brief_item_3(),
+  msg.brief_item_4(),
 ];
 
 export function briefsMd() {

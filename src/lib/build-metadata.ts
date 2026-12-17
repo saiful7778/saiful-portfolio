@@ -22,14 +22,14 @@ export const { globalMetadata, pageMetadata, createPageMetadata } =
     },
     defaults: () => ({
       metadataBase: env.VITE_SITE_URL,
-      title: { default: msg.name(), template: `%s | ${msg.name()}` },
-      description: msg.description(),
+      title: { default: msg.site_name(), template: `%s | ${msg.site_name()}` },
+      description: msg.site_description(),
       themeColorDark: THEME_COLOR_DARK,
       themeColorLight: THEME_COLOR_LIGHT,
-      applicationName: msg.name(),
+      applicationName: msg.site_name(),
       openGraph: {
         type: "website",
-        siteName: msg.name(),
+        siteName: msg.site_name(),
       },
       twitter: {
         card: "summary_large_image",
@@ -41,7 +41,7 @@ export const { globalMetadata, pageMetadata, createPageMetadata } =
         follow: true,
         index: true,
       },
-      authors: [{ name: msg.name() }],
+      authors: [{ name: msg.site_name() }],
       manifest:
         discovered.manifest ??
         localizeHref("/site.webmanifest", { locale: currentLocale() }),

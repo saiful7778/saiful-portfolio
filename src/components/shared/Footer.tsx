@@ -39,10 +39,10 @@ export function Footer() {
             once
             className="text-base font-semibold tracking-tight"
           >
-            {msg.name()}
+            {msg.site_name()}
           </TextAnimate>
           <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-            {`${msg.role()}. ${msg.footer_blurb()}`}
+            {`${msg.site_role()}. ${msg.footer_blurb()}`}
           </p>
 
           <ul className="mt-6 flex items-center gap-2">
@@ -80,8 +80,8 @@ export function Footer() {
       </div>
 
       <div className="border-t border-border">
-        <div className="wrap flex flex-wrap items-center justify-between gap-2 py-6 text-[13px] text-muted-foreground">
-          <p>{`© ${year} ${msg.name()}`}</p>
+        <div className="wrap flex flex-wrap items-center justify-between gap-2 py-6 text-xs text-muted-foreground">
+          <p>{`© ${year} ${msg.site_name()}`}</p>
           <p>{msg.footer_built_with()}</p>
         </div>
       </div>

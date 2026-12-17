@@ -49,11 +49,11 @@ const CONTACT_MD = [
 export function llmsTxt(locale: AppLocale) {
   return (
     [
-      `# ${msg.name()}`,
+      `# ${msg.site_name()}`,
       "",
-      `> ${msg.role()} ${msg.intro()}`,
+      `> ${msg.site_role()} ${msg.site_intro()}`,
       "",
-      msg.note(),
+      msg.site_note(),
       "",
       "## Pages",
       "",
@@ -77,9 +77,9 @@ export function llmsTxt(locale: AppLocale) {
 export function llmsFullTxt(locale: AppLocale) {
   return (
     [
-      `# ${msg.name()}: ${msg.role()}`,
+      `# ${msg.site_name()}: ${msg.site_role()}`,
       "",
-      `> ${msg.tagline()}`,
+      `> ${msg.site_tagline()}`,
       "",
       `Site: ${siteOrigin(locale)}`,
       "",
