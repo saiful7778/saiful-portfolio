@@ -1,6 +1,7 @@
+import { lazy, Suspense } from "react";
+
 import * as msg from "#paraglide/messages";
 import { Link } from "@tanstack/react-router";
-import { Lottie, LottieInteractions, lottieInView } from "lottie-react";
 import { ArrowRight } from "lucide-react";
 import { m } from "motion/react";
 
@@ -10,6 +11,8 @@ import { spring } from "#/lib/motion";
 import { Spotlight } from "./fx/spotlight";
 import { Card } from "./ui/card";
 import { TechLogo } from "./ui/tech-logo";
+
+const ProjectLottie = lazy(() => import("./project-lottie"));
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
@@ -68,15 +71,9 @@ export function ProjectCard({ project }: { project: Project }) {
 export function ProjectGraphic({ lottieIconData }: { lottieIconData: object }) {
   return (
     <div className="relative w-full h-24 max-h-24">
-      <LottieInteractions interactions={[lottieInView()]}>
-        <Lottie
-          className="absolute inset-0 w-full h-full"
-          src={lottieIconData}
-          autoplay={false}
-          loop
-          renderer="svg"
-        />
-      </LottieInteractions>
+      <Suspense fallback={null}>
+        <ProjectLottie data={lottieIconData} />
+      </Suspense>
     </div>
   );
 }
