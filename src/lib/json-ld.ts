@@ -3,36 +3,40 @@ import { locales, localizeHref } from "#paraglide/runtime.js";
 
 import profileImage from "#/assets/images/saiful.jpg";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, X_URL } from "#/constant";
+import { TECH_STACKS } from "#/constant/contents/tech-stacks";
 
 import { env } from "./env";
 import { currentLocale } from "./i18n";
 
-export const personId = `${env.VITE_SITE_URL}/#person`;
-const websiteId = `${env.VITE_SITE_URL}/#website`;
+const SCHEMA = "https://schema.org";
+const siteUrl = env.VITE_SITE_URL;
+
+const personId = `${siteUrl}/#person`;
+const websiteId = `${siteUrl}/#website`;
+
+/** Absolute, locale-aware URL for a site path. */
+const absolute = (pathname: string) =>
+  new URL(localizeHref(pathname, { locale: currentLocale() }), siteUrl).href;
 
 export function profilePageJsonLD() {
   return {
-    "@context": "https://schema.org",
+    "@context": SCHEMA,
     "@graph": [
       {
         "@type": "Person",
         "@id": personId,
         name: msg.site_name(),
         jobTitle: msg.site_role(),
-        url: env.VITE_SITE_URL,
-        image: new URL(profileImage, env.VITE_SITE_URL).href,
+        url: siteUrl,
+        image: new URL(profileImage, siteUrl).href,
         description: msg.site_description(),
         address: { "@type": "PostalAddress", addressCountry: "BD" },
         knowsAbout: [
-          "TypeScript",
-          "JavaScript",
-          "React",
-          "TanStack Start",
-          "Node.js",
-          "Cloudflare",
-          "PostgreSQL",
-          "Software architecture",
-          "API design",
+          ...new Set(
+            TECH_STACKS.flatMap(({ items }) =>
+              items.map((i) => (typeof i === "string" ? i : i.name))
+            )
+          ),
         ],
         sameAs: [LINKEDIN_URL, GITHUB_URL, X_URL],
         email: EMAIL,
@@ -40,7 +44,7 @@ export function profilePageJsonLD() {
       {
         "@type": "WebSite",
         "@id": websiteId,
-        url: env.VITE_SITE_URL,
+        url: siteUrl,
         name: msg.site_name(),
         description: msg.site_description(),
         inLanguage: locales,
@@ -49,12 +53,6 @@ export function profilePageJsonLD() {
     ],
   };
 }
-
-const absolute = (pathname: string) =>
-  new URL(
-    localizeHref(pathname, { locale: currentLocale() }),
-    env.VITE_SITE_URL
-  ).href;
 
 export function webPageJsonLD({
   pathname,
@@ -69,7 +67,7 @@ export function webPageJsonLD({
 }) {
   const url = absolute(pathname);
   return {
-    "@context": "https://schema.org",
+    "@context": SCHEMA,
     "@type": type,
     "@id": `${url}#webpage`,
     url,
@@ -87,27 +85,26 @@ export function breadcrumbJsonLD(
   name: string,
   parent?: { pathname: string; name: string }
 ) {
-  let position = 0;
-  const item = (itemName: string, itemPath: string) => ({
-    "@type": "ListItem",
-    position: ++position,
-    name: itemName,
-    item: absolute(itemPath),
-  });
+  const trail = [
+    { pathname: "/", name: msg.site_name() },
+    ...(parent ? [parent] : []),
+    { pathname, name },
+  ];
   return {
-    "@context": "https://schema.org",
+    "@context": SCHEMA,
     "@type": "BreadcrumbList",
-    itemListElement: [
-      item(msg.site_name(), "/"),
-      ...(parent ? [item(parent.name, parent.pathname)] : []),
-      item(name, pathname),
-    ],
+    itemListElement: trail.map((crumb, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: crumb.name,
+      item: absolute(crumb.pathname),
+    })),
   };
 }
 
 export function faqJsonLD(items: Array<{ q: string; a: string }>) {
   return {
-    "@context": "https://schema.org",
+    "@context": SCHEMA,
     "@type": "FAQPage",
     mainEntity: items.map((f) => ({
       "@type": "Question",
@@ -129,7 +126,7 @@ export function itemListJsonLD({
   items: Array<{ name: string; description: string; pathname: string }>;
 }) {
   return {
-    "@context": "https://schema.org",
+    "@context": SCHEMA,
     "@type": "ItemList",
     "@id": `${absolute(pathname)}#items`,
     name,
