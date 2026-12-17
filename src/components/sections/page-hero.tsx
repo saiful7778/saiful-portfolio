@@ -12,7 +12,7 @@ type PageHeroProps = {
 /** Shared subpage header: one heading, one next step, ambient background that goes static under reduced motion. */
 export function PageHero({ title, summary, children }: PageHeroProps) {
   return (
-    <section className="relative isolate flex min-h-[50svh] items-center overflow-hidden py-10 sm:py-20">
+    <section className="relative isolate flex min-h-[50svh] items-center overflow-hidden py-20">
       <DotGrid />
 
       <RiseGroup className="wrap">
