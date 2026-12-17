@@ -34,11 +34,11 @@ import { Reveal } from "#/components/motion/reveal";
 import { ProjectCard } from "#/components/ProjectCard";
 import { RainCanvas } from "#/components/RainCanvas";
 import { Section } from "#/components/Section";
-import { Badge } from "#/components/ui/badge";
 import { Button } from "#/components/ui/button";
-import { Card } from "#/components/ui/card";
+import { Card, CardContent } from "#/components/ui/card";
 import { Marquee } from "#/components/ui/marquee";
 import { Separator } from "#/components/ui/separator";
+import { TechBadge } from "#/components/ui/tech-badge";
 import { TechLogo } from "#/components/ui/tech-logo";
 import { WordRotate } from "#/components/ui/text-animate";
 import { FACTS } from "#/constant/contents/fact";
@@ -56,13 +56,13 @@ export const Route = createFileRoute("/_publicLayout/")({
   head: ({ match }) =>
     pageMetadata({
       title: {
-        absolute: msg.index_title(),
+        absolute: msg.home_page_title(),
       },
       alternates: { canonical: match.pathname },
       jsonLd: webPageJsonLD({
         pathname: match.pathname,
-        name: msg.index_title(),
-        description: msg.description(),
+        name: msg.home_page_title(),
+        description: msg.site_description(),
       }),
     }),
   component: Home,
@@ -109,12 +109,12 @@ function Home() {
 }
 
 const sections = [
-  { id: "home", label: () => msg.tick_intro(), w: 30 },
-  { id: "work", label: () => msg.tick_work(), w: 24 },
-  { id: "help", label: () => msg.tick_services(), w: 19 },
-  { id: "process", label: () => msg.tick_process(), w: 15 },
-  { id: "principles", label: () => msg.tick_principles(), w: 12 },
-  { id: "stack-snapshot", label: () => msg.tick_stack(), w: 9 },
+  { id: "home", label: () => msg.home_tick_intro(), w: 30 },
+  { id: "work", label: () => msg.nav_work(), w: 24 },
+  { id: "help", label: () => msg.nav_services(), w: 19 },
+  { id: "process", label: () => msg.home_tick_process(), w: 15 },
+  { id: "principles", label: () => msg.section_principles(), w: 12 },
+  { id: "stack-snapshot", label: () => msg.nav_stack(), w: 9 },
 ] as const;
 
 function SectionTicks() {
@@ -137,7 +137,7 @@ function SectionTicks() {
 
   return (
     <m.nav
-      aria-label={msg.ticks_label()}
+      aria-label={msg.home_ticks_label()}
       initial={{ opacity: 0, x: isRtl() ? 16 : -16 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 1.2, duration: 0.8 }}
@@ -151,7 +151,7 @@ function SectionTicks() {
             key={s.id}
             href={`#${s.id}`}
             className="group flex h-4 items-center gap-3"
-            aria-label={msg.tick_go({ label })}
+            aria-label={msg.home_tick_go({ label })}
             aria-current={on ? "true" : undefined}
           >
             <m.span
@@ -171,7 +171,11 @@ function SectionTicks() {
 }
 
 function Hero() {
-  const heroRoles = [msg.hero_role_1(), msg.hero_role_2(), msg.hero_role_3()];
+  const heroRoles = [
+    msg.home_hero_role_1(),
+    msg.home_hero_role_2(),
+    msg.home_hero_role_3(),
+  ];
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const visible = useInView(ref, { amount: 0.15 });
@@ -215,7 +219,7 @@ function Hero() {
         {/* Left: role heading + buttons */}
         <div className="order-1 lg:ps-8 xl:ps-14">
           <h1 className="text-2xl font-semibold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
-            <span className="sr-only">{`${msg.name()}, `}</span>
+            <span className="sr-only">{`${msg.site_name()}, `}</span>
             <m.span
               variants={rise}
               custom={0.15}
@@ -250,7 +254,7 @@ function Hero() {
                 className="rounded-full h-11 px-6"
                 render={<Link to="/about" />}
               >
-                {msg.hero_secondary_cta_label()}
+                {msg.action_about_me()}
               </Button>
             </m.div>
             <m.div variants={rise} custom={0.6}>
@@ -262,7 +266,7 @@ function Hero() {
                   className="rounded-full h-11 px-6"
                   render={<Link to="/" hash="work" />}
                 >
-                  {msg.hero_primary_cta_label()}
+                  {msg.action_see_work()}
                   <ArrowUpRight className="rtl:-scale-x-100" />
                 </Button>
               </Magnetic>
@@ -272,7 +276,7 @@ function Hero() {
           <m.p
             variants={rise}
             custom={1.2}
-            className="mt-8 hidden items-center gap-2 text-[13px] text-muted-foreground lg:flex"
+            className="mt-8 hidden items-center gap-2 text-xs text-muted-foreground lg:flex"
           >
             <m.span
               aria-hidden
@@ -284,7 +288,7 @@ function Hero() {
                 ease: "easeInOut",
               }}
             />
-            {msg.hero_availability()}
+            {msg.home_hero_availability()}
           </m.p>
         </div>
 
@@ -303,7 +307,7 @@ function Hero() {
               <div className="portrait-mask relative aspect-4/5 overflow-hidden rounded-t-[999px] border border-b-0 bg-card">
                 <img
                   src={profileImage}
-                  alt={msg.about_avatar_alt({ name: msg.name() })}
+                  alt={msg.common_avatar_alt({ name: msg.site_name() })}
                   width={640}
                   height={640}
                   className="h-full w-full object-cover object-top"
@@ -317,26 +321,26 @@ function Hero() {
         {/* Right: statements */}
         <div className="order-3 max-w-md space-y-4 lg:pe-8">
           <m.p variants={rise} custom={0.7} className="text-base font-medium">
-            {msg.hero_statement_1()}
+            {msg.home_hero_statement_1()}
           </m.p>
           <m.p
             variants={rise}
             custom={0.8}
             className="text-lg text-muted-foreground text-pretty"
           >
-            {msg.hero_statement_2()}
+            {msg.home_hero_statement_2()}
           </m.p>
           <m.p
             variants={rise}
             custom={0.9}
             className="text-base leading-relaxed text-muted-foreground text-pretty"
           >
-            {msg.hero_statement_3()}
+            {msg.home_hero_statement_3()}
           </m.p>
           <m.p
             variants={rise}
             custom={1.1}
-            className="flex items-center gap-2 pt-2 text-[13px] text-muted-foreground lg:hidden"
+            className="flex items-center gap-2 pt-2 text-xs text-muted-foreground lg:hidden"
           >
             <m.span
               aria-hidden
@@ -348,7 +352,7 @@ function Hero() {
                 ease: "easeInOut",
               }}
             />
-            {msg.hero_availability()}
+            {msg.home_hero_availability()}
           </m.p>
         </div>
       </m.div>
@@ -360,7 +364,7 @@ function TechMarquee() {
   return (
     <div
       role="region"
-      aria-label={msg.marquee_label()}
+      aria-label={msg.home_marquee_label()}
       className="border-y bg-card/40 mask-[linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
     >
       <Marquee
@@ -373,7 +377,7 @@ function TechMarquee() {
           <span
             key={it.name}
             dir="ltr"
-            className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-1.5 font-mono text-[13px] text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground"
+            className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground"
           >
             <TechLogo slug={it.slug} className="size-3.5" />
             {it.name}
@@ -388,7 +392,7 @@ const factIcons: Array<LucideIcon> = [Clock, Package, Layers, MessagesSquare];
 
 function Facts() {
   return (
-    <section aria-label={msg.fact_heading()} className="bg-card/50">
+    <section aria-label={msg.home_fact_heading()} className="bg-card/50">
       <dl className="wrap grid grid-cols-2 gap-px lg:grid-cols-4">
         {FACTS.map((f, i) => {
           const Icon = factIcons[i] ?? Layers;
@@ -450,7 +454,7 @@ function Paths() {
                 <h3 className="mt-3 text-xl font-semibold tracking-tight text-balance">
                   {p.title}
                 </h3>
-                <p className="my-3 text-[15px] text-muted-foreground text-pretty">
+                <p className="my-3 text-sm text-muted-foreground text-pretty">
                   {p.body}
                 </p>
                 <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2">
@@ -516,12 +520,14 @@ function Architecture() {
       }
     >
       <Reveal>
-        <Card className="overflow-hidden p-4 sm:p-8">
-          <div className="overflow-x-auto">
-            <div className="min-w-140">
-              <ArchitectureDiagram />
+        <Card>
+          <CardContent className="overflow-hidden">
+            <div className="overflow-x-auto">
+              <div className="min-w-140">
+                <ArchitectureDiagram />
+              </div>
             </div>
-          </div>
+          </CardContent>
         </Card>
         <p className="mt-4 max-w-2xl text-sm text-muted-foreground">
           {msg.home_arch_note()}
@@ -564,7 +570,7 @@ function Help() {
                       className="size-4 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1 shrink-0 text-muted-foreground group-hover:text-brand"
                     />
                   </h3>
-                  <p className="mt-2 text-[15px] text-muted-foreground text-pretty">
+                  <p className="mt-2 text-sm text-muted-foreground text-pretty">
                     {s.summary}
                   </p>
                 </Card>
@@ -591,7 +597,7 @@ function Process() {
           {WORK_PROCESSES.map((s, i) => (
             <li key={s.step} className="list-none">
               <Reveal delay={i * 120}>
-                <span className="relative flex size-7 items-center justify-center rounded-full border bg-background font-mono text-[11px] text-brand ring-4 ring-background">
+                <span className="relative flex size-7 items-center justify-center rounded-full border bg-background font-mono text-xs text-brand ring-4 ring-background">
                   {s.step}
                 </span>
                 <h3 className="mt-4 text-lg font-semibold tracking-tight">
@@ -629,7 +635,7 @@ function Principles() {
             <h3 className="text-xl font-semibold leading-snug tracking-tight text-balance">
               {p.title}
             </h3>
-            <p className="mt-3 text-[15px] text-muted-foreground text-pretty">
+            <p className="mt-3 text-sm text-muted-foreground text-pretty">
               {p.body}
             </p>
           </Reveal>
@@ -695,13 +701,7 @@ function Snapshot() {
             <ChipCloud
               items={g.items}
               getKey={(it) => it.slug}
-              className="flex flex-wrap gap-2"
-              render={(it) => (
-                <Badge variant="outline" className="gap-1.5">
-                  <TechLogo slug={it.slug} className="size-3" />
-                  {it.name}
-                </Badge>
-              )}
+              render={(it) => <TechBadge name={it.name} slug={it.slug} />}
             />
           </div>
         ))}
@@ -720,10 +720,10 @@ function FinalCta() {
             className="pointer-events-none absolute -inset-e-24 -top-24 size-72 rounded-full bg-brand/15 blur-3xl"
           />
           <h2 className="relative max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            {msg.cta_title()}
+            {msg.home_cta_title()}
           </h2>
           <p className="relative mt-4 max-w-xl text-lg text-muted-foreground text-pretty">
-            {msg.cta_body()}
+            {msg.home_cta_body()}
           </p>
           <Separator className="relative my-8 max-w-xs" />
           <div className="relative flex flex-wrap gap-3">
@@ -731,9 +731,10 @@ function FinalCta() {
               <Button
                 size="lg"
                 className="rounded-full h-11 px-6"
+                nativeButton={false}
                 render={<Link to="/contact" />}
               >
-                {msg.cta_start()}
+                {msg.nav_start()}
                 <ArrowRight
                   aria-hidden
                   className="size-4 transition-transform duration-200 rtl:-scale-x-100 rtl:group-hover:-translate-x-1 shrink-0 text-muted-foreground group-hover:text-brand group-hover:translate-x-0"
@@ -744,9 +745,10 @@ function FinalCta() {
               variant="outline"
               className="rounded-full h-11 px-6"
               size="lg"
+              nativeButton={false}
               render={<Link to="/about" />}
             >
-              {msg.cta_about()}
+              {msg.action_about_me()}
             </Button>
           </div>
         </Card>
