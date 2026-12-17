@@ -1,10 +1,8 @@
 import * as msg from "#paraglide/messages";
 import { m } from "motion/react";
 
-import { ease } from "#/lib/motion";
-
-const W = 760;
-const H = 300;
+const W = 745;
+const H = 195;
 const PHASE_SECONDS = 0.8;
 const EPS = 0.0001;
 const FADE = 0.18;
@@ -93,12 +91,12 @@ export function ArchitectureDiagram() {
     <svg
       viewBox={`0 0 ${W} ${H}`}
       role="img"
-      aria-label={msg.arch_aria()}
+      aria-label={msg.common_arch_aria()}
       className="block h-auto w-full"
       fill="none"
     >
       {/* edges */}
-      {edges.map((e, i) => {
+      {edges.map((e) => {
         const a = byId[e.a]!;
         const b = byId[e.b]!;
         const vertical = a.x === b.x;
@@ -126,46 +124,16 @@ export function ArchitectureDiagram() {
         );
         return (
           <g key={e.id}>
-            <m.line
+            <line
               x1={x1}
               y1={y1}
               x2={x2}
               y2={y2}
               stroke="var(--brand)"
               strokeOpacity={0.5}
-              strokeWidth="1.75"
+              strokeWidth="1"
               strokeDasharray="5 6"
-              initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.9, delay: 0.5 + i * 0.25 }}
             />
-            <m.g
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ delay: 1 + i * 0.25 }}
-            >
-              <rect
-                x={mx - 21}
-                y={my - 11}
-                width="42"
-                height="20"
-                rx="10"
-                fill="var(--background)"
-                stroke="var(--border)"
-              />
-              <text
-                x={mx}
-                y={my + 3.5}
-                textAnchor="middle"
-                fill="var(--muted-foreground)"
-                className="font-mono"
-                fontSize="10"
-              >
-                {e.label}
-              </text>
-            </m.g>
             {frames.positionTimes.length > 0 && (
               <m.circle
                 r="4.5"
@@ -183,18 +151,33 @@ export function ArchitectureDiagram() {
                 }}
               />
             )}
+            <g>
+              <rect
+                x={mx - 18}
+                y={my - 7}
+                width="35"
+                height="15"
+                rx="8"
+                fill="var(--background)"
+                stroke="var(--border)"
+              />
+              <text
+                x={mx}
+                y={my + 3.5}
+                textAnchor="middle"
+                fill="var(--muted-foreground)"
+                className="font-mono"
+                fontSize="8"
+              >
+                {e.label}
+              </text>
+            </g>
           </g>
         );
       })}
 
-      {nodes.map((n, i) => (
-        <m.g
-          key={n.id}
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.6, delay: i * 0.12, ease }}
-        >
+      {nodes.map((n) => (
+        <g key={n.id}>
           <rect
             x={n.x - NW / 2}
             y={n.y - NH / 2}
@@ -224,7 +207,7 @@ export function ArchitectureDiagram() {
           >
             {n.tech}
           </text>
-        </m.g>
+        </g>
       ))}
     </svg>
   );

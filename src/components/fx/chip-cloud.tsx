@@ -20,7 +20,7 @@ export function ChipCloud<T>({
 }: ChipCloudProps<T>) {
   return (
     <m.div
-      className={cn(className)}
+      className={cn("flex flex-wrap gap-2", className)}
       variants={stagger(0.035, 0.05)}
       initial="hidden"
       whileInView="show"

@@ -46,7 +46,7 @@ export function Chip({
             delay,
           },
         }}
-        className="inline-flex items-center gap-1.5 rounded-full border bg-card/50 px-3 py-1.5 font-mono text-[11px] text-foreground/80 shadow-sm backdrop-blur-sm"
+        className="inline-flex items-center gap-1.5 rounded-full border bg-card/50 px-3 py-1.5 font-mono text-xs text-foreground/80 shadow-sm backdrop-blur-sm"
       >
         <TechLogo slug={slug} className="size-3" />
         {label}
