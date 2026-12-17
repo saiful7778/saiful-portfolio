@@ -4,6 +4,7 @@ import { localizeUrl } from "#paraglide/runtime";
 import { GITHUB_URL, LINKEDIN_URL, X_URL } from "#/constant";
 import { briefsMd } from "#/constant/contents/brief";
 import { deploymentPlatformsMd } from "#/constant/contents/deployment-platforms";
+import { factsMd } from "#/constant/contents/fact";
 import { faqsMd } from "#/constant/contents/faqs";
 import { goodFitsMd } from "#/constant/contents/good-fit";
 import { growthsMd } from "#/constant/contents/growth";
@@ -83,6 +84,7 @@ export function llmsFullTxt(locale: AppLocale) {
       `Site: ${siteOrigin(locale)}`,
       "",
       heroStatementsMd(),
+      factsMd(),
       servicesMd(),
       workProcessesMd(),
       goodFitsMd(),

@@ -1,11 +1,15 @@
 import * as msg from "#paraglide/messages";
 
+import dashboardAnim from "#/assets/lottie/dashboard.json";
+import nodesAnim from "#/assets/lottie/nodes.json";
+
 import { bullets } from "./md";
 
 export type Decision = { title: string; body: string; tradeoff?: string };
 
 export type Project = {
   slug: string;
+  lottieIconData: object;
   kind: "client" | "personal" | "experiment";
   kindLabel: string;
   title: string;
@@ -27,6 +31,7 @@ export type Project = {
 export const PROJECTS: Array<Project> = [
   {
     slug: "business-data-dashboard",
+    lottieIconData: dashboardAnim,
     kind: "client",
     kindLabel: "Client project",
     title: "Business data dashboard for a US company",
@@ -104,6 +109,7 @@ export const PROJECTS: Array<Project> = [
   },
   {
     slug: "express-di-framework",
+    lottieIconData: nodesAnim,
     kind: "personal",
     kindLabel: "Personal project",
     title: "A NestJS-style framework on Express",

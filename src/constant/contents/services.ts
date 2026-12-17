@@ -1,4 +1,12 @@
 import * as msg from "#paraglide/messages";
+import {
+  CloudUpload,
+  LayoutDashboard,
+  Lightbulb,
+  Server,
+  Sparkles,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import { bullets } from "./md";
 
@@ -6,6 +14,7 @@ export const SERVICES: Array<{
   id: string;
   title: string;
   summary: string;
+  icon: LucideIcon;
   gets: Array<string>;
   goodFor: string;
 }> = [
@@ -13,6 +22,7 @@ export const SERVICES: Array<{
     id: "idea",
     title: msg.service_idea_title(),
     summary: msg.service_idea_summary(),
+    icon: Lightbulb,
     gets: [
       msg.service_idea_gets_1(),
       msg.service_idea_gets_2(),
@@ -24,6 +34,7 @@ export const SERVICES: Array<{
     id: "dashboards",
     title: msg.service_dashboards_title(),
     summary: msg.service_dashboards_summary(),
+    icon: LayoutDashboard,
     gets: [
       msg.service_dashboards_gets_1(),
       msg.service_dashboards_gets_2(),
@@ -35,6 +46,7 @@ export const SERVICES: Array<{
     id: "backend",
     title: msg.service_backend_title(),
     summary: msg.service_backend_summary(),
+    icon: Server,
     gets: [
       msg.service_backend_gets_1(),
       msg.service_backend_gets_2(),
@@ -47,6 +59,7 @@ export const SERVICES: Array<{
     id: "ai",
     title: msg.service_ai_title(),
     summary: msg.service_ai_summary(),
+    icon: Sparkles,
     gets: [
       msg.service_ai_gets_1(),
       msg.service_ai_gets_2(),
@@ -58,6 +71,7 @@ export const SERVICES: Array<{
     id: "deploy",
     title: msg.service_deploy_title(),
     summary: msg.service_deploy_summary(),
+    icon: CloudUpload,
     gets: [
       msg.service_deploy_gets_1(),
       msg.service_deploy_gets_2(),
