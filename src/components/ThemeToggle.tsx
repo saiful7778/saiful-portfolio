@@ -3,11 +3,10 @@ import { Moon, Sun } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
 
 import { Button } from "#/components/ui/button";
-import { isDark, useTheme } from "#/hooks/useTheme";
+import { useTheme } from "#/hooks/useTheme";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
-  const dark = isDark(theme);
+  const { dark, setTheme } = useTheme();
 
   return (
     <Button
