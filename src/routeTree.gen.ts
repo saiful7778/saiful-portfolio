@@ -20,6 +20,8 @@ import { Route as PublicLayoutIndexRouteImport } from './routes/_publicLayout/in
 import { Route as PublicLayoutAboutRouteImport } from './routes/_publicLayout/about'
 import { Route as PublicLayoutContactRouteImport } from './routes/_publicLayout/contact'
 import { Route as PublicLayoutStackRouteImport } from './routes/_publicLayout/stack'
+import { Route as PublicLayoutCaseStudiesIndexRouteImport } from './routes/_publicLayout/case-studies/index'
+import { Route as PublicLayoutCaseStudiesSlugRouteImport } from './routes/_publicLayout/case-studies/$slug'
 import { Route as PublicLayoutServicesIndexRouteImport } from './routes/_publicLayout/services/index'
 import { Route as PublicLayoutServicesServiceSlugRouteImport } from './routes/_publicLayout/services/$serviceSlug'
 import { Route as PublicLayoutWorksIndexRouteImport } from './routes/_publicLayout/works/index'
@@ -79,6 +81,18 @@ const PublicLayoutStackRoute = PublicLayoutStackRouteImport.update({
   path: '/stack',
   getParentRoute: () => PublicLayoutRoute,
 } as any)
+const PublicLayoutCaseStudiesIndexRoute =
+  PublicLayoutCaseStudiesIndexRouteImport.update({
+    id: '/case-studies/',
+    path: '/case-studies/',
+    getParentRoute: () => PublicLayoutRoute,
+  } as any)
+const PublicLayoutCaseStudiesSlugRoute =
+  PublicLayoutCaseStudiesSlugRouteImport.update({
+    id: '/case-studies/$slug',
+    path: '/case-studies/$slug',
+    getParentRoute: () => PublicLayoutRoute,
+  } as any)
 const PublicLayoutServicesIndexRoute =
   PublicLayoutServicesIndexRouteImport.update({
     id: '/services/',
@@ -114,8 +128,10 @@ export interface FileRoutesByFullPath {
   '/about': typeof PublicLayoutAboutRoute
   '/contact': typeof PublicLayoutContactRoute
   '/stack': typeof PublicLayoutStackRoute
+  '/case-studies/$slug': typeof PublicLayoutCaseStudiesSlugRoute
   '/services/$serviceSlug': typeof PublicLayoutServicesServiceSlugRoute
   '/works/$wordSlug': typeof PublicLayoutWorksWordSlugRoute
+  '/case-studies/': typeof PublicLayoutCaseStudiesIndexRoute
   '/services/': typeof PublicLayoutServicesIndexRoute
   '/works/': typeof PublicLayoutWorksIndexRoute
 }
@@ -130,8 +146,10 @@ export interface FileRoutesByTo {
   '/contact': typeof PublicLayoutContactRoute
   '/stack': typeof PublicLayoutStackRoute
   '/': typeof PublicLayoutIndexRoute
+  '/case-studies/$slug': typeof PublicLayoutCaseStudiesSlugRoute
   '/services/$serviceSlug': typeof PublicLayoutServicesServiceSlugRoute
   '/works/$wordSlug': typeof PublicLayoutWorksWordSlugRoute
+  '/case-studies': typeof PublicLayoutCaseStudiesIndexRoute
   '/services': typeof PublicLayoutServicesIndexRoute
   '/works': typeof PublicLayoutWorksIndexRoute
 }
@@ -148,8 +166,10 @@ export interface FileRoutesById {
   '/_publicLayout/contact': typeof PublicLayoutContactRoute
   '/_publicLayout/stack': typeof PublicLayoutStackRoute
   '/_publicLayout/': typeof PublicLayoutIndexRoute
+  '/_publicLayout/case-studies/$slug': typeof PublicLayoutCaseStudiesSlugRoute
   '/_publicLayout/services/$serviceSlug': typeof PublicLayoutServicesServiceSlugRoute
   '/_publicLayout/works/$wordSlug': typeof PublicLayoutWorksWordSlugRoute
+  '/_publicLayout/case-studies/': typeof PublicLayoutCaseStudiesIndexRoute
   '/_publicLayout/services/': typeof PublicLayoutServicesIndexRoute
   '/_publicLayout/works/': typeof PublicLayoutWorksIndexRoute
 }
@@ -166,8 +186,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/stack'
+    | '/case-studies/$slug'
     | '/services/$serviceSlug'
     | '/works/$wordSlug'
+    | '/case-studies/'
     | '/services/'
     | '/works/'
   fileRoutesByTo: FileRoutesByTo
@@ -182,8 +204,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/stack'
     | '/'
+    | '/case-studies/$slug'
     | '/services/$serviceSlug'
     | '/works/$wordSlug'
+    | '/case-studies'
     | '/services'
     | '/works'
   id:
@@ -199,8 +223,10 @@ export interface FileRouteTypes {
     | '/_publicLayout/contact'
     | '/_publicLayout/stack'
     | '/_publicLayout/'
+    | '/_publicLayout/case-studies/$slug'
     | '/_publicLayout/services/$serviceSlug'
     | '/_publicLayout/works/$wordSlug'
+    | '/_publicLayout/case-studies/'
     | '/_publicLayout/services/'
     | '/_publicLayout/works/'
   fileRoutesById: FileRoutesById
@@ -294,6 +320,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicLayoutStackRouteImport
       parentRoute: typeof PublicLayoutRoute
     }
+    '/_publicLayout/case-studies/': {
+      id: '/_publicLayout/case-studies/'
+      path: '/case-studies'
+      fullPath: '/case-studies/'
+      preLoaderRoute: typeof PublicLayoutCaseStudiesIndexRouteImport
+      parentRoute: typeof PublicLayoutRoute
+    }
+    '/_publicLayout/case-studies/$slug': {
+      id: '/_publicLayout/case-studies/$slug'
+      path: '/case-studies/$slug'
+      fullPath: '/case-studies/$slug'
+      preLoaderRoute: typeof PublicLayoutCaseStudiesSlugRouteImport
+      parentRoute: typeof PublicLayoutRoute
+    }
     '/_publicLayout/services/': {
       id: '/_publicLayout/services/'
       path: '/services'
@@ -330,8 +370,10 @@ interface PublicLayoutRouteChildren {
   PublicLayoutContactRoute: typeof PublicLayoutContactRoute
   PublicLayoutStackRoute: typeof PublicLayoutStackRoute
   PublicLayoutIndexRoute: typeof PublicLayoutIndexRoute
+  PublicLayoutCaseStudiesSlugRoute: typeof PublicLayoutCaseStudiesSlugRoute
   PublicLayoutServicesServiceSlugRoute: typeof PublicLayoutServicesServiceSlugRoute
   PublicLayoutWorksWordSlugRoute: typeof PublicLayoutWorksWordSlugRoute
+  PublicLayoutCaseStudiesIndexRoute: typeof PublicLayoutCaseStudiesIndexRoute
   PublicLayoutServicesIndexRoute: typeof PublicLayoutServicesIndexRoute
   PublicLayoutWorksIndexRoute: typeof PublicLayoutWorksIndexRoute
 }
@@ -341,8 +383,10 @@ const PublicLayoutRouteChildren: PublicLayoutRouteChildren = {
   PublicLayoutContactRoute: PublicLayoutContactRoute,
   PublicLayoutStackRoute: PublicLayoutStackRoute,
   PublicLayoutIndexRoute: PublicLayoutIndexRoute,
+  PublicLayoutCaseStudiesSlugRoute: PublicLayoutCaseStudiesSlugRoute,
   PublicLayoutServicesServiceSlugRoute: PublicLayoutServicesServiceSlugRoute,
   PublicLayoutWorksWordSlugRoute: PublicLayoutWorksWordSlugRoute,
+  PublicLayoutCaseStudiesIndexRoute: PublicLayoutCaseStudiesIndexRoute,
   PublicLayoutServicesIndexRoute: PublicLayoutServicesIndexRoute,
   PublicLayoutWorksIndexRoute: PublicLayoutWorksIndexRoute,
 }

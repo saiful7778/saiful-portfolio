@@ -17,6 +17,13 @@ export const PAGES = () =>
       priority: 0.9,
     },
     {
+      path: "/case-studies",
+      label: msg.nav_case_studies(),
+      summary: msg.nav_case_studies_summary(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       path: "/services",
       label: msg.nav_services(),
       summary: msg.nav_services_summary(),

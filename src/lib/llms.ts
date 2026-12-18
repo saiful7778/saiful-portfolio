@@ -3,6 +3,7 @@ import { localizeUrl } from "#paraglide/runtime";
 
 import { GITHUB_URL, LINKEDIN_URL, PAGES, X_URL } from "#/constant";
 import { briefsMd } from "#/constant/contents/brief";
+import { caseStudiesMd } from "#/constant/contents/case-studies";
 import { deploymentPlatformsMd } from "#/constant/contents/deployment-platforms";
 import { factsMd } from "#/constant/contents/fact";
 import { faqsMd } from "#/constant/contents/faqs";
@@ -77,6 +78,7 @@ export function llmsFullTxt(locale: AppLocale) {
       briefsMd(),
       projectsMd(),
       projectExperiencesMd(),
+      caseStudiesMd(),
       `## ${msg.nav_about()}`,
       "",
       workTimeLineMd(),
