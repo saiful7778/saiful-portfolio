@@ -23,6 +23,11 @@ export async function isRateLimited(req: Request): Promise<boolean> {
   const ip = req.headers.get("cf-connecting-ip");
   if (!ip) return false;
 
+  // `pnpm build` prerenders every page through the local preview server, all
+  // from loopback, which would exhaust a single bucket. Cloudflare always
+  // overwrites cf-connecting-ip at the edge, so this cannot be spoofed.
+  if (ip === "127.0.0.1" || ip === "::1") return false;
+
   const { success } = await env.RATE_LIMITER.limit({ key: ip });
   return !success;
 }
