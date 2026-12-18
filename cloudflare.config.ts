@@ -6,6 +6,7 @@ export default {
     compatibilityDate: "2026-12-08",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "src/server.ts",
+    assets: { htmlHandling: "drop-trailing-slash" },
     domains: ["saifulislamrafi.com"],
     env: {
       RATE_LIMITER: {
