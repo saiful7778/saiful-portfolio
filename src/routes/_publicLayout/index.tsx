@@ -479,7 +479,7 @@ function Work() {
       id="work"
       eyebrow={msg.home_work_eyebrow()}
       title={msg.home_work_title()}
-      action={<SeeMoreLink to="/work">{msg.home_work_all()}</SeeMoreLink>}
+      action={<SeeMoreLink to="/works">{msg.home_work_all()}</SeeMoreLink>}
     >
       <div className="grid gap-5 lg:grid-cols-3">
         {PROJECTS.filter((p) => p.featured).map((p, i) => (
@@ -505,7 +505,7 @@ function Architecture() {
       className="border-t"
       action={
         <Link
-          to="/work/$wordSlug"
+          to="/works/$wordSlug"
           params={{ wordSlug: "business-data-dashboard" }}
           className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand"
         >

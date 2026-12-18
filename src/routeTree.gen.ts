@@ -21,8 +21,8 @@ import { Route as PublicLayoutAboutRouteImport } from './routes/_publicLayout/ab
 import { Route as PublicLayoutContactRouteImport } from './routes/_publicLayout/contact'
 import { Route as PublicLayoutServicesRouteImport } from './routes/_publicLayout/services'
 import { Route as PublicLayoutStackRouteImport } from './routes/_publicLayout/stack'
-import { Route as PublicLayoutWorkIndexRouteImport } from './routes/_publicLayout/work/index'
-import { Route as PublicLayoutWorkWordSlugRouteImport } from './routes/_publicLayout/work/$wordSlug'
+import { Route as PublicLayoutWorkIndexRouteImport } from './routes/_publicLayout/works/index'
+import { Route as PublicLayoutWorkWordSlugRouteImport } from './routes/_publicLayout/works/$wordSlug'
 
 const PublicLayoutRoute = PublicLayoutRouteImport.update({
   id: '/_publicLayout',
@@ -84,14 +84,14 @@ const PublicLayoutStackRoute = PublicLayoutStackRouteImport.update({
   getParentRoute: () => PublicLayoutRoute,
 } as any)
 const PublicLayoutWorkIndexRoute = PublicLayoutWorkIndexRouteImport.update({
-  id: '/work/',
-  path: '/work/',
+  id: '/works/',
+  path: '/works/',
   getParentRoute: () => PublicLayoutRoute,
 } as any)
 const PublicLayoutWorkWordSlugRoute =
   PublicLayoutWorkWordSlugRouteImport.update({
-    id: '/work/$wordSlug',
-    path: '/work/$wordSlug',
+    id: '/works/$wordSlug',
+    path: '/works/$wordSlug',
     getParentRoute: () => PublicLayoutRoute,
   } as any)
 
@@ -107,8 +107,8 @@ export interface FileRoutesByFullPath {
   '/contact': typeof PublicLayoutContactRoute
   '/services': typeof PublicLayoutServicesRoute
   '/stack': typeof PublicLayoutStackRoute
-  '/work/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
-  '/work/': typeof PublicLayoutWorkIndexRoute
+  '/works/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
+  '/works/': typeof PublicLayoutWorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/humans.txt': typeof HumansDottxtRoute
@@ -122,8 +122,8 @@ export interface FileRoutesByTo {
   '/services': typeof PublicLayoutServicesRoute
   '/stack': typeof PublicLayoutStackRoute
   '/': typeof PublicLayoutIndexRoute
-  '/work/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
-  '/work': typeof PublicLayoutWorkIndexRoute
+  '/works/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
+  '/works': typeof PublicLayoutWorkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -139,8 +139,8 @@ export interface FileRoutesById {
   '/_publicLayout/services': typeof PublicLayoutServicesRoute
   '/_publicLayout/stack': typeof PublicLayoutStackRoute
   '/_publicLayout/': typeof PublicLayoutIndexRoute
-  '/_publicLayout/work/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
-  '/_publicLayout/work/': typeof PublicLayoutWorkIndexRoute
+  '/_publicLayout/works/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
+  '/_publicLayout/works/': typeof PublicLayoutWorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -156,8 +156,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/services'
     | '/stack'
-    | '/work/$wordSlug'
-    | '/work/'
+    | '/works/$wordSlug'
+    | '/works/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/humans.txt'
@@ -171,8 +171,8 @@ export interface FileRouteTypes {
     | '/services'
     | '/stack'
     | '/'
-    | '/work/$wordSlug'
-    | '/work'
+    | '/works/$wordSlug'
+    | '/works'
   id:
     | '__root__'
     | '/_publicLayout'
@@ -187,8 +187,8 @@ export interface FileRouteTypes {
     | '/_publicLayout/services'
     | '/_publicLayout/stack'
     | '/_publicLayout/'
-    | '/_publicLayout/work/$wordSlug'
-    | '/_publicLayout/work/'
+    | '/_publicLayout/works/$wordSlug'
+    | '/_publicLayout/works/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -287,17 +287,17 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicLayoutStackRouteImport
       parentRoute: typeof PublicLayoutRoute
     }
-    '/_publicLayout/work/': {
-      id: '/_publicLayout/work/'
-      path: '/work'
-      fullPath: '/work/'
+    '/_publicLayout/works/': {
+      id: '/_publicLayout/works/'
+      path: '/works'
+      fullPath: '/works/'
       preLoaderRoute: typeof PublicLayoutWorkIndexRouteImport
       parentRoute: typeof PublicLayoutRoute
     }
-    '/_publicLayout/work/$wordSlug': {
-      id: '/_publicLayout/work/$wordSlug'
-      path: '/work/$wordSlug'
-      fullPath: '/work/$wordSlug'
+    '/_publicLayout/works/$wordSlug': {
+      id: '/_publicLayout/works/$wordSlug'
+      path: '/works/$wordSlug'
+      fullPath: '/works/$wordSlug'
       preLoaderRoute: typeof PublicLayoutWorkWordSlugRouteImport
       parentRoute: typeof PublicLayoutRoute
     }

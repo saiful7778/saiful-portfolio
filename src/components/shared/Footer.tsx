@@ -22,7 +22,7 @@ export function Footer() {
 
   const nav = [
     { to: "/", label: msg.nav_home() },
-    { to: "/work", label: msg.nav_work() },
+    { to: "/works", label: msg.nav_work() },
     { to: "/services", label: msg.nav_services() },
     { to: "/about", label: msg.nav_about() },
     { to: "/stack", label: msg.nav_stack() },

@@ -17,7 +17,7 @@ const ProjectLottie = lazy(() => import("./project-lottie"));
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
-      to="/work/$wordSlug"
+      to="/works/$wordSlug"
       params={{ wordSlug: project.slug }}
       className="group block h-full rounded-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >

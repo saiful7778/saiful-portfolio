@@ -25,7 +25,7 @@ function siteOrigin(locale: AppLocale) {
 
 const PAGES = [
   { path: "/", label: msg.nav_home, summary: msg.nav_home_summary },
-  { path: "/work", label: msg.nav_work, summary: msg.nav_work_summary },
+  { path: "/works", label: msg.nav_work, summary: msg.nav_work_summary },
   {
     path: "/services",
     label: msg.nav_services,

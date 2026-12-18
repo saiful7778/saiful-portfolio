@@ -23,7 +23,7 @@ import { ThemeToggle } from "../ThemeToggle";
 
 const nav = [
   { to: "/", icon: House, label: () => msg.nav_home() },
-  { to: "/work", icon: Briefcase, label: () => msg.nav_work() },
+  { to: "/works", icon: Briefcase, label: () => msg.nav_work() },
   { to: "/services", icon: Wrench, label: () => msg.nav_services() },
   { to: "/about", icon: User, label: () => msg.nav_about() },
   { to: "/stack", icon: Layers, label: () => msg.nav_stack() },

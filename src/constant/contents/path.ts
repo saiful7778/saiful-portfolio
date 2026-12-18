@@ -18,7 +18,7 @@ export const PATHS = (): Array<{
     links: [
       {
         label: msg.nav_work(),
-        to: "/work",
+        to: "/works",
       },
       {
         label: msg.nav_stack(),

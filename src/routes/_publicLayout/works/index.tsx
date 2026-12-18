@@ -13,7 +13,7 @@ import type { Project } from "#/constant/contents/projects";
 import { pageMetadata } from "#/lib/build-metadata";
 import { breadcrumbJsonLD, itemListJsonLD, webPageJsonLD } from "#/lib/json-ld";
 
-export const Route = createFileRoute("/_publicLayout/work/")({
+export const Route = createFileRoute("/_publicLayout/works/")({
   head: ({ match }) =>
     pageMetadata({
       title: msg.work_page_title(),
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/_publicLayout/work/")({
           items: PROJECTS.map((p) => ({
             name: p.title,
             description: p.summary,
-            pathname: `/work/${p.slug}`,
+            pathname: `/works/${p.slug}`,
           })),
         }),
       ],
@@ -115,7 +115,7 @@ function WorkPage() {
 function ProjectRow({ project }: { project: Project }) {
   return (
     <Link
-      to="/work/$wordSlug"
+      to="/works/$wordSlug"
       params={{ wordSlug: project.slug }}
       className="group grid gap-3 px-2 py-6 outline-none transition-colors hover:bg-card/70 focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:grid-cols-[1fr_auto] sm:gap-10"
     >

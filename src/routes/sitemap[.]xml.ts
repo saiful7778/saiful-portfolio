@@ -15,7 +15,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: 1.0,
           },
           {
-            path: "/work",
+            path: "/works",
             changeFrequency: "monthly",
             priority: 0.9,
           },
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: 0.7,
           },
           ...PROJECTS.map((p) => ({
-            path: `/work/${p.slug}`,
+            path: `/works/${p.slug}`,
             priority: p.featured ? 0.8 : 0.6,
           })),
         ];

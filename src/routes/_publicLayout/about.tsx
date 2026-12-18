@@ -265,7 +265,7 @@ function AboutPage() {
               variant="outline"
               className="h-11 rounded-full px-6"
               nativeButton={false}
-              render={<Link to="/work" />}
+              render={<Link to="/works" />}
             >
               {msg.action_see_work()}
             </Button>

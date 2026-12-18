@@ -18,7 +18,7 @@ import { useDrawProgress } from "#/hooks/useDrawProgress";
 import { pageMetadata } from "#/lib/build-metadata";
 import { breadcrumbJsonLD, webPageJsonLD } from "#/lib/json-ld";
 
-export const Route = createFileRoute("/_publicLayout/work/$wordSlug")({
+export const Route = createFileRoute("/_publicLayout/works/$wordSlug")({
   loader: ({ params }) => {
     const totalProjectLength = PROJECTS.length;
     const projectIdx = PROJECTS.findIndex((p) => p.slug === params.wordSlug);
@@ -46,7 +46,7 @@ export const Route = createFileRoute("/_publicLayout/work/$wordSlug")({
           description: loaderData?.project.summary ?? msg.nav_work_summary(),
         }),
         breadcrumbJsonLD(match.pathname, title, {
-          pathname: "/work",
+          pathname: "/works",
           name: msg.nav_work(),
         }),
       ],
@@ -67,7 +67,7 @@ function RouteComponent() {
         <RiseGroup>
           <RiseItem>
             <Link
-              to="/work"
+              to="/works"
               className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <ArrowLeft size={14} className="rtl:-scale-x-100" />{" "}
@@ -265,7 +265,7 @@ function RouteComponent() {
         <div className="wrap grid gap-px sm:grid-cols-2">
           {prevProject && (
             <Link
-              to="/work/$wordSlug"
+              to="/works/$wordSlug"
               params={{ wordSlug: prevProject.slug }}
               className="group py-8 pe-4"
             >
@@ -283,7 +283,7 @@ function RouteComponent() {
           )}
           {nextProject && (
             <Link
-              to="/work/$wordSlug"
+              to="/works/$wordSlug"
               params={{ wordSlug: nextProject.slug }}
               className="group py-8 sm:ps-4 sm:text-end"
             >
