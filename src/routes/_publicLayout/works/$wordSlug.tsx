@@ -61,7 +61,7 @@ function RouteComponent() {
   const progress = useDrawProgress(listRef);
 
   return (
-    <article>
+    <article dir="ltr">
       <header className="wrap pb-10 pt-28 sm:pt-32 relative isolate">
         <DotGrid />
         <RiseGroup>

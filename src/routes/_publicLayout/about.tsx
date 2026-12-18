@@ -84,7 +84,7 @@ function AboutPage() {
         eyebrow={msg.about_journey_eyebrow()}
         title={msg.about_journey_title()}
       >
-        <ol className="max-w-3xl border-l space-y-6">
+        <ol className="max-w-3xl ltr:border-l rtl:border-r space-y-6">
           {WORK_TIMELINE().map((t, i) => (
             <Reveal key={t.title} delay={i * 70}>
               <li className="relative list-none pb-10 ps-8 last:pb-0">

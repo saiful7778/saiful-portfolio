@@ -452,7 +452,7 @@ export function Navbar() {
 
 function WorksMenu() {
   return (
-    <div className="grid">
+    <div className="grid" dir="ltr">
       {PROJECTS.map((p) => (
         <NavigationMenuLink
           key={p.slug}
@@ -467,7 +467,7 @@ function WorksMenu() {
         className="justify-between hover:text-foreground text-xs font-medium text-muted-foreground"
       >
         {msg.nav_work_all()}
-        <ArrowRight className="rtl:-scale-x-100" />
+        <ArrowRight />
       </NavigationMenuLink>
     </div>
   );
