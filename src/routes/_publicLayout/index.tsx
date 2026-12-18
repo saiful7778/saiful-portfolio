@@ -30,8 +30,8 @@ import { Spotlight } from "#/components/fx/spotlight";
 import { ArchitectureDiagram } from "#/components/graphics/architecture-diagram";
 import { OrbitScene } from "#/components/graphics/orbit-scene";
 import { Reveal } from "#/components/motion/reveal";
+import ParticleRays from "#/components/ParticleRays";
 import { ProjectCard } from "#/components/ProjectCard";
-import { RainCanvas } from "#/components/RainCanvas";
 import { Section } from "#/components/Section";
 import { Button } from "#/components/ui/button";
 import { Card, CardContent } from "#/components/ui/card";
@@ -200,7 +200,27 @@ function Hero() {
       onPointerMove={onPointerMove}
       className="relative isolate flex min-h-svh items-center overflow-hidden pb-16 pt-28 lg:pt-24"
     >
-      {!reduce && <RainCanvas active={visible} />}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-60"
+      >
+        <ParticleRays
+          color="#0d9488"
+          particleColor="#5eead4"
+          angle={24}
+          spread={2}
+          particleCount={3500}
+          sparkle={1}
+          rippleStrength={1}
+          intro={true}
+          intensity={0.9}
+          length={1.35}
+          originX={0.23}
+          rayCount={22}
+          particleSize={1.7}
+          speed={0.7}
+        />
+      </div>
       <Aurora />
       <DotGrid />
       <div
