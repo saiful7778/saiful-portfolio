@@ -9,6 +9,7 @@ export const localeMeta: Record<
 > = {
   en: { label: "English", short: "EN", ogLocale: "en_US" },
   ar: { label: "العربية", short: "عربي", ogLocale: "ar_AR" },
+  fr: { label: "Français", short: "FR", ogLocale: "fr_FR" },
 };
 
 export const currentLocale = () => getLocale();

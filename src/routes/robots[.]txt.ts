@@ -40,8 +40,10 @@ export const Route = createFileRoute("/robots.txt")({
             comments: [
               `LLM-readable summary (English): ${localizeUrl("/llms.txt", { locale: "en" }).href}`,
               `LLM-readable summary (Arabic): ${localizeUrl("/llms.txt", { locale: "ar" }).href}`,
+              `LLM-readable summary (French): ${localizeUrl("/llms.txt", { locale: "fr" }).href}`,
               `Full content (English): ${localizeUrl("/llms-full.txt", { locale: "en" }).href}`,
               `Full content (Arabic): ${localizeUrl("/llms-full.txt", { locale: "ar" }).href}`,
+              `Full content (French): ${localizeUrl("/llms-full.txt", { locale: "fr" }).href}`,
             ],
             host: origin.hostname,
           }),

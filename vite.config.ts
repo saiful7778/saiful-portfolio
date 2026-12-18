@@ -35,7 +35,7 @@ const config = defineConfig({
     }),
     tailwindcss(),
     tanstackStart({
-      pages: [{ path: "/" }, { path: "/ar" }],
+      pages: [{ path: "/" }, { path: "/ar" }, { path: "/fr" }],
       prerender: { enabled: true, crawlLinks: true },
     }),
     viteReact(),

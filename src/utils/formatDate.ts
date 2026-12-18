@@ -1,12 +1,12 @@
 import { TZDate } from "@date-fns/tz";
 import { formatDate } from "date-fns";
 import type { FormatOptions } from "date-fns";
-import { ar, enUS } from "date-fns/locale";
+import { ar, enUS, fr } from "date-fns/locale";
 
 import type { AppLocale } from "#/lib/i18n";
 
 const DEFAULT_TIMEZONE = "Asia/Dhaka";
-const DATE_LOCALES = { en: enUS, ar } as const;
+const DATE_LOCALES = { en: enUS, ar, fr } as const;
 
 /** Input accepted by the formatter. */
 type DateInput = Date | string | number;
@@ -42,7 +42,7 @@ function toTZDate(dateValue: DateInput, timezone?: string | null): TZDate {
  * @param dateValue - Date, ISO string, or Unix timestamp (ms)
  * @param formatStr - date-fns format pattern (e.g., "PPP p")
  * @param timezone  - IANA timezone identifier; falsy values fall back to DEFAULT_TIMEZONE
- * @param options   - Optional date-fns options; `locale` accepts "en" | "ar" or a date-fns Locale
+ * @param options   - Optional date-fns options; `locale` accepts an app locale code or a date-fns Locale
  */
 export function formatDateTz(
   dateValue: DateInput,
