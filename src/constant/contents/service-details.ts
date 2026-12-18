@@ -43,6 +43,14 @@ export type ServiceDetail = {
   related: Array<string>;
 };
 
+export const SERVICE_SLUGS = [
+  "saas-mvp-development",
+  "business-dashboards",
+  "backend-api-development",
+  "ai-integration",
+  "web-application-development",
+] as const;
+
 /** A function, not a constant, because messages resolve per request. */
 export const SERVICE_DETAILS = (): Array<ServiceDetail> => [
   {
