@@ -20,6 +20,7 @@ import { DEPLOYMENT_PLATFORMS } from "#/constant/contents/deployment-platforms";
 import { TECH_STACKS } from "#/constant/contents/tech-stacks";
 import { pageMetadata } from "#/lib/build-metadata";
 import { breadcrumbJsonLD, webPageJsonLD } from "#/lib/json-ld";
+import { formatNumber } from "#/utils/formatNumber";
 
 export const Route = createFileRoute("/_publicLayout/stack")({
   head: ({ match }) =>
@@ -137,7 +138,7 @@ function StackPage() {
                       {g.note}
                     </CardDescription>
                   )}
-                  <CardAction>{g.items.length}</CardAction>
+                  <CardAction>{formatNumber(g.items.length)}</CardAction>
                 </CardHeader>
                 <CardContent>
                   <ChipCloud
