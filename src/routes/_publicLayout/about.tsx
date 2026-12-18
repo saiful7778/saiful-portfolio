@@ -21,6 +21,7 @@ import { WORK_TIMELINE } from "#/constant/contents/work";
 import { AI_WORKFLOW_STEPS } from "#/constant/contents/workflow";
 import { pageMetadata } from "#/lib/build-metadata";
 import { breadcrumbJsonLD, webPageJsonLD } from "#/lib/json-ld";
+import { formatNumber } from "#/utils/formatNumber";
 
 export const Route = createFileRoute("/_publicLayout/about")({
   head: ({ match }) =>
@@ -120,7 +121,7 @@ function AboutPage() {
             <Reveal key={p.title} delay={(i % 2) * 70} className="h-full">
               <article className="group h-full rounded-2xl border bg-card/40 p-6 transition-colors duration-200 hover:bg-card/70">
                 <p className="font-mono text-xs font-medium tracking-[0.18em] text-brand">
-                  {String(i + 1).padStart(2, "0")}
+                  {formatNumber(i + 1).padStart(2, formatNumber(0))}
                 </p>
                 <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight text-balance">
                   {p.title}
@@ -161,7 +162,7 @@ function AboutPage() {
                     className="inline-flex h-9 w-9 items-center justify-center rounded-full border bg-card font-mono text-xs font-medium text-brand"
                     aria-hidden="true"
                   >
-                    {String(i + 1).padStart(2, "0")}
+                    {formatNumber(i + 1).padStart(2, formatNumber(0))}
                   </span>
                   <p className="pt-1.5 text-sm leading-relaxed text-foreground/90 text-pretty">
                     {s}

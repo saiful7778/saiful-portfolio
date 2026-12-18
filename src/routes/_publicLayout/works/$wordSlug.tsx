@@ -17,6 +17,7 @@ import { PROJECTS } from "#/constant/contents/projects";
 import { useDrawProgress } from "#/hooks/useDrawProgress";
 import { pageMetadata } from "#/lib/build-metadata";
 import { breadcrumbJsonLD, webPageJsonLD } from "#/lib/json-ld";
+import { formatNumber } from "#/utils/formatNumber";
 
 export const Route = createFileRoute("/_publicLayout/works/$wordSlug")({
   loader: ({ params }) => {
@@ -186,7 +187,7 @@ function RouteComponent() {
                     aria-hidden
                   />
                   <span className="pt-1 font-mono text-sm text-brand">
-                    {String(n + 1).padStart(2, "0")}
+                    {formatNumber(n + 1).padStart(2, formatNumber(0))}
                   </span>
                   <span className="text-pretty">{a}</span>
                 </li>

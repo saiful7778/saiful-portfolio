@@ -23,6 +23,7 @@ import type {
 } from "#/constant/contents/service-details";
 import { pageMetadata } from "#/lib/build-metadata";
 import { breadcrumbJsonLD, faqJsonLD, webPageJsonLD } from "#/lib/json-ld";
+import { formatNumber } from "#/utils/formatNumber";
 
 export const Route = createFileRoute("/_publicLayout/services/$serviceSlug")({
   loader: ({ params }) => {
@@ -294,7 +295,7 @@ function SectionBlock({ section }: { section: ServiceSection }) {
             <li key={group.title} className="list-none bg-background">
               <Reveal delay={index * 60} className="h-full p-6">
                 <p className="font-mono text-sm text-brand">
-                  {String(index + 1).padStart(2, "0")}
+                  {formatNumber(index + 1).padStart(2, formatNumber(0))}
                 </p>
                 <h3 className="mt-2 text-lg font-semibold tracking-tight">
                   {group.title}
