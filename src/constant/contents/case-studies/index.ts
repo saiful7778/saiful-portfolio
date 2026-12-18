@@ -1,5 +1,3 @@
-import * as msg from "#paraglide/messages";
-
 import { browserImageProcessing } from "./browser-image-processing";
 import { browserPdfGeneration } from "./browser-pdf-generation";
 import { clientSideProcessingArchitecture } from "./client-side-processing-architecture";
@@ -29,24 +27,18 @@ export function getCaseStudiesByProject(projectSlug: string): Array<CaseStudy> {
 
 export const CASE_STUDY_CATEGORIES: Array<{
   value: string;
-  label: () => string;
+  label: string;
 }> = [
-  { value: "backend-architecture", label: msg.case_studies_cat_backend },
-  { value: "real-time-systems", label: msg.case_studies_cat_realtime },
-  {
-    value: "event-driven-architecture",
-    label: msg.case_studies_cat_event_driven,
-  },
-  {
-    value: "performance-optimization",
-    label: msg.case_studies_cat_performance,
-  },
-  { value: "file-and-media-processing", label: msg.case_studies_cat_media },
+  { value: "backend-architecture", label: "Backend architecture" },
+  { value: "real-time-systems", label: "Real-time systems" },
+  { value: "event-driven-architecture", label: "Event-driven architecture" },
+  { value: "performance-optimization", label: "Performance optimization" },
+  { value: "file-and-media-processing", label: "File & media processing" },
   {
     value: "infrastructure-and-observability",
-    label: msg.case_studies_cat_infra,
+    label: "Infrastructure & observability",
   },
-  { value: "system-design", label: msg.case_studies_cat_system_design },
+  { value: "system-design", label: "System design" },
 ];
 
 export function caseStudiesMd() {

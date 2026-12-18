@@ -76,7 +76,7 @@ function CaseStudiesPage() {
               active={filter === c.value}
               onClick={() => setFilter(c.value)}
             >
-              {c.label()}
+              {c.label}
             </FilterBtn>
           ))}
         </div>
