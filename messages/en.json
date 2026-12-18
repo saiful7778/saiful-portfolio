@@ -832,6 +832,8 @@
   "stack_page_title": "Technology Stack & Engineering Skills",
   "stack_patterns_note": "These are representative patterns, not templates. The final architecture follows the project’s requirements.",
   "stack_see_project": "See the stack in a real project",
+  "stack_studying_eyebrow": "Studying",
+  "stack_studying_note": "Concepts I understand and use in design decisions, but have not yet proven under production load.",
   "stack_studying_title": "Concepts I study and design with.",
   "stack_worked_heading": "Worked with",
   "stack_worked_title": "Used in client work or personal projects.",

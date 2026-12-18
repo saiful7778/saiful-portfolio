@@ -39,54 +39,50 @@ export const Route = createFileRoute("/_publicLayout/stack")({
   component: StackPage,
 });
 
-export const studying = {
-  title: "Studying",
-  note: "Concepts I understand and use in design decisions, but have not yet proven under production load.",
-  items: [
-    "Clean Architecture",
-    "Domain-Driven Design",
-    "Modular monoliths",
-    "Dependency Injection and IoC",
-    "SOLID and OOP",
-    "Data structures and algorithms",
-    "Event-driven architecture (Redis Pub/Sub only so far)",
-    "Microservices and distributed systems",
-    "Retrieval-Augmented Generation (RAG)",
-  ],
-};
+const STUDYING_ITEMS = [
+  "Clean Architecture",
+  "Domain-Driven Design",
+  "Modular monoliths",
+  "Dependency Injection and IoC",
+  "SOLID and OOP",
+  "Data structures and algorithms",
+  "Event-driven architecture (Redis Pub/Sub only so far)",
+  "Microservices and distributed systems",
+  "Retrieval-Augmented Generation (RAG)",
+];
+
+const legend = () => [
+  {
+    icon: CheckCircle2,
+    title: msg.stack_worked_heading(),
+    body: msg.stack_legend_worked_body(),
+    tone: "text-emerald-600 dark:text-emerald-400",
+    bg: "bg-emerald-500/10 ring-emerald-500/20",
+  },
+  {
+    icon: BookOpen,
+    title: msg.stack_legend_studying(),
+    body: msg.stack_legend_studying_body(),
+    tone: "text-amber-600 dark:text-amber-400",
+    bg: "bg-amber-500/10 ring-amber-500/20",
+  },
+  {
+    icon: CircleDashed,
+    title: msg.stack_legend_not(),
+    body: msg.stack_legend_not_body(),
+    tone: "text-muted-foreground",
+    bg: "bg-muted ring-border",
+  },
+];
 
 function StackPage() {
-  const legend = [
-    {
-      icon: CheckCircle2,
-      title: msg.stack_worked_heading(),
-      body: msg.stack_legend_worked_body(),
-      tone: "text-emerald-600 dark:text-emerald-400",
-      bg: "bg-emerald-500/10 ring-emerald-500/20",
-    },
-    {
-      icon: BookOpen,
-      title: msg.stack_legend_studying(),
-      body: msg.stack_legend_studying_body(),
-      tone: "text-amber-600 dark:text-amber-400",
-      bg: "bg-amber-500/10 ring-amber-500/20",
-    },
-    {
-      icon: CircleDashed,
-      title: msg.stack_legend_not(),
-      body: msg.stack_legend_not_body(),
-      tone: "text-muted-foreground",
-      bg: "bg-muted ring-border",
-    },
-  ] as const;
-
   return (
     <>
       <PageHero title={msg.nav_stack()} summary={msg.nav_stack_summary()} />
 
       <section className="wrap pb-6" aria-label={msg.stack_legend_label()}>
         <div className="grid gap-4 md:grid-cols-3">
-          {legend.map((item, i) => {
+          {legend().map((item, i) => {
             const Icon = item.icon;
             return (
               <Reveal key={item.title} delay={i * 70} className="h-full">
@@ -123,7 +119,7 @@ function StackPage() {
         eyebrow={msg.stack_worked_heading()}
         title={msg.stack_worked_title()}
       >
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" dir="ltr">
           {TECH_STACKS.map((g, i) => (
             <Reveal key={g.id} delay={(i % 3) * 60} className="h-full">
               <Card className="h-full [--card-spacing:--spacing(5)]">
@@ -162,13 +158,13 @@ function StackPage() {
         title={msg.stack_choose_title()}
         className="border-t"
       >
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3" dir="ltr">
           {DEPLOYMENT_PLATFORMS().map((d, i) => (
             <Reveal key={d.title} delay={i * 70} className="h-full">
               <Card className="h-full">
                 <CardContent>
                   <p className="font-mono text-xs font-medium tracking-[0.18em] text-brand">
-                    {String(i + 1).padStart(2, "0")}
+                    {formatNumber(i + 1).padStart(2, formatNumber(0))}
                   </p>
                   <h3 className="mt-4 text-lg font-semibold tracking-tight text-foreground">
                     {d.title}
@@ -193,7 +189,7 @@ function StackPage() {
       </Section>
 
       <Section
-        eyebrow={studying.title}
+        eyebrow={msg.stack_studying_eyebrow()}
         title={msg.stack_studying_title()}
         className="border-t"
       >
@@ -212,7 +208,7 @@ function StackPage() {
                   </CardTitle>
                   <CardDescription className="mt-1 max-w-2xl">
                     <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-                      {studying.note}
+                      {msg.stack_studying_note()}
                     </p>
                   </CardDescription>
                 </div>
@@ -220,7 +216,7 @@ function StackPage() {
             </CardHeader>
             <CardContent>
               <ul className="grid gap-2 sm:grid-cols-2">
-                {studying.items.map((item) => (
+                {STUDYING_ITEMS.map((item) => (
                   <li
                     key={item}
                     className="flex items-start gap-2 text-sm text-muted-foreground"
