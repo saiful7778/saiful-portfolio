@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from "react";
+import { useRef } from "react";
 
 import * as msg from "#paraglide/messages";
 import { ClientOnly, createFileRoute, Link } from "@tanstack/react-router";
@@ -29,6 +29,7 @@ import { Magnetic } from "#/components/fx/magnetic";
 import { Spotlight } from "#/components/fx/spotlight";
 import { ArchitectureDiagram } from "#/components/graphics/architecture-diagram";
 import { OrbitScene } from "#/components/graphics/orbit-scene";
+import { LazyPetBot } from "#/components/lazy-pet-bot";
 import { Reveal } from "#/components/motion/reveal";
 import ParticleRays from "#/components/ParticleRays";
 import { ProjectCard } from "#/components/ProjectCard";
@@ -56,8 +57,6 @@ import { pageMetadata } from "#/lib/build-metadata";
 import { isRtl } from "#/lib/i18n";
 import { webPageJsonLD } from "#/lib/json-ld";
 import { rise, softSpring } from "#/lib/motion";
-
-const PetBot = lazy(() => import("#/components/pet-bot"));
 
 export const Route = createFileRoute("/_publicLayout/")({
   head: ({ match }) =>
@@ -113,9 +112,7 @@ function Home() {
       <Snapshot />
       <FinalCta />
       <ClientOnly>
-        <Suspense fallback={null}>
-          <PetBot />
-        </Suspense>
+        <LazyPetBot />
       </ClientOnly>
     </>
   );
