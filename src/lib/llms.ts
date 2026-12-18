@@ -1,7 +1,7 @@
 import * as msg from "#paraglide/messages";
 import { localizeUrl } from "#paraglide/runtime";
 
-import { GITHUB_URL, LINKEDIN_URL, X_URL } from "#/constant";
+import { GITHUB_URL, LINKEDIN_URL, PAGES, X_URL } from "#/constant";
 import { briefsMd } from "#/constant/contents/brief";
 import { deploymentPlatformsMd } from "#/constant/contents/deployment-platforms";
 import { factsMd } from "#/constant/contents/fact";
@@ -24,23 +24,6 @@ function siteOrigin(locale: AppLocale) {
   return new URL(localizeUrl("/", { locale }).href).origin;
 }
 
-const PAGES = [
-  { path: "/", label: msg.nav_home, summary: msg.nav_home_summary },
-  { path: "/works", label: msg.nav_work, summary: msg.nav_work_summary },
-  {
-    path: "/services",
-    label: msg.nav_services,
-    summary: msg.nav_services_summary,
-  },
-  { path: "/about", label: msg.nav_about, summary: msg.nav_about_summary },
-  { path: "/stack", label: msg.nav_stack, summary: msg.nav_stack_summary },
-  {
-    path: "/contact",
-    label: msg.nav_contact,
-    summary: msg.nav_contact_summary,
-  },
-] as const;
-
 const CONTACT_MD = [
   `- [LinkedIn](${LINKEDIN_URL})`,
   `- [GitHub](${GITHUB_URL})`,
@@ -58,9 +41,9 @@ export function llmsTxt(locale: AppLocale) {
       "",
       "## Pages",
       "",
-      ...PAGES.map(
+      ...PAGES().map(
         (p) =>
-          `- [${p.label()}](${localizeUrl(p.path, { locale }).href}): ${p.summary()}`
+          `- [${p.label}](${localizeUrl(p.path, { locale }).href}): ${p.summary}`
       ),
       "",
       "## Optional",

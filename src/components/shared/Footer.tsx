@@ -5,7 +5,7 @@ import { GithubIcon } from "#/assets/icons/github-icon";
 import { LinkedinIcon } from "#/assets/icons/linkedin-icon";
 import { XIcon } from "#/assets/icons/x-icon";
 import { TextAnimate } from "#/components/ui/text-animate";
-import { GITHUB_URL, LINKEDIN_URL, X_URL } from "#/constant";
+import { GITHUB_URL, LINKEDIN_URL, PAGES, X_URL } from "#/constant";
 import { currentLocale } from "#/lib/i18n";
 import { formatDateTz } from "#/utils/formatDate";
 
@@ -20,14 +20,7 @@ export function Footer() {
     locale: currentLocale(),
   });
 
-  const nav = [
-    { to: "/", label: msg.nav_home() },
-    { to: "/works", label: msg.nav_work() },
-    { to: "/services", label: msg.nav_services() },
-    { to: "/about", label: msg.nav_about() },
-    { to: "/stack", label: msg.nav_stack() },
-    { to: "/contact", label: msg.nav_contact() },
-  ] as const;
+  const nav = PAGES();
 
   return (
     <footer className="mt-12 border-t border-border">
@@ -65,13 +58,13 @@ export function Footer() {
         <div>
           <p className="eyebrow mb-4">{msg.footer_pages()}</p>
           <ul className="space-y-2.5">
-            {nav.map((n) => (
-              <li key={n.to}>
+            {nav.map((p) => (
+              <li key={p.path}>
                 <Link
-                  to={n.to}
+                  to={p.path}
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  {n.label}
+                  {p.label}
                 </Link>
               </li>
             ))}

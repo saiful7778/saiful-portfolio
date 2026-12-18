@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { PAGES } from "#/constant";
 import { PROJECTS } from "#/constant/contents/projects";
 import { SERVICE_DETAILS } from "#/constant/contents/service-details";
 import { makeSitemap } from "#/lib/sitemap";
@@ -10,36 +11,7 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: () => {
         const SITE_PAGES: Array<SitemapUrlType> = [
-          {
-            path: "/",
-            changeFrequency: "monthly",
-            priority: 1.0,
-          },
-          {
-            path: "/works",
-            changeFrequency: "monthly",
-            priority: 0.9,
-          },
-          {
-            path: "/services",
-            changeFrequency: "monthly",
-            priority: 0.9,
-          },
-          {
-            path: "/about",
-            changeFrequency: "monthly",
-            priority: 0.8,
-          },
-          {
-            path: "/stack",
-            changeFrequency: "monthly",
-            priority: 0.8,
-          },
-          {
-            path: "/contact",
-            changeFrequency: "monthly",
-            priority: 0.7,
-          },
+          ...PAGES(),
           ...PROJECTS.map((p) => ({
             path: `/works/${p.slug}`,
             priority: p.featured ? 0.8 : 0.6,
