@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
 import * as msg from "#paraglide/messages";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
-  inView,
   m,
   useInView,
   useMotionValue,
@@ -37,10 +36,16 @@ import { Section } from "#/components/Section";
 import { Button } from "#/components/ui/button";
 import { Card, CardContent } from "#/components/ui/card";
 import { Marquee } from "#/components/ui/marquee";
+import {
+  ScrollSpy,
+  ScrollSpyAnchor,
+  ScrollSpyLink,
+} from "#/components/ui/scroll-spy";
 import { Separator } from "#/components/ui/separator";
 import { TechBadge } from "#/components/ui/tech-badge";
 import { TechLogo } from "#/components/ui/tech-logo";
 import { WordRotate } from "#/components/ui/text-animate";
+import { CASE_STUDIES } from "#/constant/contents/case-studies";
 import { FACTS } from "#/constant/contents/fact";
 import { PATHS } from "#/constant/contents/path";
 import { PRINCIPLES } from "#/constant/contents/principles";
@@ -50,7 +55,7 @@ import { WORK_PROCESSES } from "#/constant/contents/work";
 import { pageMetadata } from "#/lib/build-metadata";
 import { isRtl } from "#/lib/i18n";
 import { webPageJsonLD } from "#/lib/json-ld";
-import { rise, softSpring, spring } from "#/lib/motion";
+import { rise, softSpring } from "#/lib/motion";
 
 export const Route = createFileRoute("/_publicLayout/")({
   head: ({ match }) =>
@@ -98,6 +103,7 @@ function Home() {
       <Facts />
       <Paths />
       <Work />
+      <CaseStudiesPreview />
       <Architecture />
       <Help />
       <Process />
@@ -111,6 +117,7 @@ function Home() {
 const sections = [
   { id: "home", label: () => msg.home_tick_intro(), w: 30 },
   { id: "work", label: () => msg.nav_work(), w: 24 },
+  { id: "case-studies", label: () => msg.nav_case_studies(), w: 21 },
   { id: "help", label: () => msg.nav_services(), w: 19 },
   { id: "process", label: () => msg.home_tick_process(), w: 15 },
   { id: "principles", label: () => msg.section_principles(), w: 12 },
@@ -118,55 +125,45 @@ const sections = [
 ] as const;
 
 function SectionTicks() {
-  const [active, setActive] = useState<string>("home");
-
-  useEffect(() => {
-    const stops = sections.map((s) => {
-      const el = document.getElementById(s.id);
-      if (!el) return () => {};
-      return inView(
-        el,
-        () => {
-          setActive(s.id);
-        },
-        { margin: "-45% 0px -50% 0px" }
-      );
-    });
-    return () => stops.forEach((stop) => stop());
-  }, []);
-
   return (
-    <m.nav
-      aria-label={msg.home_ticks_label()}
-      initial={{ opacity: 0, x: isRtl() ? 16 : -16 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: 1.2, duration: 0.8 }}
+    <ScrollSpy
+      defaultValue="home"
+      rootMargin="-45% 0px -50% 0px"
+      threshold={0}
+      orientation="vertical"
+      render={
+        <m.nav
+          aria-label={msg.home_ticks_label()}
+          initial={{ opacity: 0, x: isRtl() ? 16 : -16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
+        />
+      }
       className="fixed inset-s-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-4 xl:flex 2xl:inset-s-8"
     >
+      {sections.map((s) => (
+        <ScrollSpyAnchor key={s.id} value={s.id} />
+      ))}
       {sections.map((s) => {
-        const on = s.id === active;
         const label = s.label();
         return (
-          <a
+          <ScrollSpyLink
             key={s.id}
-            href={`#${s.id}`}
-            className="group flex h-4 items-center gap-3"
+            value={s.id}
             aria-label={msg.home_tick_go({ label })}
-            aria-current={on ? "true" : undefined}
+            className="group flex h-4 items-center gap-3 rounded-none bg-transparent p-0 text-inherit hover:bg-transparent data-[state=active]:bg-transparent"
           >
-            <m.span
-              className="block h-px bg-foreground"
-              initial={false}
-              animate={{ width: on ? 44 : s.w, opacity: on ? 1 : 0.4 }}
-              transition={spring}
+            <span
+              className="block h-px bg-foreground opacity-40 transition-[width,opacity] duration-300 w-(--tick-w) group-data-[state=active]:w-11 group-data-[state=active]:opacity-100"
+              style={{ "--tick-w": `${s.w}px` } as React.CSSProperties}
             />
             <span className="pointer-events-none text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100">
               {label}
             </span>
-          </a>
+          </ScrollSpyLink>
         );
       })}
-    </m.nav>
+    </ScrollSpy>
   );
 }
 
@@ -477,7 +474,7 @@ function Work() {
   return (
     <Section
       id="work"
-      eyebrow={msg.home_work_eyebrow()}
+      eyebrow={msg.nav_work()}
       title={msg.home_work_title()}
       action={<SeeMoreLink to="/works">{msg.home_work_all()}</SeeMoreLink>}
     >
@@ -493,6 +490,64 @@ function Work() {
           {msg.home_work_note()}
         </p>
       </Reveal>
+    </Section>
+  );
+}
+
+function CaseStudiesPreview() {
+  return (
+    <Section
+      id="case-studies"
+      eyebrow={msg.nav_case_studies()}
+      title={msg.home_case_studies_heading()}
+      className="border-t"
+      action={
+        <SeeMoreLink to="/case-studies">
+          {msg.home_case_studies_all()}
+        </SeeMoreLink>
+      }
+    >
+      <Reveal className="mb-6">
+        <p className="max-w-2xl text-sm text-muted-foreground">
+          {msg.home_case_studies_note()}
+        </p>
+      </Reveal>
+      <div className="grid gap-5 lg:grid-cols-3">
+        {CASE_STUDIES.map((c, i) => (
+          <Reveal key={c.slug} delay={i * 90} className="h-full">
+            <Link
+              to="/case-studies/$slug"
+              params={{ slug: c.slug }}
+              className="group block h-full rounded-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            >
+              <m.div
+                className="h-full"
+                whileHover={{ y: -4 }}
+                transition={softSpring}
+              >
+                <Spotlight className="h-full rounded-2xl">
+                  <Card className="h-full gap-0 p-6 transition-colors duration-200 group-hover:border-foreground/60">
+                    <p className="eyebrow">{c.category}</p>
+                    <h3 className="mt-3 text-lg font-semibold tracking-tight text-balance">
+                      {c.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-muted-foreground text-pretty">
+                      {c.summary}
+                    </p>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-brand">
+                      {msg.case_study_read()}
+                      <ArrowRight
+                        aria-hidden
+                        className="size-3.5 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+                      />
+                    </span>
+                  </Card>
+                </Spotlight>
+              </m.div>
+            </Link>
+          </Reveal>
+        ))}
+      </div>
     </Section>
   );
 }
