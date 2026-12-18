@@ -11,7 +11,7 @@ export type Decision = { title: string; body: string; tradeoff?: string };
 export type Project = {
   slug: string;
   lottieIconData: object;
-  kind: "client" | "personal" | "experiment";
+  kind: "client" | "personal" | "experiment" | "product" | "open-source";
   kindLabel: string;
   title: string;
   summary: string;
@@ -27,6 +27,19 @@ export type Project = {
   delivery: Array<string>;
   reflection: Array<string>;
   notPublished: string;
+  // optional extended fields
+  period?: string;
+  liveUrl?: string;
+  sourceUrl?: string;
+  relatedCaseStudies?: Array<string>;
+  features?: Array<string>;
+  responsibilities?: Array<string>;
+  architecture?: Array<string>;
+  implementation?: Array<string>;
+  challenges?: Array<string>;
+  outcome?: Array<string>;
+  futureImprovements?: Array<string>;
+  coverImage?: string;
 };
 
 export const PROJECTS: Array<Project> = [
@@ -107,6 +120,48 @@ export const PROJECTS: Array<Project> = [
     ],
     notPublished:
       "The client name, screenshots, usage numbers and business outcomes are not published here. Client names and metrics can be discussed in an interview where appropriate.",
+    relatedCaseStudies: [
+      "self-hosted-observability",
+      "reliable-background-processing",
+    ],
+    features: [
+      "Authenticated dashboard for managing company data.",
+      "Structured data tables and CRUD workflows for operational records.",
+      "Separate authentication service for sign-in and identity boundaries.",
+      "Containerized deployment with automated build and release pipeline.",
+    ],
+    responsibilities: [
+      "Gathered requirements directly with the founder and translated them into workflows.",
+      "Designed the PostgreSQL data model and ERD.",
+      "Built the React frontend, main backend and authentication backend.",
+      "Implemented service-to-service communication and deployment infrastructure.",
+    ],
+    architecture: [
+      "Monorepo with three applications: frontend, main backend, authentication backend.",
+      "PostgreSQL with Prisma ORM for data access.",
+      "gRPC for internal service communication between backend and auth service.",
+      "Caddy as reverse proxy; Docker Compose on a Linux VPS; GitHub Actions + GHCR for CI/CD.",
+    ],
+    implementation: [
+      "Custom NestJS-style Express framework with DI, decorators, Zod DTOs and OpenAPI generation.",
+      "TanStack Router/Query/Table for the dashboard UI and data workflows.",
+      "Dockerized services (Node Alpine) with environment-based configuration.",
+      "CI pipeline builds images on merge to main, pushes to GHCR, and deploys to VPS.",
+    ],
+    challenges: [
+      "Requirements evolved through direct founder feedback, so the data model and UI had to adapt without losing clarity.",
+      "Running a separate auth service added operational overhead compared with a modular monolith.",
+      "Deploying multiple services on a VPS required careful proxy, env and container coordination.",
+    ],
+    outcome: [
+      "Delivered a working dashboard used by the client for managing company data.",
+      "The project established an end-to-end delivery workflow: requirements, schema, implementation, deployment and iteration.",
+    ],
+    futureImprovements: [
+      "Add a staging environment earlier in the delivery lifecycle.",
+      "Evaluate whether the auth split should remain separate or be folded into a modular monolith for simpler operations.",
+      "Add stronger automated test coverage around critical workflows.",
+    ],
   },
   {
     slug: "express-di-framework",
@@ -156,6 +211,31 @@ export const PROJECTS: Array<Project> = [
       "A self-built framework is code I must maintain and others must learn. The learning value was high; for new client work I weigh it against established options.",
     ],
     notPublished: "No public repository is linked yet.",
+    relatedCaseStudies: ["reliable-background-processing"],
+    features: [
+      "Dependency injection container integration with TSyringe.",
+      "Decorator-based controller and route declaration.",
+      "Zod-based DTO validation and type inference.",
+      "OpenAPI document generation from schemas.",
+    ],
+    responsibilities: [
+      "Designed and implemented the framework as a learning and internal tooling project.",
+    ],
+    architecture: [
+      "Express.js base with DI container, decorator metadata, request validation pipeline and OpenAPI generator.",
+    ],
+    implementation: [
+      "Used reflect-metadata and decorators for route registration; Zod schemas drive validation and docs.",
+    ],
+    challenges: [
+      "Balancing learning value with maintainability; avoiding over-engineering beyond what the project needed.",
+    ],
+    outcome: [
+      "Used in the dashboard project's backend services; clarified how NestJS-style frameworks are structured.",
+    ],
+    futureImprovements: [
+      "Add tests around the request pipeline and publish a small public example if useful.",
+    ],
   },
 ];
 

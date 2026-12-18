@@ -13,6 +13,7 @@ import { ProjectGraphic } from "#/components/ProjectCard";
 import { Card, CardContent } from "#/components/ui/card";
 import { Separator } from "#/components/ui/separator";
 import { TechBadge } from "#/components/ui/tech-badge";
+import { getCaseStudiesByProject } from "#/constant/contents/case-studies";
 import { PROJECTS } from "#/constant/contents/projects";
 import { useDrawProgress } from "#/hooks/useDrawProgress";
 import { pageMetadata } from "#/lib/build-metadata";
@@ -253,6 +254,114 @@ function RouteComponent() {
             </ul>
           </Reveal>
 
+          {project.features && project.features.length > 0 && (
+            <Reveal>
+              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+                {msg.work_features()}
+              </h2>
+              <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
+                {project.features.map((d) => (
+                  <li key={d} className="text-pretty">
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+
+          {project.responsibilities && project.responsibilities.length > 0 && (
+            <Reveal>
+              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+                {msg.work_responsibilities()}
+              </h2>
+              <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
+                {project.responsibilities.map((d) => (
+                  <li key={d} className="text-pretty">
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+
+          {project.architecture && project.architecture.length > 0 && (
+            <Reveal>
+              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+                {msg.work_architecture()}
+              </h2>
+              <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
+                {project.architecture.map((d) => (
+                  <li key={d} className="text-pretty">
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+
+          {project.implementation && project.implementation.length > 0 && (
+            <Reveal>
+              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+                {msg.work_implementation()}
+              </h2>
+              <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
+                {project.implementation.map((d) => (
+                  <li key={d} className="text-pretty">
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+
+          {project.challenges && project.challenges.length > 0 && (
+            <Reveal>
+              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+                {msg.work_challenges()}
+              </h2>
+              <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
+                {project.challenges.map((d) => (
+                  <li key={d} className="text-pretty">
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+
+          <RelatedCaseStudies projectSlug={project.slug} />
+
+          {project.outcome && project.outcome.length > 0 && (
+            <Reveal>
+              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+                {msg.work_outcome()}
+              </h2>
+              <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
+                {project.outcome.map((d) => (
+                  <li key={d} className="text-pretty">
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+
+          {project.futureImprovements &&
+            project.futureImprovements.length > 0 && (
+              <Reveal>
+                <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+                  {msg.work_future()}
+                </h2>
+                <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
+                  {project.futureImprovements.map((d) => (
+                    <li key={d} className="text-pretty">
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+
           <Reveal>
             <div className="rounded-2xl border border-dashed p-5 text-[15px] text-muted-foreground">
               <span className="eyebrow me-2">{msg.case_not_published()}</span>
@@ -303,5 +412,41 @@ function RouteComponent() {
         </div>
       </nav>
     </article>
+  );
+}
+
+function RelatedCaseStudies({ projectSlug }: { projectSlug: string }) {
+  const cases = getCaseStudiesByProject(projectSlug);
+  return (
+    <Reveal>
+      <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+        {msg.work_related_case_studies()}
+      </h2>
+      {cases.length === 0 ? (
+        <p className="text-muted-foreground">
+          {msg.work_no_related_case_studies()}
+        </p>
+      ) : (
+        <div className="space-y-3">
+          {cases.map((c) => (
+            <Link
+              key={c.slug}
+              to="/case-studies/$slug"
+              params={{ slug: c.slug }}
+              className="group flex items-start justify-between gap-4 rounded-xl border p-4 transition-colors hover:bg-card/70"
+            >
+              <div>
+                <p className="eyebrow">{c.category}</p>
+                <p className="mt-1 font-medium">{c.title}</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {c.summary}
+                </p>
+              </div>
+              <ArrowRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
+            </Link>
+          ))}
+        </div>
+      )}
+    </Reveal>
   );
 }
