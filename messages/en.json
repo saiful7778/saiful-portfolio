@@ -882,5 +882,11 @@
   "work_type_open_source": "Open Source",
   "work_type_personal": "Personal Project",
   "work_type_product": "Product",
-  "work_view_project": "View project"
+  "work_view_project": "View project",
+  "pet_bot_greeting": "Hi! I'm Saiful's little bot. 👋",
+  "pet_bot_happy": "Feeling happy to see you!",
+  "pet_bot_curious": "Hmm... exploring this corner.",
+  "pet_bot_sleepy": "Getting a bit sleepy... zzz",
+  "pet_bot_excited": "Zoomies! Feeling energetic!",
+  "pet_bot_proud": "Keeping watch down here."
 }

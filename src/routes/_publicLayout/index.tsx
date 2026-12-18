@@ -1,7 +1,7 @@
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 
 import * as msg from "#paraglide/messages";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { ClientOnly, createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -57,6 +57,8 @@ import { isRtl } from "#/lib/i18n";
 import { webPageJsonLD } from "#/lib/json-ld";
 import { rise, softSpring } from "#/lib/motion";
 
+const PetBot = lazy(() => import("#/components/pet-bot"));
+
 export const Route = createFileRoute("/_publicLayout/")({
   head: ({ match }) =>
     pageMetadata({
@@ -110,6 +112,11 @@ function Home() {
       <Principles />
       <Snapshot />
       <FinalCta />
+      <ClientOnly>
+        <Suspense fallback={null}>
+          <PetBot />
+        </Suspense>
+      </ClientOnly>
     </>
   );
 }
