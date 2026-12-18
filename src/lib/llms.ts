@@ -12,6 +12,7 @@ import { heroStatementsMd } from "#/constant/contents/hero";
 import { lookingForsMd } from "#/constant/contents/looking-for";
 import { principlesMd } from "#/constant/contents/principles";
 import { projectExperiencesMd, projectsMd } from "#/constant/contents/projects";
+import { serviceDetailsMd } from "#/constant/contents/service-details";
 import { servicesMd } from "#/constant/contents/services";
 import { techStacksMd } from "#/constant/contents/tech-stacks";
 import { workProcessesMd, workTimeLineMd } from "#/constant/contents/work";
@@ -86,6 +87,7 @@ export function llmsFullTxt(locale: AppLocale) {
       heroStatementsMd(),
       factsMd(),
       servicesMd(),
+      serviceDetailsMd(locale),
       workProcessesMd(),
       goodFitsMd(),
       faqsMd(),

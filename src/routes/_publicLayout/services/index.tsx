@@ -26,6 +26,7 @@ import {
 import { FAQS } from "#/constant/contents/faqs";
 import { GOOD_FITS } from "#/constant/contents/good-fit";
 import { SERVICES } from "#/constant/contents/services";
+import type { ServiceType } from "#/constant/contents/services";
 import { WORK_PROCESSES } from "#/constant/contents/work";
 import { pageMetadata } from "#/lib/build-metadata";
 import {
@@ -35,7 +36,7 @@ import {
   webPageJsonLD,
 } from "#/lib/json-ld";
 
-export const Route = createFileRoute("/_publicLayout/services")({
+export const Route = createFileRoute("/_publicLayout/services/")({
   head: ({ match }) =>
     pageMetadata({
       title: msg.service_page_title(),
@@ -55,13 +56,79 @@ export const Route = createFileRoute("/_publicLayout/services")({
           items: SERVICES().map((s) => ({
             name: s.title,
             description: s.summary,
-            pathname: `/services#${s.id}`,
+            pathname: s.slug ? `/services/${s.slug}` : `/services#${s.id}`,
           })),
         }),
       ],
     }),
   component: ServicesPage,
 });
+
+type ServiceCardProps = {
+  service: ServiceType;
+};
+
+function ServiceCard({ service }: ServiceCardProps) {
+  const card = (
+    <Spotlight className="h-full rounded-2xl">
+      <Card
+        id={service.id}
+        className="[--card-spacing:--spacing(7)] h-full transition-colors group-hover:ring-brand/40"
+      >
+        <CardHeader>
+          <m.span
+            aria-hidden
+            className="flex size-12 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20"
+            whileHover={{ rotate: -8, scale: 1.1 }}
+            transition={{ type: "spring", stiffness: 300, damping: 14 }}
+          >
+            <service.icon size={20} strokeWidth={1.75} />
+          </m.span>
+          <h2 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-brand">
+            {service.title}
+          </h2>
+          <p className="text-sm text-muted-foreground text-pretty">
+            {service.summary}
+          </p>
+        </CardHeader>
+        <CardContent className="h-full">
+          <p className="eyebrow mb-3">{msg.services_what_you_get()}</p>
+          <ul className="space-y-2.5">
+            {service.gets.map((g) => (
+              <li key={g} className="flex gap-2.5 text-sm text-foreground/90">
+                <Check
+                  className="mt-1 size-4 shrink-0 text-brand"
+                  aria-hidden
+                />
+                <span className="text-pretty">{g}</span>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+        <CardFooter className="flex-wrap items-end justify-between gap-3">
+          <p className="max-w-md text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">
+              {`${msg.services_good_for()}: `}
+            </span>
+            {service.goodFor}
+          </p>
+        </CardFooter>
+      </Card>
+    </Spotlight>
+  );
+
+  if (!service.slug) return card;
+
+  return (
+    <Link
+      to="/services/$serviceSlug"
+      params={{ serviceSlug: service.slug }}
+      className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+    >
+      {card}
+    </Link>
+  );
+}
 
 function ServicesPage() {
   return (
@@ -90,60 +157,7 @@ function ServicesPage() {
         <div className="grid gap-5 md:grid-cols-2">
           {SERVICES().map((s, i) => (
             <Reveal key={s.id} delay={(i % 2) * 80}>
-              <Spotlight className="h-full rounded-2xl">
-                <Card
-                  id={s.id}
-                  className="[--card-spacing:--spacing(7)] h-full"
-                >
-                  <CardHeader>
-                    <m.span
-                      aria-hidden
-                      className="flex size-12 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20"
-                      whileHover={{ rotate: -8, scale: 1.1 }}
-                      transition={{
-                        type: "spring",
-                        stiffness: 300,
-                        damping: 14,
-                      }}
-                    >
-                      <s.icon size={20} strokeWidth={1.75} />
-                    </m.span>
-                    <h2 className="text-xl font-semibold tracking-tight">
-                      {s.title}
-                    </h2>
-                    <p className="text-sm text-muted-foreground text-pretty">
-                      {s.summary}
-                    </p>
-                  </CardHeader>
-                  <CardContent className="h-full">
-                    <p className="eyebrow mb-3">
-                      {msg.services_what_you_get()}
-                    </p>
-                    <ul className="space-y-2.5">
-                      {s.gets.map((g) => (
-                        <li
-                          key={g}
-                          className="flex gap-2.5 text-sm text-foreground/90"
-                        >
-                          <Check
-                            className="mt-1 size-4 shrink-0 text-brand"
-                            aria-hidden
-                          />
-                          <span className="text-pretty">{g}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                  <CardFooter>
-                    <p className="text-sm text-muted-foreground">
-                      <span className="font-medium text-foreground">
-                        {`${msg.services_good_for()}: `}
-                      </span>
-                      {s.goodFor}
-                    </p>
-                  </CardFooter>
-                </Card>
-              </Spotlight>
+              <ServiceCard service={s} />
             </Reveal>
           ))}
         </div>

@@ -10,16 +10,20 @@ import type { LucideIcon } from "lucide-react";
 
 import { bullets } from "./md";
 
-export const SERVICES = (): Array<{
+export type ServiceType = {
   id: string;
+  slug?: string;
   title: string;
   summary: string;
   icon: LucideIcon;
   gets: Array<string>;
   goodFor: string;
-}> => [
+};
+
+export const SERVICES = (): Array<ServiceType> => [
   {
     id: "idea",
+    slug: "saas-mvp-development",
     title: msg.services_idea_title(),
     summary: msg.services_idea_summary(),
     icon: Lightbulb,
@@ -32,6 +36,7 @@ export const SERVICES = (): Array<{
   },
   {
     id: "dashboards",
+    slug: "business-dashboards",
     title: msg.services_dashboards_title(),
     summary: msg.services_dashboards_summary(),
     icon: LayoutDashboard,
@@ -44,6 +49,7 @@ export const SERVICES = (): Array<{
   },
   {
     id: "backend",
+    slug: "backend-api-development",
     title: msg.services_backend_title(),
     summary: msg.services_backend_summary(),
     icon: Server,
@@ -57,6 +63,7 @@ export const SERVICES = (): Array<{
   },
   {
     id: "ai",
+    slug: "ai-integration",
     title: msg.services_ai_title(),
     summary: msg.services_ai_summary(),
     icon: Sparkles,

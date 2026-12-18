@@ -19,10 +19,11 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PublicLayoutIndexRouteImport } from './routes/_publicLayout/index'
 import { Route as PublicLayoutAboutRouteImport } from './routes/_publicLayout/about'
 import { Route as PublicLayoutContactRouteImport } from './routes/_publicLayout/contact'
-import { Route as PublicLayoutServicesRouteImport } from './routes/_publicLayout/services'
 import { Route as PublicLayoutStackRouteImport } from './routes/_publicLayout/stack'
-import { Route as PublicLayoutWorkIndexRouteImport } from './routes/_publicLayout/works/index'
-import { Route as PublicLayoutWorkWordSlugRouteImport } from './routes/_publicLayout/works/$wordSlug'
+import { Route as PublicLayoutServicesIndexRouteImport } from './routes/_publicLayout/services/index'
+import { Route as PublicLayoutServicesServiceSlugRouteImport } from './routes/_publicLayout/services/$serviceSlug'
+import { Route as PublicLayoutWorksIndexRouteImport } from './routes/_publicLayout/works/index'
+import { Route as PublicLayoutWorksWordSlugRouteImport } from './routes/_publicLayout/works/$wordSlug'
 
 const PublicLayoutRoute = PublicLayoutRouteImport.update({
   id: '/_publicLayout',
@@ -73,23 +74,30 @@ const PublicLayoutContactRoute = PublicLayoutContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => PublicLayoutRoute,
 } as any)
-const PublicLayoutServicesRoute = PublicLayoutServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => PublicLayoutRoute,
-} as any)
 const PublicLayoutStackRoute = PublicLayoutStackRouteImport.update({
   id: '/stack',
   path: '/stack',
   getParentRoute: () => PublicLayoutRoute,
 } as any)
-const PublicLayoutWorkIndexRoute = PublicLayoutWorkIndexRouteImport.update({
+const PublicLayoutServicesIndexRoute =
+  PublicLayoutServicesIndexRouteImport.update({
+    id: '/services/',
+    path: '/services/',
+    getParentRoute: () => PublicLayoutRoute,
+  } as any)
+const PublicLayoutServicesServiceSlugRoute =
+  PublicLayoutServicesServiceSlugRouteImport.update({
+    id: '/services/$serviceSlug',
+    path: '/services/$serviceSlug',
+    getParentRoute: () => PublicLayoutRoute,
+  } as any)
+const PublicLayoutWorksIndexRoute = PublicLayoutWorksIndexRouteImport.update({
   id: '/works/',
   path: '/works/',
   getParentRoute: () => PublicLayoutRoute,
 } as any)
-const PublicLayoutWorkWordSlugRoute =
-  PublicLayoutWorkWordSlugRouteImport.update({
+const PublicLayoutWorksWordSlugRoute =
+  PublicLayoutWorksWordSlugRouteImport.update({
     id: '/works/$wordSlug',
     path: '/works/$wordSlug',
     getParentRoute: () => PublicLayoutRoute,
@@ -105,10 +113,11 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/about': typeof PublicLayoutAboutRoute
   '/contact': typeof PublicLayoutContactRoute
-  '/services': typeof PublicLayoutServicesRoute
   '/stack': typeof PublicLayoutStackRoute
-  '/works/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
-  '/works/': typeof PublicLayoutWorkIndexRoute
+  '/services/$serviceSlug': typeof PublicLayoutServicesServiceSlugRoute
+  '/works/$wordSlug': typeof PublicLayoutWorksWordSlugRoute
+  '/services/': typeof PublicLayoutServicesIndexRoute
+  '/works/': typeof PublicLayoutWorksIndexRoute
 }
 export interface FileRoutesByTo {
   '/humans.txt': typeof HumansDottxtRoute
@@ -119,11 +128,12 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/about': typeof PublicLayoutAboutRoute
   '/contact': typeof PublicLayoutContactRoute
-  '/services': typeof PublicLayoutServicesRoute
   '/stack': typeof PublicLayoutStackRoute
   '/': typeof PublicLayoutIndexRoute
-  '/works/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
-  '/works': typeof PublicLayoutWorkIndexRoute
+  '/services/$serviceSlug': typeof PublicLayoutServicesServiceSlugRoute
+  '/works/$wordSlug': typeof PublicLayoutWorksWordSlugRoute
+  '/services': typeof PublicLayoutServicesIndexRoute
+  '/works': typeof PublicLayoutWorksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -136,11 +146,12 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_publicLayout/about': typeof PublicLayoutAboutRoute
   '/_publicLayout/contact': typeof PublicLayoutContactRoute
-  '/_publicLayout/services': typeof PublicLayoutServicesRoute
   '/_publicLayout/stack': typeof PublicLayoutStackRoute
   '/_publicLayout/': typeof PublicLayoutIndexRoute
-  '/_publicLayout/works/$wordSlug': typeof PublicLayoutWorkWordSlugRoute
-  '/_publicLayout/works/': typeof PublicLayoutWorkIndexRoute
+  '/_publicLayout/services/$serviceSlug': typeof PublicLayoutServicesServiceSlugRoute
+  '/_publicLayout/works/$wordSlug': typeof PublicLayoutWorksWordSlugRoute
+  '/_publicLayout/services/': typeof PublicLayoutServicesIndexRoute
+  '/_publicLayout/works/': typeof PublicLayoutWorksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -154,9 +165,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/about'
     | '/contact'
-    | '/services'
     | '/stack'
+    | '/services/$serviceSlug'
     | '/works/$wordSlug'
+    | '/services/'
     | '/works/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -168,10 +180,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/about'
     | '/contact'
-    | '/services'
     | '/stack'
     | '/'
+    | '/services/$serviceSlug'
     | '/works/$wordSlug'
+    | '/services'
     | '/works'
   id:
     | '__root__'
@@ -184,10 +197,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/_publicLayout/about'
     | '/_publicLayout/contact'
-    | '/_publicLayout/services'
     | '/_publicLayout/stack'
     | '/_publicLayout/'
+    | '/_publicLayout/services/$serviceSlug'
     | '/_publicLayout/works/$wordSlug'
+    | '/_publicLayout/services/'
     | '/_publicLayout/works/'
   fileRoutesById: FileRoutesById
 }
@@ -273,13 +287,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicLayoutContactRouteImport
       parentRoute: typeof PublicLayoutRoute
     }
-    '/_publicLayout/services': {
-      id: '/_publicLayout/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof PublicLayoutServicesRouteImport
-      parentRoute: typeof PublicLayoutRoute
-    }
     '/_publicLayout/stack': {
       id: '/_publicLayout/stack'
       path: '/stack'
@@ -287,18 +294,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicLayoutStackRouteImport
       parentRoute: typeof PublicLayoutRoute
     }
+    '/_publicLayout/services/': {
+      id: '/_publicLayout/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof PublicLayoutServicesIndexRouteImport
+      parentRoute: typeof PublicLayoutRoute
+    }
+    '/_publicLayout/services/$serviceSlug': {
+      id: '/_publicLayout/services/$serviceSlug'
+      path: '/services/$serviceSlug'
+      fullPath: '/services/$serviceSlug'
+      preLoaderRoute: typeof PublicLayoutServicesServiceSlugRouteImport
+      parentRoute: typeof PublicLayoutRoute
+    }
     '/_publicLayout/works/': {
       id: '/_publicLayout/works/'
       path: '/works'
       fullPath: '/works/'
-      preLoaderRoute: typeof PublicLayoutWorkIndexRouteImport
+      preLoaderRoute: typeof PublicLayoutWorksIndexRouteImport
       parentRoute: typeof PublicLayoutRoute
     }
     '/_publicLayout/works/$wordSlug': {
       id: '/_publicLayout/works/$wordSlug'
       path: '/works/$wordSlug'
       fullPath: '/works/$wordSlug'
-      preLoaderRoute: typeof PublicLayoutWorkWordSlugRouteImport
+      preLoaderRoute: typeof PublicLayoutWorksWordSlugRouteImport
       parentRoute: typeof PublicLayoutRoute
     }
   }
@@ -307,21 +328,23 @@ declare module '@tanstack/react-router' {
 interface PublicLayoutRouteChildren {
   PublicLayoutAboutRoute: typeof PublicLayoutAboutRoute
   PublicLayoutContactRoute: typeof PublicLayoutContactRoute
-  PublicLayoutServicesRoute: typeof PublicLayoutServicesRoute
   PublicLayoutStackRoute: typeof PublicLayoutStackRoute
   PublicLayoutIndexRoute: typeof PublicLayoutIndexRoute
-  PublicLayoutWorkWordSlugRoute: typeof PublicLayoutWorkWordSlugRoute
-  PublicLayoutWorkIndexRoute: typeof PublicLayoutWorkIndexRoute
+  PublicLayoutServicesServiceSlugRoute: typeof PublicLayoutServicesServiceSlugRoute
+  PublicLayoutWorksWordSlugRoute: typeof PublicLayoutWorksWordSlugRoute
+  PublicLayoutServicesIndexRoute: typeof PublicLayoutServicesIndexRoute
+  PublicLayoutWorksIndexRoute: typeof PublicLayoutWorksIndexRoute
 }
 
 const PublicLayoutRouteChildren: PublicLayoutRouteChildren = {
   PublicLayoutAboutRoute: PublicLayoutAboutRoute,
   PublicLayoutContactRoute: PublicLayoutContactRoute,
-  PublicLayoutServicesRoute: PublicLayoutServicesRoute,
   PublicLayoutStackRoute: PublicLayoutStackRoute,
   PublicLayoutIndexRoute: PublicLayoutIndexRoute,
-  PublicLayoutWorkWordSlugRoute: PublicLayoutWorkWordSlugRoute,
-  PublicLayoutWorkIndexRoute: PublicLayoutWorkIndexRoute,
+  PublicLayoutServicesServiceSlugRoute: PublicLayoutServicesServiceSlugRoute,
+  PublicLayoutWorksWordSlugRoute: PublicLayoutWorksWordSlugRoute,
+  PublicLayoutServicesIndexRoute: PublicLayoutServicesIndexRoute,
+  PublicLayoutWorksIndexRoute: PublicLayoutWorksIndexRoute,
 }
 
 const PublicLayoutRouteWithChildren = PublicLayoutRoute._addFileChildren(
