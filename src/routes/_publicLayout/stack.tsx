@@ -24,7 +24,7 @@ import { breadcrumbJsonLD, webPageJsonLD } from "#/lib/json-ld";
 export const Route = createFileRoute("/_publicLayout/stack")({
   head: ({ match }) =>
     pageMetadata({
-      title: msg.nav_stack(),
+      title: msg.stack_page_title(),
       alternates: { canonical: match.pathname },
       jsonLd: [
         webPageJsonLD({

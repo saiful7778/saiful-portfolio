@@ -22,7 +22,7 @@ export const { globalMetadata, pageMetadata, createPageMetadata } =
     },
     defaults: () => ({
       metadataBase: env.VITE_SITE_URL,
-      title: { default: msg.site_name(), template: `%s | ${msg.site_name()}` },
+      title: { default: msg.site_name(), template: `%s – ${msg.site_name()}` },
       description: msg.site_description(),
       themeColorDark: THEME_COLOR_DARK,
       themeColorLight: THEME_COLOR_LIGHT,

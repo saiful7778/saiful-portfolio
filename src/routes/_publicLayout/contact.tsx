@@ -19,7 +19,7 @@ import { breadcrumbJsonLD, webPageJsonLD } from "#/lib/json-ld";
 export const Route = createFileRoute("/_publicLayout/contact")({
   head: ({ match }) =>
     pageMetadata({
-      title: msg.nav_contact(),
+      title: { absolute: msg.contact_page_title() },
       alternates: { canonical: match.pathname },
       jsonLd: [
         webPageJsonLD({
