@@ -405,6 +405,7 @@ const TextAnimateBase = ({
         {accessible && <span className="sr-only">{children}</span>}
         {segments.map((segment, i) => (
           <m.span
+            // eslint-disable-next-line @eslint-react/no-array-index-key -- segments may repeat; index disambiguates
             key={`${by}-${segment}-${i}`}
             variants={finalVariants.item}
             custom={i * staggerTimings[by]}
