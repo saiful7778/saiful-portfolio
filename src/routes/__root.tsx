@@ -1,5 +1,5 @@
 import * as msg from "#paraglide/messages";
-import { localizeUrl } from "#paraglide/runtime.js";
+import { localizeHref } from "#paraglide/runtime.js";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
@@ -27,12 +27,12 @@ export const Route = createRootRoute({
           {
             rel: "alternate",
             type: "text/plain",
-            href: localizeUrl("/llms.txt", { locale: currentLocale() }).href,
+            href: localizeHref("/llms.txt", { locale: currentLocale() }),
             title: "LLM-readable summary",
           },
           {
             rel: "author",
-            href: localizeUrl("/humans.txt", { locale: currentLocale() }).href,
+            href: localizeHref("/humans.txt", { locale: currentLocale() }),
           },
         ],
         scripts: [{ children: THEME_SCRIPT }],
