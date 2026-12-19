@@ -1,0 +1,21 @@
+name: saiful-portfolio
+
+services:
+  resendev:
+    image: jupitercl/resendev:latest
+    container_name: resend_dev
+    restart: unless-stopped
+    ports:
+      - "3099:3099"
+    volumes:
+      - resendev_data:/app/data
+    networks:
+      - saiful-portfolio-network
+
+networks:
+  saiful-portfolio-network:
+    driver: bridge
+
+volumes:
+  resendev_data:
+    driver: local

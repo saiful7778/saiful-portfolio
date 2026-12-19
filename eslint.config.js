@@ -27,6 +27,7 @@ export default [
       "src/routeTree.gen.ts",
       "paraglide/**",
       "worker-configuration.d.ts",
+      "vitest.shims.d.ts",
     ],
   },
   { linterOptions: { reportUnusedDisableDirectives: "warn" } },
