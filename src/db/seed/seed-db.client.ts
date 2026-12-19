@@ -8,9 +8,7 @@ type SeedEnv = {
 
 export async function seedDbClient() {
   const configPath = process.env.WRANGLER_CONFIG_PATH;
-  const persistPath = process.env.WRANGLER_PERSIST_PATH;
   const isRemote = process.env.SEED_REMOTE === "true";
-  const seedEnvironment = process.env.SEED_ENV || "production";
 
   if (!configPath) {
     throw new Error(
@@ -18,21 +16,15 @@ export async function seedDbClient() {
     );
   }
 
-  if (!isRemote && !persistPath) {
-    throw new Error(
-      "WRANGLER_PERSIST_PATH must point to local D1 state (for example .wrangler/v3)"
-    );
-  }
-
   console.log(
-    `🔌 Connecting to the ${isRemote ? `REMOTE (${seedEnvironment})` : "local"} D1 database via ${configPath}\n`
+    `🔌 Connecting to the ${isRemote ? `remote` : "local"} D1 database via ${configPath}\n`
   );
 
   const { env, dispose } = await getPlatformProxy<SeedEnv>({
     configPath,
-    environment: isRemote ? seedEnvironment : undefined,
+    environment: isRemote ? "production" : undefined,
     remoteBindings: isRemote,
-    persist: isRemote ? false : persistPath ? { path: persistPath } : false,
+    persist: isRemote ? false : { path: ".cloudflare/state/v3" },
   });
 
   const db = createDrizzleClient(env.DB);

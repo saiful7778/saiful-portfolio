@@ -12,13 +12,8 @@ pnpm check        # prettier --check on src/**/*.{ts,tsx}
 pnpm format       # prettier --write + eslint --fix
 pnpm build        # vite build -> .cloudflare/output (verify routing/plugin changes)
 pnpm storybook:dev # :6006, framework @storybook/tanstack-react
-pnpm deploy:prod  # CLOUDFLARE_ENV=production + build + cf deploy
+pnpm deploy:prod  # cf deploy (builds with Vite's production mode, then deploys)
 pnpm db:generate  # drizzle-kit generate -> migrations/*.sql
-pnpm db:migrate:local  # apply migrations to .wrangler/v3
-pnpm db:migrate:prod   # apply migrations to the production D1
-pnpm db:seed:local     # clear + seed the local D1
-pnpm db:studio:local   # Drizzle Studio for the local D1 (port 4983)
-pnpm db:studio:prod    # Drizzle Studio for production D1 (port 4984)
 pnpm test         # vitest (jsdom unit tests + storybook browser tests)
 ```
 
@@ -42,7 +37,7 @@ Verify with `pnpm typecheck && pnpm lint && pnpm check` before claiming work is 
 - Commit with `pnpm commit`; `.husky/commit-msg` enforces commitlint conventional commits.
 - `VITE_SITE_URL` is required (`src/lib/env.ts` validates it as a URL). Copy `.env.example`; `SKIP_ENV_VALIDATION=true` bypasses checks.
 - Tailwind is v4: no `tailwind.config.*`. Design tokens live in `@theme` / `:root` in `src/styles.css`. `.prettierrc` points `tailwindStylesheet` at `packages/ui/src/styles/globals.css`, which does not exist here, so Prettier's class sorting is not authoritative — don't churn class order for it.
-- `wrangler.jsonc` is the deploy truth (`main: src/server.ts`, vars per `env.production`). `cloudflare.config.ts` is a typed duplicate of the same worker — update both when changing name, entrypoint, or compatibility settings.
+- `cloudflare.config.ts` is the deploy truth (`main: src/server.ts`). `wrangler.jsonc` is kept only for the Wrangler-based scripts (`cf-typegen`), so mirror name, entrypoint, bindings and compatibility changes there. Vite's default modes pick the branch: `development` (`cf dev`) → dev config, `production` (`cf build`/`cf deploy`) → prod config. `cf` rejects `--mode` for TanStack Start, so the cases cannot be renamed to `prod`. `db:seed:*` reads the `DB` binding (and `dev.remote`) straight from `cloudflare.config.ts`.
 
 ## Architecture
 
@@ -51,7 +46,6 @@ Verify with `pnpm typecheck && pnpm lint && pnpm check` before claiming work is 
 - SEO/metadata: `plugins/metadata-plugin.ts` scans Vite's `public/` directory and exposes `virtual:metadata` (icons, manifest, OG/Twitter images, with dimensions). **Drop assets into `public/` with conventional names** rather than hand-writing tags; extend `plugins/metadata.d.ts` if you add a field. Routes call `pageMetadata({ ... })` or `globalMetadata()` from `#/lib/build-metadata`.
 - i18n: every visible string is a key in both `messages/en.json` and `messages/ar.json` and is read via `msg.key()` from `#/paraglide/messages` — never hardcode copy. RTL comes from `currentDir()` / `isRtl()` in `#/lib/i18n`.
 - Component folders: `ui/` (shadcn + magicui primitives), `fx/`, `motion/`, `graphics/`, `sections/`, `shared/`, `providers/`.
-- Database: Cloudflare D1 binding `DB`. Drizzle schema lives in `src/db/schemas` (tables, enums, Zod schemas); the client is `createDrizzleClient(env.DB)` from `src/db/clients/drizzle-client.ts`. `pnpm db:generate` writes SQL into `migrations/`; apply it with the `db:migrate:*` scripts (Wrangler, `d1_migrations`). Local state is `.wrangler/v3` (matches `vite.config.ts` and the seed scripts). Seed data is in `src/db/seed`; `prod-seed` only ensures roles/permissions and never clears users.
 
 ## graphify
 

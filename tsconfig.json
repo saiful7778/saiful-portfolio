@@ -1,5 +1,10 @@
 {
-  "include": ["src", "test", "plugins"],
+  "include": [
+    "src",
+    "test",
+    "plugins",
+    ".cloudflare/types"
+  ],
   "exclude": [
     ".cloudflare",
     ".output",

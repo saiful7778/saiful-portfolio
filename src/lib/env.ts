@@ -27,6 +27,7 @@ export const env = createEnv({
     RESEND_INBOUND_WEBHOOK_SECRET: z.string().trim().optional(),
     RESEND_OUTBOUND_WEBHOOK_SECRET: z.string().trim().optional(),
     RESEND_EVENT_WEBHOOK_SECRET: z.string().trim().optional(),
+    BETTER_AUTH_SECRET: z.string(),
   },
   clientPrefix: "VITE_",
   client: {
