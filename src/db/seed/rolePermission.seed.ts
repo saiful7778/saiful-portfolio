@@ -9,35 +9,19 @@ import type { RoleEnumType } from "../schemas/enums/zod-db-enums";
 import type { PermissionType } from "./permission.seed";
 import { insertChunked } from "./seed-utils";
 
-/**
- * Regular user: manages their own account only. `self` permissions are scope
- * checked at evaluation time (the user must be the resource owner).
- */
 const userPermissions: Array<PermissionType> = [
   { level: "self", resource: "user", action: "read" },
   { level: "self", resource: "user", action: "update" },
 ];
 
-/**
- * Admin: runs the business. Full access to every business resource and report
- * (the `manage` action is a wildcard over create/read/list/update/delete/
- * export), plus staff read/update. Full user administration and role/permission
- * management are reserved for super admins.
- */
 const adminPermissions: Array<PermissionType> = [
   // Own profile
   { level: "self", resource: "user", action: "read" },
   { level: "self", resource: "user", action: "update" },
 
-  // Staff administration (view and edit; create/delete is super admin)
-  { level: "system", resource: "user", action: "read" },
-  { level: "system", resource: "user", action: "list" },
-  { level: "system", resource: "user", action: "update" },
-
-  // Full access to every business resource and report
+  { level: "system", resource: "role_permission", action: "manage" },
+  { level: "system", resource: "user", action: "manage" },
   { level: "system", resource: "report", action: "manage" },
-
-  // Contact submissions, including deletion — admins own the inbox outright
   { level: "system", resource: "contact_submission", action: "manage" },
 ];
 
