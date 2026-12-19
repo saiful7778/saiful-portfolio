@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuthLayoutRouteImport } from './routes/_authLayout'
 import { Route as PublicLayoutRouteImport } from './routes/_publicLayout'
 import { Route as HumansDottxtRouteImport } from './routes/humans[.]txt'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
@@ -16,20 +17,42 @@ import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SiteDotwebmanifestRouteImport } from './routes/site[.]webmanifest'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AuthLayoutAuthErrorRouteImport } from './routes/_authLayout/auth-error'
+import { Route as AuthLayoutForgotPasswordRouteImport } from './routes/_authLayout/forgot-password'
+import { Route as AuthLayoutResetPasswordRouteImport } from './routes/_authLayout/reset-password'
+import { Route as AuthLayoutSignInRouteImport } from './routes/_authLayout/sign-in'
+import { Route as AuthLayoutSignUpRouteImport } from './routes/_authLayout/sign-up'
 import { Route as PublicLayoutIndexRouteImport } from './routes/_publicLayout/index'
 import { Route as PublicLayoutAboutRouteImport } from './routes/_publicLayout/about'
 import { Route as PublicLayoutContactRouteImport } from './routes/_publicLayout/contact'
 import { Route as PublicLayoutStackRouteImport } from './routes/_publicLayout/stack'
+import { Route as DashboardDashboardLayoutRouteImport } from './routes/dashboard/_dashboardLayout'
 import { Route as PublicLayoutCaseStudiesIndexRouteImport } from './routes/_publicLayout/case-studies/index'
 import { Route as PublicLayoutCaseStudiesSlugRouteImport } from './routes/_publicLayout/case-studies/$slug'
 import { Route as PublicLayoutServicesIndexRouteImport } from './routes/_publicLayout/services/index'
 import { Route as PublicLayoutServicesServiceSlugRouteImport } from './routes/_publicLayout/services/$serviceSlug'
 import { Route as PublicLayoutWorksIndexRouteImport } from './routes/_publicLayout/works/index'
 import { Route as PublicLayoutWorksWordSlugRouteImport } from './routes/_publicLayout/works/$wordSlug'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as ApiRpcSplatRouteImport } from './routes/api/rpc.$'
+import { Route as DashboardDashboardLayoutIndexRouteImport } from './routes/dashboard/_dashboardLayout/index'
+import { Route as DashboardDashboardLayoutProfileRouteImport } from './routes/dashboard/_dashboardLayout/profile'
 import { Route as ApiMailResendEventRouteImport } from './routes/api/mail/resend/event'
 import { Route as ApiMailResendInboundRouteImport } from './routes/api/mail/resend/inbound'
 import { Route as ApiMailResendOutboundRouteImport } from './routes/api/mail/resend/outbound'
+import { Route as DashboardDashboardLayoutadminRolesRouteImport } from './routes/dashboard/_dashboardLayout/(admin)/roles'
+import { Route as DashboardDashboardLayoutSettingsSettingsLayoutRouteImport } from './routes/dashboard/_dashboardLayout/settings/_settingsLayout'
+import { Route as DashboardDashboardLayoutadminUsersIndexRouteImport } from './routes/dashboard/_dashboardLayout/(admin)/users/index'
+import { Route as DashboardDashboardLayoutadminUsersUserIdRouteImport } from './routes/dashboard/_dashboardLayout/(admin)/users/$userId'
+import { Route as DashboardDashboardLayoutSettingsSettingsLayoutIndexRouteImport } from './routes/dashboard/_dashboardLayout/settings/_settingsLayout/index'
+import { Route as DashboardDashboardLayoutSettingsSettingsLayoutProfileRouteImport } from './routes/dashboard/_dashboardLayout/settings/_settingsLayout/profile'
+import { Route as DashboardDashboardLayoutSettingsSettingsLayoutSessionsRouteImport } from './routes/dashboard/_dashboardLayout/settings/_settingsLayout/sessions'
+import { Route as DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRouteImport } from './routes/dashboard/_dashboardLayout/settings/_settingsLayout/update-password'
 
+const AuthLayoutRoute = AuthLayoutRouteImport.update({
+  id: '/_authLayout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PublicLayoutRoute = PublicLayoutRouteImport.update({
   id: '/_publicLayout',
   getParentRoute: () => rootRouteImport,
@@ -64,6 +87,32 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthLayoutAuthErrorRoute = AuthLayoutAuthErrorRouteImport.update({
+  id: '/auth-error',
+  path: '/auth-error',
+  getParentRoute: () => AuthLayoutRoute,
+} as any)
+const AuthLayoutForgotPasswordRoute =
+  AuthLayoutForgotPasswordRouteImport.update({
+    id: '/forgot-password',
+    path: '/forgot-password',
+    getParentRoute: () => AuthLayoutRoute,
+  } as any)
+const AuthLayoutResetPasswordRoute = AuthLayoutResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => AuthLayoutRoute,
+} as any)
+const AuthLayoutSignInRoute = AuthLayoutSignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => AuthLayoutRoute,
+} as any)
+const AuthLayoutSignUpRoute = AuthLayoutSignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => AuthLayoutRoute,
+} as any)
 const PublicLayoutIndexRoute = PublicLayoutIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -84,6 +133,12 @@ const PublicLayoutStackRoute = PublicLayoutStackRouteImport.update({
   path: '/stack',
   getParentRoute: () => PublicLayoutRoute,
 } as any)
+const DashboardDashboardLayoutRoute =
+  DashboardDashboardLayoutRouteImport.update({
+    id: '/dashboard/_dashboardLayout',
+    path: '/dashboard',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PublicLayoutCaseStudiesIndexRoute =
   PublicLayoutCaseStudiesIndexRouteImport.update({
     id: '/case-studies/',
@@ -119,6 +174,28 @@ const PublicLayoutWorksWordSlugRoute =
     path: '/works/$wordSlug',
     getParentRoute: () => PublicLayoutRoute,
   } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRpcSplatRoute = ApiRpcSplatRouteImport.update({
+  id: '/api/rpc/$',
+  path: '/api/rpc/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardDashboardLayoutIndexRoute =
+  DashboardDashboardLayoutIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutProfileRoute =
+  DashboardDashboardLayoutProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
 const ApiMailResendEventRoute = ApiMailResendEventRouteImport.update({
   id: '/api/mail/resend/event',
   path: '/api/mail/resend/event',
@@ -134,6 +211,56 @@ const ApiMailResendOutboundRoute = ApiMailResendOutboundRouteImport.update({
   path: '/api/mail/resend/outbound',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardDashboardLayoutadminRolesRoute =
+  DashboardDashboardLayoutadminRolesRouteImport.update({
+    id: '/(admin)/roles',
+    path: '/roles',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutSettingsSettingsLayoutRoute =
+  DashboardDashboardLayoutSettingsSettingsLayoutRouteImport.update({
+    id: '/settings/_settingsLayout',
+    path: '/settings',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutadminUsersIndexRoute =
+  DashboardDashboardLayoutadminUsersIndexRouteImport.update({
+    id: '/(admin)/users/',
+    path: '/users/',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutadminUsersUserIdRoute =
+  DashboardDashboardLayoutadminUsersUserIdRouteImport.update({
+    id: '/(admin)/users/$userId',
+    path: '/users/$userId',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute =
+  DashboardDashboardLayoutSettingsSettingsLayoutIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => DashboardDashboardLayoutSettingsSettingsLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute =
+  DashboardDashboardLayoutSettingsSettingsLayoutProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => DashboardDashboardLayoutSettingsSettingsLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute =
+  DashboardDashboardLayoutSettingsSettingsLayoutSessionsRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => DashboardDashboardLayoutSettingsSettingsLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRoute =
+  DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRouteImport.update(
+    {
+      id: '/update-password',
+      path: '/update-password',
+      getParentRoute: () => DashboardDashboardLayoutSettingsSettingsLayoutRoute,
+    } as any,
+  )
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicLayoutIndexRoute
@@ -143,42 +270,77 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/site.webmanifest': typeof SiteDotwebmanifestRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/auth-error': typeof AuthLayoutAuthErrorRoute
+  '/forgot-password': typeof AuthLayoutForgotPasswordRoute
+  '/reset-password': typeof AuthLayoutResetPasswordRoute
+  '/sign-in': typeof AuthLayoutSignInRoute
+  '/sign-up': typeof AuthLayoutSignUpRoute
   '/about': typeof PublicLayoutAboutRoute
   '/contact': typeof PublicLayoutContactRoute
   '/stack': typeof PublicLayoutStackRoute
+  '/dashboard': typeof DashboardDashboardLayoutRouteWithChildren
   '/case-studies/$slug': typeof PublicLayoutCaseStudiesSlugRoute
   '/services/$serviceSlug': typeof PublicLayoutServicesServiceSlugRoute
   '/works/$wordSlug': typeof PublicLayoutWorksWordSlugRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/rpc/$': typeof ApiRpcSplatRoute
+  '/dashboard/profile': typeof DashboardDashboardLayoutProfileRoute
   '/case-studies/': typeof PublicLayoutCaseStudiesIndexRoute
   '/services/': typeof PublicLayoutServicesIndexRoute
   '/works/': typeof PublicLayoutWorksIndexRoute
+  '/dashboard/': typeof DashboardDashboardLayoutIndexRoute
   '/api/mail/resend/event': typeof ApiMailResendEventRoute
   '/api/mail/resend/inbound': typeof ApiMailResendInboundRoute
   '/api/mail/resend/outbound': typeof ApiMailResendOutboundRoute
+  '/dashboard/roles': typeof DashboardDashboardLayoutadminRolesRoute
+  '/dashboard/settings': typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
+  '/dashboard/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
+  '/dashboard/settings/profile': typeof DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute
+  '/dashboard/settings/sessions': typeof DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute
+  '/dashboard/settings/update-password': typeof DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRoute
+  '/dashboard/users/': typeof DashboardDashboardLayoutadminUsersIndexRoute
+  '/dashboard/settings/': typeof DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof PublicLayoutIndexRoute
   '/humans.txt': typeof HumansDottxtRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/site.webmanifest': typeof SiteDotwebmanifestRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/auth-error': typeof AuthLayoutAuthErrorRoute
+  '/forgot-password': typeof AuthLayoutForgotPasswordRoute
+  '/reset-password': typeof AuthLayoutResetPasswordRoute
+  '/sign-in': typeof AuthLayoutSignInRoute
+  '/sign-up': typeof AuthLayoutSignUpRoute
   '/about': typeof PublicLayoutAboutRoute
   '/contact': typeof PublicLayoutContactRoute
   '/stack': typeof PublicLayoutStackRoute
-  '/': typeof PublicLayoutIndexRoute
   '/case-studies/$slug': typeof PublicLayoutCaseStudiesSlugRoute
   '/services/$serviceSlug': typeof PublicLayoutServicesServiceSlugRoute
   '/works/$wordSlug': typeof PublicLayoutWorksWordSlugRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/rpc/$': typeof ApiRpcSplatRoute
+  '/dashboard/profile': typeof DashboardDashboardLayoutProfileRoute
   '/case-studies': typeof PublicLayoutCaseStudiesIndexRoute
   '/services': typeof PublicLayoutServicesIndexRoute
   '/works': typeof PublicLayoutWorksIndexRoute
+  '/dashboard': typeof DashboardDashboardLayoutIndexRoute
   '/api/mail/resend/event': typeof ApiMailResendEventRoute
   '/api/mail/resend/inbound': typeof ApiMailResendInboundRoute
   '/api/mail/resend/outbound': typeof ApiMailResendOutboundRoute
+  '/dashboard/roles': typeof DashboardDashboardLayoutadminRolesRoute
+  '/dashboard/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
+  '/dashboard/settings/profile': typeof DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute
+  '/dashboard/settings/sessions': typeof DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute
+  '/dashboard/settings/update-password': typeof DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRoute
+  '/dashboard/users': typeof DashboardDashboardLayoutadminUsersIndexRoute
+  '/dashboard/settings': typeof DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/_authLayout': typeof AuthLayoutRouteWithChildren
   '/_publicLayout': typeof PublicLayoutRouteWithChildren
   '/humans.txt': typeof HumansDottxtRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
@@ -186,19 +348,37 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/site.webmanifest': typeof SiteDotwebmanifestRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_authLayout/auth-error': typeof AuthLayoutAuthErrorRoute
+  '/_authLayout/forgot-password': typeof AuthLayoutForgotPasswordRoute
+  '/_authLayout/reset-password': typeof AuthLayoutResetPasswordRoute
+  '/_authLayout/sign-in': typeof AuthLayoutSignInRoute
+  '/_authLayout/sign-up': typeof AuthLayoutSignUpRoute
   '/_publicLayout/about': typeof PublicLayoutAboutRoute
   '/_publicLayout/contact': typeof PublicLayoutContactRoute
   '/_publicLayout/stack': typeof PublicLayoutStackRoute
+  '/dashboard/_dashboardLayout': typeof DashboardDashboardLayoutRouteWithChildren
   '/_publicLayout/': typeof PublicLayoutIndexRoute
   '/_publicLayout/case-studies/$slug': typeof PublicLayoutCaseStudiesSlugRoute
   '/_publicLayout/services/$serviceSlug': typeof PublicLayoutServicesServiceSlugRoute
   '/_publicLayout/works/$wordSlug': typeof PublicLayoutWorksWordSlugRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/rpc/$': typeof ApiRpcSplatRoute
+  '/dashboard/_dashboardLayout/profile': typeof DashboardDashboardLayoutProfileRoute
   '/_publicLayout/case-studies/': typeof PublicLayoutCaseStudiesIndexRoute
   '/_publicLayout/services/': typeof PublicLayoutServicesIndexRoute
   '/_publicLayout/works/': typeof PublicLayoutWorksIndexRoute
+  '/dashboard/_dashboardLayout/': typeof DashboardDashboardLayoutIndexRoute
   '/api/mail/resend/event': typeof ApiMailResendEventRoute
   '/api/mail/resend/inbound': typeof ApiMailResendInboundRoute
   '/api/mail/resend/outbound': typeof ApiMailResendOutboundRoute
+  '/dashboard/_dashboardLayout/(admin)/roles': typeof DashboardDashboardLayoutadminRolesRoute
+  '/dashboard/_dashboardLayout/settings/_settingsLayout': typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
+  '/dashboard/_dashboardLayout/(admin)/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
+  '/dashboard/_dashboardLayout/settings/_settingsLayout/profile': typeof DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute
+  '/dashboard/_dashboardLayout/settings/_settingsLayout/sessions': typeof DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute
+  '/dashboard/_dashboardLayout/settings/_settingsLayout/update-password': typeof DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRoute
+  '/dashboard/_dashboardLayout/(admin)/users/': typeof DashboardDashboardLayoutadminUsersIndexRoute
+  '/dashboard/_dashboardLayout/settings/_settingsLayout/': typeof DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -210,41 +390,76 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/site.webmanifest'
     | '/sitemap.xml'
+    | '/auth-error'
+    | '/forgot-password'
+    | '/reset-password'
+    | '/sign-in'
+    | '/sign-up'
     | '/about'
     | '/contact'
     | '/stack'
+    | '/dashboard'
     | '/case-studies/$slug'
     | '/services/$serviceSlug'
     | '/works/$wordSlug'
+    | '/api/auth/$'
+    | '/api/rpc/$'
+    | '/dashboard/profile'
     | '/case-studies/'
     | '/services/'
     | '/works/'
+    | '/dashboard/'
     | '/api/mail/resend/event'
     | '/api/mail/resend/inbound'
     | '/api/mail/resend/outbound'
+    | '/dashboard/roles'
+    | '/dashboard/settings'
+    | '/dashboard/users/$userId'
+    | '/dashboard/settings/profile'
+    | '/dashboard/settings/sessions'
+    | '/dashboard/settings/update-password'
+    | '/dashboard/users/'
+    | '/dashboard/settings/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/humans.txt'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/robots.txt'
     | '/site.webmanifest'
     | '/sitemap.xml'
+    | '/auth-error'
+    | '/forgot-password'
+    | '/reset-password'
+    | '/sign-in'
+    | '/sign-up'
     | '/about'
     | '/contact'
     | '/stack'
-    | '/'
     | '/case-studies/$slug'
     | '/services/$serviceSlug'
     | '/works/$wordSlug'
+    | '/api/auth/$'
+    | '/api/rpc/$'
+    | '/dashboard/profile'
     | '/case-studies'
     | '/services'
     | '/works'
+    | '/dashboard'
     | '/api/mail/resend/event'
     | '/api/mail/resend/inbound'
     | '/api/mail/resend/outbound'
+    | '/dashboard/roles'
+    | '/dashboard/users/$userId'
+    | '/dashboard/settings/profile'
+    | '/dashboard/settings/sessions'
+    | '/dashboard/settings/update-password'
+    | '/dashboard/users'
+    | '/dashboard/settings'
   id:
     | '__root__'
+    | '/_authLayout'
     | '/_publicLayout'
     | '/humans.txt'
     | '/llms-full.txt'
@@ -252,22 +467,41 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/site.webmanifest'
     | '/sitemap.xml'
+    | '/_authLayout/auth-error'
+    | '/_authLayout/forgot-password'
+    | '/_authLayout/reset-password'
+    | '/_authLayout/sign-in'
+    | '/_authLayout/sign-up'
     | '/_publicLayout/about'
     | '/_publicLayout/contact'
     | '/_publicLayout/stack'
+    | '/dashboard/_dashboardLayout'
     | '/_publicLayout/'
     | '/_publicLayout/case-studies/$slug'
     | '/_publicLayout/services/$serviceSlug'
     | '/_publicLayout/works/$wordSlug'
+    | '/api/auth/$'
+    | '/api/rpc/$'
+    | '/dashboard/_dashboardLayout/profile'
     | '/_publicLayout/case-studies/'
     | '/_publicLayout/services/'
     | '/_publicLayout/works/'
+    | '/dashboard/_dashboardLayout/'
     | '/api/mail/resend/event'
     | '/api/mail/resend/inbound'
     | '/api/mail/resend/outbound'
+    | '/dashboard/_dashboardLayout/(admin)/roles'
+    | '/dashboard/_dashboardLayout/settings/_settingsLayout'
+    | '/dashboard/_dashboardLayout/(admin)/users/$userId'
+    | '/dashboard/_dashboardLayout/settings/_settingsLayout/profile'
+    | '/dashboard/_dashboardLayout/settings/_settingsLayout/sessions'
+    | '/dashboard/_dashboardLayout/settings/_settingsLayout/update-password'
+    | '/dashboard/_dashboardLayout/(admin)/users/'
+    | '/dashboard/_dashboardLayout/settings/_settingsLayout/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  AuthLayoutRoute: typeof AuthLayoutRouteWithChildren
   PublicLayoutRoute: typeof PublicLayoutRouteWithChildren
   HumansDottxtRoute: typeof HumansDottxtRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
@@ -275,6 +509,9 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SiteDotwebmanifestRoute: typeof SiteDotwebmanifestRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  DashboardDashboardLayoutRoute: typeof DashboardDashboardLayoutRouteWithChildren
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiRpcSplatRoute: typeof ApiRpcSplatRoute
   ApiMailResendEventRoute: typeof ApiMailResendEventRoute
   ApiMailResendInboundRoute: typeof ApiMailResendInboundRoute
   ApiMailResendOutboundRoute: typeof ApiMailResendOutboundRoute
@@ -282,6 +519,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_authLayout': {
+      id: '/_authLayout'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_publicLayout': {
       id: '/_publicLayout'
       path: ''
@@ -331,6 +575,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authLayout/auth-error': {
+      id: '/_authLayout/auth-error'
+      path: '/auth-error'
+      fullPath: '/auth-error'
+      preLoaderRoute: typeof AuthLayoutAuthErrorRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
+    '/_authLayout/forgot-password': {
+      id: '/_authLayout/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof AuthLayoutForgotPasswordRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
+    '/_authLayout/reset-password': {
+      id: '/_authLayout/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof AuthLayoutResetPasswordRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
+    '/_authLayout/sign-in': {
+      id: '/_authLayout/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof AuthLayoutSignInRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
+    '/_authLayout/sign-up': {
+      id: '/_authLayout/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof AuthLayoutSignUpRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
     '/_publicLayout/': {
       id: '/_publicLayout/'
       path: '/'
@@ -358,6 +637,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/stack'
       preLoaderRoute: typeof PublicLayoutStackRouteImport
       parentRoute: typeof PublicLayoutRoute
+    }
+    '/dashboard/_dashboardLayout': {
+      id: '/dashboard/_dashboardLayout'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardDashboardLayoutRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_publicLayout/case-studies/': {
       id: '/_publicLayout/case-studies/'
@@ -401,6 +687,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicLayoutWorksWordSlugRouteImport
       parentRoute: typeof PublicLayoutRoute
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/rpc/$': {
+      id: '/api/rpc/$'
+      path: '/api/rpc/$'
+      fullPath: '/api/rpc/$'
+      preLoaderRoute: typeof ApiRpcSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/_dashboardLayout/': {
+      id: '/dashboard/_dashboardLayout/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardDashboardLayoutIndexRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/profile': {
+      id: '/dashboard/_dashboardLayout/profile'
+      path: '/profile'
+      fullPath: '/dashboard/profile'
+      preLoaderRoute: typeof DashboardDashboardLayoutProfileRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
     '/api/mail/resend/event': {
       id: '/api/mail/resend/event'
       path: '/api/mail/resend/event'
@@ -422,8 +736,84 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMailResendOutboundRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/_dashboardLayout/(admin)/roles': {
+      id: '/dashboard/_dashboardLayout/(admin)/roles'
+      path: '/roles'
+      fullPath: '/dashboard/roles'
+      preLoaderRoute: typeof DashboardDashboardLayoutadminRolesRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/settings/_settingsLayout': {
+      id: '/dashboard/_dashboardLayout/settings/_settingsLayout'
+      path: '/settings'
+      fullPath: '/dashboard/settings'
+      preLoaderRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/(admin)/users/': {
+      id: '/dashboard/_dashboardLayout/(admin)/users/'
+      path: '/users'
+      fullPath: '/dashboard/users/'
+      preLoaderRoute: typeof DashboardDashboardLayoutadminUsersIndexRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/(admin)/users/$userId': {
+      id: '/dashboard/_dashboardLayout/(admin)/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/dashboard/users/$userId'
+      preLoaderRoute: typeof DashboardDashboardLayoutadminUsersUserIdRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/settings/_settingsLayout/': {
+      id: '/dashboard/_dashboardLayout/settings/_settingsLayout/'
+      path: '/'
+      fullPath: '/dashboard/settings/'
+      preLoaderRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutIndexRouteImport
+      parentRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/settings/_settingsLayout/profile': {
+      id: '/dashboard/_dashboardLayout/settings/_settingsLayout/profile'
+      path: '/profile'
+      fullPath: '/dashboard/settings/profile'
+      preLoaderRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutProfileRouteImport
+      parentRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/settings/_settingsLayout/sessions': {
+      id: '/dashboard/_dashboardLayout/settings/_settingsLayout/sessions'
+      path: '/sessions'
+      fullPath: '/dashboard/settings/sessions'
+      preLoaderRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutSessionsRouteImport
+      parentRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/settings/_settingsLayout/update-password': {
+      id: '/dashboard/_dashboardLayout/settings/_settingsLayout/update-password'
+      path: '/update-password'
+      fullPath: '/dashboard/settings/update-password'
+      preLoaderRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRouteImport
+      parentRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutRoute
+    }
   }
 }
+
+interface AuthLayoutRouteChildren {
+  AuthLayoutAuthErrorRoute: typeof AuthLayoutAuthErrorRoute
+  AuthLayoutForgotPasswordRoute: typeof AuthLayoutForgotPasswordRoute
+  AuthLayoutResetPasswordRoute: typeof AuthLayoutResetPasswordRoute
+  AuthLayoutSignInRoute: typeof AuthLayoutSignInRoute
+  AuthLayoutSignUpRoute: typeof AuthLayoutSignUpRoute
+}
+
+const AuthLayoutRouteChildren: AuthLayoutRouteChildren = {
+  AuthLayoutAuthErrorRoute: AuthLayoutAuthErrorRoute,
+  AuthLayoutForgotPasswordRoute: AuthLayoutForgotPasswordRoute,
+  AuthLayoutResetPasswordRoute: AuthLayoutResetPasswordRoute,
+  AuthLayoutSignInRoute: AuthLayoutSignInRoute,
+  AuthLayoutSignUpRoute: AuthLayoutSignUpRoute,
+}
+
+const AuthLayoutRouteWithChildren = AuthLayoutRoute._addFileChildren(
+  AuthLayoutRouteChildren,
+)
 
 interface PublicLayoutRouteChildren {
   PublicLayoutAboutRoute: typeof PublicLayoutAboutRoute
@@ -455,7 +845,60 @@ const PublicLayoutRouteWithChildren = PublicLayoutRoute._addFileChildren(
   PublicLayoutRouteChildren,
 )
 
+interface DashboardDashboardLayoutSettingsSettingsLayoutRouteChildren {
+  DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute
+  DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute
+  DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRoute
+  DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute
+}
+
+const DashboardDashboardLayoutSettingsSettingsLayoutRouteChildren: DashboardDashboardLayoutSettingsSettingsLayoutRouteChildren =
+  {
+    DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute:
+      DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute,
+    DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute:
+      DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute,
+    DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRoute:
+      DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRoute,
+    DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute:
+      DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute,
+  }
+
+const DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren =
+  DashboardDashboardLayoutSettingsSettingsLayoutRoute._addFileChildren(
+    DashboardDashboardLayoutSettingsSettingsLayoutRouteChildren,
+  )
+
+interface DashboardDashboardLayoutRouteChildren {
+  DashboardDashboardLayoutProfileRoute: typeof DashboardDashboardLayoutProfileRoute
+  DashboardDashboardLayoutIndexRoute: typeof DashboardDashboardLayoutIndexRoute
+  DashboardDashboardLayoutadminRolesRoute: typeof DashboardDashboardLayoutadminRolesRoute
+  DashboardDashboardLayoutSettingsSettingsLayoutRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
+  DashboardDashboardLayoutadminUsersUserIdRoute: typeof DashboardDashboardLayoutadminUsersUserIdRoute
+  DashboardDashboardLayoutadminUsersIndexRoute: typeof DashboardDashboardLayoutadminUsersIndexRoute
+}
+
+const DashboardDashboardLayoutRouteChildren: DashboardDashboardLayoutRouteChildren =
+  {
+    DashboardDashboardLayoutProfileRoute: DashboardDashboardLayoutProfileRoute,
+    DashboardDashboardLayoutIndexRoute: DashboardDashboardLayoutIndexRoute,
+    DashboardDashboardLayoutadminRolesRoute:
+      DashboardDashboardLayoutadminRolesRoute,
+    DashboardDashboardLayoutSettingsSettingsLayoutRoute:
+      DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren,
+    DashboardDashboardLayoutadminUsersUserIdRoute:
+      DashboardDashboardLayoutadminUsersUserIdRoute,
+    DashboardDashboardLayoutadminUsersIndexRoute:
+      DashboardDashboardLayoutadminUsersIndexRoute,
+  }
+
+const DashboardDashboardLayoutRouteWithChildren =
+  DashboardDashboardLayoutRoute._addFileChildren(
+    DashboardDashboardLayoutRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
+  AuthLayoutRoute: AuthLayoutRouteWithChildren,
   PublicLayoutRoute: PublicLayoutRouteWithChildren,
   HumansDottxtRoute: HumansDottxtRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
@@ -463,6 +906,9 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SiteDotwebmanifestRoute: SiteDotwebmanifestRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  DashboardDashboardLayoutRoute: DashboardDashboardLayoutRouteWithChildren,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiRpcSplatRoute: ApiRpcSplatRoute,
   ApiMailResendEventRoute: ApiMailResendEventRoute,
   ApiMailResendInboundRoute: ApiMailResendInboundRoute,
   ApiMailResendOutboundRoute: ApiMailResendOutboundRoute,
