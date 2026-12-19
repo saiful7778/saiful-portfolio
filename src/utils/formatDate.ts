@@ -1,5 +1,5 @@
 import { TZDate } from "@date-fns/tz";
-import { formatDate } from "date-fns";
+import { formatDate, formatDistanceToNowStrict } from "date-fns";
 import type { FormatOptions } from "date-fns";
 import { ar, enUS, fr } from "date-fns/locale";
 
@@ -59,5 +59,22 @@ export function formatDateTz(
   return formatDate(toTZDate(dateValue, timezone), formatStr, {
     ...options,
     locale: resolveLocale(options?.locale),
+  });
+}
+
+/**
+ * Returns a human-readable relative time string (e.g., "2 hours ago")
+ * for the given date, computed in the specified timezone.
+ * @param dateValue - Date, ISO string, or Unix timestamp (ms)
+ * @param timezone  - IANA timezone identifier; falsy values fall back to DEFAULT_TIMEZONE
+ */
+export function getRelativeTime(
+  dateValue: DateInput,
+  timezone?: string | null,
+  locale?: LocaleInput
+): string {
+  return formatDistanceToNowStrict(toTZDate(dateValue, timezone), {
+    locale: resolveLocale(locale),
+    addSuffix: true,
   });
 }
