@@ -6,8 +6,21 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { AnimatePresence, m, useMotionValue, useSpring } from "motion/react";
 import type { Group } from "three";
 
+import { useCalm } from "#/hooks/useCalm";
+
 const SIZE = 140;
 type Mood = "happy" | "curious" | "sleepy" | "excited" | "proud";
+
+function moods(): Array<{ mood: Mood; text: string; ms: number }> {
+  return [
+    { mood: "happy", text: msg.pet_bot_greeting(), ms: 3000 },
+    { mood: "curious", text: msg.pet_bot_curious(), ms: 2800 },
+    { mood: "excited", text: msg.pet_bot_excited(), ms: 2600 },
+    { mood: "proud", text: msg.pet_bot_proud(), ms: 2800 },
+    { mood: "sleepy", text: msg.pet_bot_sleepy(), ms: 3200 },
+    { mood: "happy", text: msg.pet_bot_happy(), ms: 2800 },
+  ];
+}
 
 function Model({
   dir,
@@ -55,7 +68,8 @@ function Model({
 }
 
 export default function PetBot() {
-  const [enabled, setEnabled] = useState(false);
+  const calm = useCalm();
+  const [coarse] = useState(() => matchMedia("(pointer: coarse)").matches);
   const [line, setLine] = useState("");
   const x = useMotionValue(-300);
   const sx = useSpring(x, { stiffness: 50, damping: 16 });
@@ -63,39 +77,26 @@ export default function PetBot() {
   const moodRef = useRef<Mood>("happy");
 
   useEffect(() => {
-    const off =
-      matchMedia("(pointer: coarse)").matches ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (off) return;
+    if (calm || coarse) return;
 
     x.set(window.innerWidth / 2 - SIZE / 2);
-    queueMicrotask(() => {
-      setEnabled(true);
-    });
 
-    const moods: Array<{ mood: Mood; text: () => string; ms: number }> = [
-      { mood: "happy", text: msg.pet_bot_greeting, ms: 3000 },
-      { mood: "curious", text: msg.pet_bot_curious, ms: 2800 },
-      { mood: "excited", text: msg.pet_bot_excited, ms: 2600 },
-      { mood: "proud", text: msg.pet_bot_proud, ms: 2800 },
-      { mood: "sleepy", text: msg.pet_bot_sleepy, ms: 3200 },
-      { mood: "happy", text: msg.pet_bot_happy, ms: 2800 },
-    ];
+    const list = moods();
     let i = 0;
     let hide = 0;
     let nextMood = 0;
 
     const show = () => {
-      const item = moods[i % moods.length];
+      const item = list[i % list.length];
       if (!item) return;
       i += 1;
       moodRef.current = item.mood;
-      setLine(item.text());
+      setLine(item.text);
       window.clearTimeout(hide);
       hide = window.setTimeout(() => setLine(""), item.ms);
     };
     const scheduleMood = () => {
-      const item = moods[i % moods.length];
+      const item = list[i % list.length];
       if (!item) return;
       moodRef.current = item.mood;
       nextMood = window.setTimeout(scheduleMood, 6000 + Math.random() * 3000);
@@ -157,9 +158,9 @@ export default function PetBot() {
       window.clearTimeout(nextMood);
       window.clearTimeout(hide);
     };
-  }, [x]);
+  }, [calm, coarse, x]);
 
-  if (!enabled) return null;
+  if (calm || coarse) return null;
 
   return (
     <m.div

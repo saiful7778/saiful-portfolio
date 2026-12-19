@@ -29,9 +29,9 @@ import { Magnetic } from "#/components/fx/magnetic";
 import { Spotlight } from "#/components/fx/spotlight";
 import { ArchitectureDiagram } from "#/components/graphics/architecture-diagram";
 import { OrbitScene } from "#/components/graphics/orbit-scene";
-import { LazyPetBot } from "#/components/lazy-pet-bot";
 import { Reveal } from "#/components/motion/reveal";
 import ParticleRays from "#/components/ParticleRays";
+import { PetBotLoader } from "#/components/pet-bot/loader";
 import { ProjectCard } from "#/components/ProjectCard";
 import { Section } from "#/components/Section";
 import { Button } from "#/components/ui/button";
@@ -112,7 +112,7 @@ function Home() {
       <Snapshot />
       <FinalCta />
       <ClientOnly>
-        <LazyPetBot />
+        <PetBotLoader />
       </ClientOnly>
     </>
   );
