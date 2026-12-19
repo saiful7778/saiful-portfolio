@@ -16,12 +16,32 @@
       "simple": { "limit": 60, "period": 60 },
     },
   ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "saiful-portfolio-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+      "migrations_table": "d1_migrations",
+      "remote": false,
+    },
+  ],
   "vars": {
     "ENVIRONMENT": "development",
     "VITE_ENVIRONMENT": "development",
   },
   "env": {
     "production": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "saiful-portfolio-db",
+          "database_id": "b54c1fd4-6f7f-494b-a9e2-42c62a6d1367",
+          "migrations_dir": "migrations",
+          "migrations_table": "d1_migrations",
+          "remote": true,
+        },
+      ],
       "ratelimits": [
         {
           "name": "RATE_LIMITER",
