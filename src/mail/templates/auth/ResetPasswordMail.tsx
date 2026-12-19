@@ -1,6 +1,8 @@
 /** @jsxRuntime automatic */
+import * as msg from "#paraglide/messages";
 import { Section, Text } from "react-email";
 
+import type { AppLocale } from "#/lib/i18n";
 import { EmailButton } from "#/mail/components/EmailButton";
 import { EmailHeading } from "#/mail/components/EmailHeading";
 import { EmailInfoCard } from "#/mail/components/EmailInfoCard";
@@ -13,6 +15,7 @@ export interface ResetPasswordMailProps {
   appName: string;
   supportMail: string;
   ipAddress?: string;
+  locale?: AppLocale | undefined;
 }
 
 export default function ResetPasswordMail({
@@ -21,44 +24,46 @@ export default function ResetPasswordMail({
   appName,
   supportMail,
   ipAddress,
+  locale,
 }: ResetPasswordMailProps) {
   return (
     <EmailLayout
       appName={appName}
-      previewText="Reset your password"
+      previewText={msg.mail_reset_title({}, { locale })}
       supportMail={supportMail}
+      locale={locale}
     >
-      <EmailHeading>Reset your password</EmailHeading>
-      <Text>Hello {userName},</Text>
-      <Text>We received a request to reset your {appName} password.</Text>
+      <EmailHeading>{msg.mail_reset_title({}, { locale })}</EmailHeading>
+      <Text>{msg.mail_hello({ name: userName }, { locale })}</Text>
+      <Text>{msg.mail_reset_body({ appName }, { locale })}</Text>
 
       <Section className="my-6 text-center">
-        <EmailButton href={resetUrl}>Reset Password</EmailButton>
+        <EmailButton href={resetUrl}>
+          {msg.mail_reset_cta({}, { locale })}
+        </EmailButton>
       </Section>
 
       <Section className="my-6">
         <Text className="text-sm text-muted-foreground">
-          If the button above doesn&apos;t work, click the following link:
+          {msg.mail_fallback_link({}, { locale })}
         </Text>
         <EmailLink href={resetUrl}>{resetUrl}</EmailLink>
       </Section>
 
       <Text className="mb-0 text-sm text-muted-foreground">
-        This link will expire in 1 hour for security reasons.
+        {msg.mail_reset_expiry({}, { locale })}
       </Text>
 
       {ipAddress && (
         <EmailInfoCard>
           <Text className="m-0 text-xs text-muted-foreground">
-            Request originated from IP:{" "}
-            <span className="font-mono">{ipAddress}</span>
+            {msg.mail_reset_request_ip({ ipAddress }, { locale })}
           </Text>
         </EmailInfoCard>
       )}
 
       <Text className="mt-4 text-sm text-muted-foreground">
-        If you did not request a password reset, please secure your account
-        immediately or contact support.
+        {msg.mail_reset_ignore({}, { locale })}
       </Text>
     </EmailLayout>
   );
@@ -70,4 +75,5 @@ ResetPasswordMail.PreviewProps = {
   appName: "App Name",
   supportMail: "help@app-name.com",
   ipAddress: "192.168.0.1",
-} as ResetPasswordMailProps;
+  locale: "en",
+} satisfies ResetPasswordMailProps;

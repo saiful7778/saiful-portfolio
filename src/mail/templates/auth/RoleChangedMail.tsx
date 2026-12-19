@@ -1,6 +1,8 @@
 /** @jsxRuntime automatic */
+import * as msg from "#paraglide/messages";
 import { Column, Row, Section, Text } from "react-email";
 
+import type { AppLocale } from "#/lib/i18n";
 import { EmailButton } from "#/mail/components/EmailButton";
 import { EmailHeading } from "#/mail/components/EmailHeading";
 import { EmailInfoCard } from "#/mail/components/EmailInfoCard";
@@ -14,6 +16,7 @@ export interface RoleChangedMailProps {
   newRole: string;
   changedBy: string;
   permissionsUrl: string;
+  locale?: AppLocale | undefined;
 }
 
 export default function RoleChangedMail({
@@ -24,25 +27,24 @@ export default function RoleChangedMail({
   newRole,
   changedBy,
   permissionsUrl,
+  locale,
 }: RoleChangedMailProps) {
   return (
     <EmailLayout
       appName={appName}
-      previewText="Your account role has been updated"
+      previewText={msg.mail_role_title({}, { locale })}
       supportMail={supportMail}
+      locale={locale}
     >
-      <EmailHeading>Your account permissions have changed</EmailHeading>
-      <Text>Hello {userName},</Text>
-      <Text>
-        Your role within {appName} has been updated by{" "}
-        <span className="font-semibold">{changedBy}</span>.
-      </Text>
+      <EmailHeading>{msg.mail_role_title({}, { locale })}</EmailHeading>
+      <Text>{msg.mail_hello({ name: userName }, { locale })}</Text>
+      <Text>{msg.mail_role_body({ appName, changedBy }, { locale })}</Text>
 
       <EmailInfoCard>
         <Row>
           <Column>
             <Text className="m-0 mb-1 text-xs text-muted-foreground">
-              Previous Role
+              {msg.mail_role_previous({}, { locale })}
             </Text>
             <Text className="m-0 text-sm font-semibold text-muted-foreground line-through">
               {oldRole}
@@ -53,7 +55,7 @@ export default function RoleChangedMail({
           </Column>
           <Column>
             <Text className="m-0 mb-1 text-xs text-muted-foreground">
-              New Role
+              {msg.mail_role_new({}, { locale })}
             </Text>
             <Text className="m-0 text-sm font-semibold text-foreground">
               {newRole}
@@ -63,12 +65,13 @@ export default function RoleChangedMail({
       </EmailInfoCard>
 
       <Section className="my-6 text-center">
-        <EmailButton href={permissionsUrl}>View Your Permissions</EmailButton>
+        <EmailButton href={permissionsUrl}>
+          {msg.mail_role_cta({}, { locale })}
+        </EmailButton>
       </Section>
 
       <Text className="text-sm text-muted-foreground">
-        If you believe this change was made in error, please contact our support
-        team.
+        {msg.mail_role_help({}, { locale })}
       </Text>
     </EmailLayout>
   );
@@ -81,4 +84,5 @@ RoleChangedMail.PreviewProps = {
   newRole: "System Admin",
   changedBy: "Super Admin",
   permissionsUrl: "https://localhost:3000/dashboard/permissions",
+  locale: "en",
 } satisfies RoleChangedMailProps;

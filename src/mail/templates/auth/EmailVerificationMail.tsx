@@ -1,6 +1,8 @@
 /** @jsxRuntime automatic */
+import * as msg from "#paraglide/messages";
 import { Section, Text } from "react-email";
 
+import type { AppLocale } from "#/lib/i18n";
 import { EmailButton } from "#/mail/components/EmailButton";
 import { EmailHeading } from "#/mail/components/EmailHeading";
 import { EmailInfoCard } from "#/mail/components/EmailInfoCard";
@@ -14,6 +16,7 @@ export interface EmailVerificationMailProps {
   supportMail: string;
   userAgent?: string;
   ipAddress?: string;
+  locale?: AppLocale | undefined;
 }
 
 export default function EmailVerificationMail({
@@ -23,27 +26,28 @@ export default function EmailVerificationMail({
   supportMail,
   userAgent,
   ipAddress,
+  locale,
 }: EmailVerificationMailProps) {
   return (
     <EmailLayout
       appName={appName}
-      previewText="Verify your email address"
+      previewText={msg.mail_verify_title({}, { locale })}
       supportMail={supportMail}
+      locale={locale}
     >
-      <EmailHeading>Verify your email address</EmailHeading>
-      <Text>Hello {userName},</Text>
-      <Text>
-        Thanks for joining {appName}. Please confirm that this is your email
-        address by clicking the button below.
-      </Text>
+      <EmailHeading>{msg.mail_verify_title({}, { locale })}</EmailHeading>
+      <Text>{msg.mail_hello({ name: userName }, { locale })}</Text>
+      <Text>{msg.mail_verify_body({ appName }, { locale })}</Text>
 
       <Section className="my-6 text-center">
-        <EmailButton href={verifyUrl}>Verify Email</EmailButton>
+        <EmailButton href={verifyUrl}>
+          {msg.mail_verify_cta({}, { locale })}
+        </EmailButton>
       </Section>
 
       <Section className="my-6">
         <Text className="text-sm text-muted-foreground">
-          If the button above doesn&apos;t work, click the following link:
+          {msg.mail_fallback_link({}, { locale })}
         </Text>
         <EmailLink href={verifyUrl}>{verifyUrl}</EmailLink>
       </Section>
@@ -52,27 +56,26 @@ export default function EmailVerificationMail({
       {(userAgent || ipAddress) && (
         <EmailInfoCard>
           <Text className="m-0 mb-1 text-xs font-bold text-muted-foreground">
-            Security Details
+            {msg.mail_verify_security({}, { locale })}
           </Text>
           {ipAddress && (
             <Text className="m-0 text-xs text-muted-foreground">
-              IP Address: {ipAddress}
+              {msg.mail_ip_address({}, { locale })}: {ipAddress}
             </Text>
           )}
           {userAgent && (
             <Text className="m-0 text-xs text-muted-foreground">
-              Device: {userAgent}
+              {msg.mail_device({}, { locale })}: {userAgent}
             </Text>
           )}
           <Text className="m-0 mt-1 text-xs text-muted-foreground">
-            This link expires in 24 hours.
+            {msg.mail_verify_expiry({}, { locale })}
           </Text>
         </EmailInfoCard>
       )}
 
       <Text className="mt-4 text-sm text-muted-foreground">
-        If you did not create an account with us, you can safely ignore this
-        email.
+        {msg.mail_verify_ignore({}, { locale })}
       </Text>
     </EmailLayout>
   );
@@ -86,4 +89,5 @@ EmailVerificationMail.PreviewProps = {
   ipAddress: "192.168.0.0",
   userAgent:
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/[IP_ADDRESS] Safari/537.36",
-} as EmailVerificationMailProps;
+  locale: "en",
+} satisfies EmailVerificationMailProps;

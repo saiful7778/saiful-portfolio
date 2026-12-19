@@ -140,7 +140,10 @@ export class MailService extends QueueMailService implements IMailService {
     return this.sendMailTemplate(
       `${msg.site_name()} <${this.mailConfig.systemMail}>`,
       to,
-      msg.mail_subject_welcome({ appName: this.mailConfig.appName }),
+      msg.mail_subject_welcome(
+        { appName: this.mailConfig.appName },
+        { locale: options.locale }
+      ),
       <WelcomeMail
         appName={this.mailConfig.appName}
         supportMail={this.mailConfig.supportMail}
@@ -158,7 +161,10 @@ export class MailService extends QueueMailService implements IMailService {
     return this.sendMailTemplate(
       `${msg.site_name()} <${this.mailConfig.systemMail}>`,
       to,
-      msg.mail_subject_verify_email({ appName: this.mailConfig.appName }),
+      msg.mail_subject_verify_email(
+        { appName: this.mailConfig.appName },
+        { locale: options.locale }
+      ),
       <EmailVerificationMail
         appName={this.mailConfig.appName}
         supportMail={this.mailConfig.supportMail}
@@ -176,7 +182,10 @@ export class MailService extends QueueMailService implements IMailService {
     return this.sendMailTemplate(
       `${msg.site_name()} <${this.mailConfig.systemMail}>`,
       to,
-      msg.mail_subject_reset_password({ appName: this.mailConfig.appName }),
+      msg.mail_subject_reset_password(
+        { appName: this.mailConfig.appName },
+        { locale: options.locale }
+      ),
       <ResetPasswordMail
         appName={this.mailConfig.appName}
         supportMail={this.mailConfig.supportMail}
@@ -194,7 +203,10 @@ export class MailService extends QueueMailService implements IMailService {
     return this.sendMailTemplate(
       `${msg.site_name()} <${this.mailConfig.systemMail}>`,
       to,
-      msg.mail_subject_password_changed({ appName: this.mailConfig.appName }),
+      msg.mail_subject_password_changed(
+        { appName: this.mailConfig.appName },
+        { locale: options.locale }
+      ),
       <PasswordChangedMail
         appName={this.mailConfig.appName}
         supportMail={this.mailConfig.supportMail}
@@ -213,7 +225,10 @@ export class MailService extends QueueMailService implements IMailService {
     return this.sendMailTemplate(
       `${msg.site_name()} <${this.mailConfig.systemMail}>`,
       to,
-      msg.mail_subject_new_device_login({ appName: this.mailConfig.appName }),
+      msg.mail_subject_new_device_login(
+        { appName: this.mailConfig.appName },
+        { locale: options.locale }
+      ),
       <NewDeviceLoginMail
         appName={this.mailConfig.appName}
         supportMail={this.mailConfig.supportMail}
@@ -231,7 +246,10 @@ export class MailService extends QueueMailService implements IMailService {
     return this.sendMailTemplate(
       `${msg.site_name()} <${this.mailConfig.systemMail}>`,
       to,
-      msg.mail_subject_suspicious_login({ appName: this.mailConfig.appName }),
+      msg.mail_subject_suspicious_login(
+        { appName: this.mailConfig.appName },
+        { locale: options.locale }
+      ),
       <SuspiciousLoginMail
         appName={this.mailConfig.appName}
         supportMail={this.mailConfig.supportMail}
@@ -249,7 +267,10 @@ export class MailService extends QueueMailService implements IMailService {
     return this.sendMailTemplate(
       `${msg.site_name()} <${this.mailConfig.systemMail}>`,
       to,
-      msg.mail_subject_role_changed({ appName: this.mailConfig.appName }),
+      msg.mail_subject_role_changed(
+        { appName: this.mailConfig.appName },
+        { locale: options.locale }
+      ),
       <RoleChangedMail
         appName={this.mailConfig.appName}
         supportMail={this.mailConfig.supportMail}
@@ -267,7 +288,10 @@ export class MailService extends QueueMailService implements IMailService {
     return this.sendMailTemplate(
       `${msg.site_name()} <${this.mailConfig.systemMail}>`,
       to,
-      msg.mail_subject_account_locked({ appName: this.mailConfig.appName }),
+      msg.mail_subject_account_locked(
+        { appName: this.mailConfig.appName },
+        { locale: options.locale }
+      ),
       <AccountLockedMail
         appName={this.mailConfig.appName}
         supportMail={this.mailConfig.supportMail}
@@ -311,7 +335,10 @@ export class MailService extends QueueMailService implements IMailService {
     return this.sendMailTemplate(
       `${msg.site_name()} <${this.mailConfig.systemMail}>`,
       to,
-      msg.mail_subject_contact_received({ subject: options.subject }),
+      msg.mail_subject_contact_received(
+        { subject: options.subject },
+        { locale: options.locale }
+      ),
       <ContactReceivedMail
         appName={this.mailConfig.appName}
         supportMail={this.mailConfig.supportMail}

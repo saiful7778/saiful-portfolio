@@ -1,6 +1,8 @@
 /** @jsxRuntime automatic */
+import * as msg from "#paraglide/messages";
 import { Column, Row, Text } from "react-email";
 
+import type { AppLocale } from "#/lib/i18n";
 import { EmailHeading } from "#/mail/components/EmailHeading";
 import { EmailInfoCard } from "#/mail/components/EmailInfoCard";
 import { EmailLayout } from "#/mail/components/EmailLayout";
@@ -12,6 +14,7 @@ export interface PasswordChangedMailProps {
   changeTimestamp: string;
   ipAddress: string;
   deviceInfo: string; // e.g., "Chrome on Windows"
+  locale?: AppLocale | undefined;
 }
 
 export default function PasswordChangedMail({
@@ -21,35 +24,42 @@ export default function PasswordChangedMail({
   changeTimestamp,
   ipAddress,
   deviceInfo,
+  locale,
 }: PasswordChangedMailProps) {
   return (
     <EmailLayout
       appName={appName}
-      previewText="Your password was changed successfully"
+      previewText={msg.mail_password_changed_title({}, { locale })}
       supportMail={supportMail}
+      locale={locale}
     >
-      <EmailHeading>Password Changed Successfully</EmailHeading>
-      <Text>Hello {userName},</Text>
-      <Text>
-        Your {appName} account password was successfully updated. If you made
-        this change, you can safely ignore this email.
-      </Text>
+      <EmailHeading>
+        {msg.mail_password_changed_title({}, { locale })}
+      </EmailHeading>
+      <Text>{msg.mail_hello({ name: userName }, { locale })}</Text>
+      <Text>{msg.mail_password_changed_body({ appName }, { locale })}</Text>
 
       <EmailInfoCard>
         <Row className="mb-2">
-          <Column className="text-xs text-muted-foreground">Time</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_time({}, { locale })}
+          </Column>
           <Column className="text-right text-xs font-bold text-foreground">
             {changeTimestamp}
           </Column>
         </Row>
         <Row className="mb-2">
-          <Column className="text-xs text-muted-foreground">Device</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_device({}, { locale })}
+          </Column>
           <Column className="text-right text-xs font-bold text-foreground">
             {deviceInfo}
           </Column>
         </Row>
         <Row>
-          <Column className="text-xs text-muted-foreground">IP Address</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_ip_address({}, { locale })}
+          </Column>
           <Column className="text-right font-mono text-xs font-bold text-foreground">
             {ipAddress}
           </Column>
@@ -57,8 +67,7 @@ export default function PasswordChangedMail({
       </EmailInfoCard>
 
       <Text className="text-sm font-semibold text-destructive">
-        If you did not make this change, your account may be compromised. Please
-        contact our support team immediately.
+        {msg.mail_password_changed_warning({}, { locale })}
       </Text>
     </EmailLayout>
   );
@@ -67,8 +76,9 @@ export default function PasswordChangedMail({
 PasswordChangedMail.PreviewProps = {
   userName: "John Doe",
   appName: "App name",
-  supportMail: "help@pp-name.com",
+  supportMail: "help@app-name.com",
   changeTimestamp: "Oct 25, 2023 at 10:45 AM",
   ipAddress: "192.168.1.105",
   deviceInfo: "Chrome on Windows",
-};
+  locale: "en",
+} satisfies PasswordChangedMailProps;

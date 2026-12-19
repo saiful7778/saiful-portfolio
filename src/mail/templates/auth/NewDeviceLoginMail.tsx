@@ -1,6 +1,8 @@
 /** @jsxRuntime automatic */
+import * as msg from "#paraglide/messages";
 import { Column, Row, Section, Text } from "react-email";
 
+import type { AppLocale } from "#/lib/i18n";
 import { EmailButton } from "#/mail/components/EmailButton";
 import { EmailHeading } from "#/mail/components/EmailHeading";
 import { EmailInfoCard } from "#/mail/components/EmailInfoCard";
@@ -17,6 +19,7 @@ export interface NewDeviceLoginMailProps {
   ipAddress: string;
   approximateLocation: string;
   secureAccountUrl: string;
+  locale?: AppLocale | undefined;
 }
 
 export default function NewDeviceLoginMail({
@@ -29,47 +32,56 @@ export default function NewDeviceLoginMail({
   ipAddress,
   approximateLocation,
   secureAccountUrl,
+  locale,
 }: NewDeviceLoginMailProps) {
   return (
     <EmailLayout
       appName={appName}
-      previewText="New device signed in to your account"
+      previewText={msg.mail_new_device_title({}, { locale })}
       supportMail={supportMail}
+      locale={locale}
     >
-      <EmailHeading>📱 New Device Login</EmailHeading>
-      <Text>Hello {userName},</Text>
-      <Text>
-        Your {appName} account was successfully signed in to from a new device.
-        If this was you, no further action is needed.
-      </Text>
+      <EmailHeading>{msg.mail_new_device_title({}, { locale })}</EmailHeading>
+      <Text>{msg.mail_hello({ name: userName }, { locale })}</Text>
+      <Text>{msg.mail_new_device_body({ appName }, { locale })}</Text>
 
       <EmailInfoCard>
         <Row className="mb-2">
-          <Column className="text-xs text-muted-foreground">When</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_when({}, { locale })}
+          </Column>
           <Column className="text-right text-xs font-bold text-foreground">
             {loginTimestamp}
           </Column>
         </Row>
         <Row className="mb-2">
-          <Column className="text-xs text-muted-foreground">Device</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_device({}, { locale })}
+          </Column>
           <Column className="text-right text-xs font-bold text-foreground">
             {deviceInfo}
           </Column>
         </Row>
         <Row className="mb-2">
-          <Column className="text-xs text-muted-foreground">Browser/OS</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_browser({}, { locale })}
+          </Column>
           <Column className="text-right text-xs font-bold text-foreground">
             {browser}
           </Column>
         </Row>
         <Row className="mb-2">
-          <Column className="text-xs text-muted-foreground">Location</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_location({}, { locale })}
+          </Column>
           <Column className="text-right text-xs font-bold text-foreground">
             {approximateLocation}
           </Column>
         </Row>
         <Row>
-          <Column className="text-xs text-muted-foreground">IP Address</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_ip_address({}, { locale })}
+          </Column>
           <Column className="text-right font-mono text-xs font-bold text-foreground">
             {ipAddress}
           </Column>
@@ -77,17 +89,18 @@ export default function NewDeviceLoginMail({
       </EmailInfoCard>
 
       <Text className="text-sm text-muted-foreground">
-        If you do not recognize this activity, someone else may have access to
-        your account. Please secure it now.
+        {msg.mail_new_device_unknown({}, { locale })}
       </Text>
 
       <Section className="my-6 text-center">
-        <EmailButton href={secureAccountUrl}>Secure Your Account</EmailButton>
+        <EmailButton href={secureAccountUrl}>
+          {msg.mail_secure_account_cta({}, { locale })}
+        </EmailButton>
       </Section>
 
       <Section className="my-6">
         <Text className="text-sm text-muted-foreground">
-          If the button above doesn&apos;t work, click the following link:
+          {msg.mail_fallback_link({}, { locale })}
         </Text>
         <EmailLink href={secureAccountUrl}>{secureAccountUrl}</EmailLink>
       </Section>
@@ -105,4 +118,5 @@ NewDeviceLoginMail.PreviewProps = {
   ipAddress: "74.125.224.72",
   approximateLocation: "Mountain View, CA",
   secureAccountUrl: "http://localhost:3000/dashboard/settings/reset-password",
-};
+  locale: "en",
+} satisfies NewDeviceLoginMailProps;

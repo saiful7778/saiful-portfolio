@@ -1,6 +1,8 @@
 /** @jsxRuntime automatic */
+import * as msg from "#paraglide/messages";
 import { Section, Text } from "react-email";
 
+import type { AppLocale } from "#/lib/i18n";
 import { EmailHeading } from "#/mail/components/EmailHeading";
 import { EmailInfoCard } from "#/mail/components/EmailInfoCard";
 import { EmailLayout } from "#/mail/components/EmailLayout";
@@ -15,13 +17,14 @@ export interface ContactReceivedMailProps {
   message: string;
   /** Not a reply thread: this comes from the no-reply mailbox. */
   replyWindowHours: number;
+  locale?: AppLocale | undefined;
 }
 
 /**
  * Confirmation that a contact form submission arrived.
  *
  * Sent from the system mailbox and intentionally kept out of the reply thread:
- * the conversation starts when a teammate answers from the support address.
+ * the conversation starts when the reply comes from the support address.
  */
 export default function ContactReceivedMail({
   appName,
@@ -30,25 +33,29 @@ export default function ContactReceivedMail({
   subject,
   message,
   replyWindowHours,
+  locale,
 }: ContactReceivedMailProps) {
   return (
     <EmailLayout
       appName={appName}
-      previewText="We received your message"
+      previewText={msg.mail_contact_title({}, { locale })}
       supportMail={supportMail}
+      locale={locale}
     >
-      <EmailHeading>We received your message</EmailHeading>
+      <EmailHeading>{msg.mail_contact_title({}, { locale })}</EmailHeading>
 
-      <Text>Hello {name},</Text>
+      <Text>{msg.mail_hello({ name }, { locale })}</Text>
 
       <Text>
-        Thanks for contacting us. Your message has reached our team and someone
-        will reply from {supportMail} within {replyWindowHours} hours.
+        {msg.mail_contact_body(
+          { supportMail, replyWindowHours: String(replyWindowHours) },
+          { locale }
+        )}
       </Text>
 
       <EmailInfoCard>
         <Text className="mb-0 text-xs font-medium text-muted-foreground">
-          Your subject
+          {msg.mail_contact_your_subject({}, { locale })}
         </Text>
         <Text className="mb-0 font-medium">{subject}</Text>
       </EmailInfoCard>
@@ -60,8 +67,7 @@ export default function ContactReceivedMail({
       </Section>
 
       <Text className="text-sm text-muted-foreground">
-        This is an automated confirmation, so replying to it will not reach a
-        person. Please wait for our reply from {supportMail} before answering.
+        {msg.mail_contact_auto({ supportMail }, { locale })}
       </Text>
     </EmailLayout>
   );
@@ -74,4 +80,5 @@ ContactReceivedMail.PreviewProps = {
   subject: "Question about my invoice",
   message: "Hi, I was charged twice this month and would like a refund.",
   replyWindowHours: 24,
-};
+  locale: "en",
+} satisfies ContactReceivedMailProps;

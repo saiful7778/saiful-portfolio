@@ -1,6 +1,8 @@
 /** @jsxRuntime automatic */
+import * as msg from "#paraglide/messages";
 import { Column, Row, Section, Text } from "react-email";
 
+import type { AppLocale } from "#/lib/i18n";
 import { EmailButton } from "#/mail/components/EmailButton";
 import { EmailHeading } from "#/mail/components/EmailHeading";
 import { EmailInfoCard } from "#/mail/components/EmailInfoCard";
@@ -15,6 +17,7 @@ export interface AccountLockedMailProps {
   failedAttempts: number;
   ipAddress: string;
   unlockUrl: string;
+  locale?: AppLocale | undefined;
 }
 
 export default function AccountLockedMail({
@@ -25,34 +28,36 @@ export default function AccountLockedMail({
   failedAttempts,
   ipAddress,
   unlockUrl,
+  locale,
 }: AccountLockedMailProps) {
   return (
     <EmailLayout
       appName={appName}
-      previewText="Your account has been locked"
+      previewText={msg.mail_locked_title({}, { locale })}
       supportMail={supportMail}
+      locale={locale}
     >
-      <EmailHeading>🔒 Account Locked</EmailHeading>
-      <Text>Hello {userName},</Text>
+      <EmailHeading>{msg.mail_locked_title({}, { locale })}</EmailHeading>
+      <Text>{msg.mail_hello({ name: userName }, { locale })}</Text>
       <Text>
-        To protect your account, we have temporarily locked access due to{" "}
-        <span className="font-bold">
-          {failedAttempts} failed login attempts
-        </span>
-        . If someone else is trying to access your account, they cannot proceed
-        while it is locked.
+        {msg.mail_locked_body(
+          { failedAttempts: String(failedAttempts) },
+          { locale }
+        )}
       </Text>
 
       <EmailInfoCard>
         <Row className="mb-2">
-          <Column className="text-xs text-muted-foreground">Locked On</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_locked_on({}, { locale })}
+          </Column>
           <Column className="text-right text-xs font-bold text-foreground">
             {lockTimestamp}
           </Column>
         </Row>
         <Row>
           <Column className="text-xs text-muted-foreground">
-            Attacker IP Address
+            {msg.mail_locked_ip({}, { locale })}
           </Column>
           <Column className="text-right font-mono text-xs font-bold text-foreground">
             {ipAddress}
@@ -60,25 +65,23 @@ export default function AccountLockedMail({
         </Row>
       </EmailInfoCard>
 
-      <Text>
-        To regain access to your account, please click the button below to
-        verify your identity and set a new password.
-      </Text>
+      <Text>{msg.mail_locked_unlock_body({}, { locale })}</Text>
 
       <Section className="my-6 text-center">
-        <EmailButton href={unlockUrl}>Unlock My Account</EmailButton>
+        <EmailButton href={unlockUrl}>
+          {msg.mail_locked_cta({}, { locale })}
+        </EmailButton>
       </Section>
 
       <Section className="my-6">
         <Text className="text-sm text-muted-foreground">
-          If the button above doesn&apos;t work, click the following link:
+          {msg.mail_fallback_link({}, { locale })}
         </Text>
         <EmailLink href={unlockUrl}>{unlockUrl}</EmailLink>
       </Section>
 
       <Text className="mt-4 text-sm text-muted-foreground">
-        If you are continuously getting locked out, please contact our support
-        team for assistance.
+        {msg.mail_locked_help({}, { locale })}
       </Text>
     </EmailLayout>
   );
@@ -92,4 +95,5 @@ AccountLockedMail.PreviewProps = {
   failedAttempts: 5,
   ipAddress: "203.0.113.42",
   unlockUrl: "http://localhost:3000/dashboard",
-};
+  locale: "en",
+} satisfies AccountLockedMailProps;

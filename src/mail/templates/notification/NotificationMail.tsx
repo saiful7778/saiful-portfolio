@@ -1,6 +1,8 @@
 /** @jsxRuntime automatic */
+import * as msg from "#paraglide/messages";
 import { Text } from "react-email";
 
+import type { AppLocale } from "#/lib/i18n";
 import { EmailHeading } from "#/mail/components/EmailHeading";
 import { EmailInfoCard } from "#/mail/components/EmailInfoCard";
 import { EmailLayout } from "#/mail/components/EmailLayout";
@@ -17,6 +19,7 @@ export interface NotificationMailProps {
   category: string;
   /** Human-readable severity, e.g. "Warning". */
   level: string;
+  locale?: AppLocale | undefined;
 }
 
 /**
@@ -33,15 +36,17 @@ export default function NotificationMail({
   message,
   category,
   level,
+  locale,
 }: NotificationMailProps) {
   return (
     <EmailLayout
       appName={appName}
       previewText={title}
       supportMail={supportMail}
+      locale={locale}
     >
       <EmailHeading>{title}</EmailHeading>
-      <Text>Hello {userName},</Text>
+      <Text>{msg.mail_hello({ name: userName }, { locale })}</Text>
       <Text>{message}</Text>
 
       <EmailInfoCard>
@@ -51,8 +56,7 @@ export default function NotificationMail({
       </EmailInfoCard>
 
       <Text className="text-sm text-muted-foreground">
-        You are receiving this because email notifications are enabled for this
-        category. You can change that at any time in your notification settings.
+        {msg.mail_notification_footer({}, { locale })}
       </Text>
     </EmailLayout>
   );
@@ -67,4 +71,5 @@ NotificationMail.PreviewProps = {
     "The report you requested has finished generating and is ready to download.",
   category: "System",
   level: "Info",
-};
+  locale: "en",
+} satisfies NotificationMailProps;

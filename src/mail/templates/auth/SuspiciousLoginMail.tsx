@@ -1,6 +1,8 @@
 /** @jsxRuntime automatic */
+import * as msg from "#paraglide/messages";
 import { Column, Row, Section, Text } from "react-email";
 
+import type { AppLocale } from "#/lib/i18n";
 import { EmailButton } from "#/mail/components/EmailButton";
 import { EmailHeading } from "#/mail/components/EmailHeading";
 import { EmailInfoCard } from "#/mail/components/EmailInfoCard";
@@ -16,6 +18,7 @@ export interface SuspiciousLoginMailProps {
   location: string; // e.g., "Lagos, Nigeria"
   deviceInfo: string;
   secureAccountUrl: string;
+  locale?: AppLocale | undefined;
 }
 
 export default function SuspiciousLoginMail({
@@ -27,44 +30,48 @@ export default function SuspiciousLoginMail({
   location,
   deviceInfo,
   secureAccountUrl,
+  locale,
 }: SuspiciousLoginMailProps) {
   return (
     <EmailLayout
       appName={appName}
-      previewText="Suspicious login attempt blocked"
+      previewText={msg.mail_suspicious_title({}, { locale })}
       supportMail={supportMail}
+      locale={locale}
     >
-      <EmailHeading>🚨 Suspicious Login Attempt</EmailHeading>
-      <Text>Hello {userName},</Text>
-      <Text>
-        We noticed a suspicious login attempt to your {appName} account. Because
-        the device or location was unrecognized, we blocked the sign-in attempt
-        to protect your account.
-      </Text>
+      <EmailHeading>{msg.mail_suspicious_title({}, { locale })}</EmailHeading>
+      <Text>{msg.mail_hello({ name: userName }, { locale })}</Text>
+      <Text>{msg.mail_suspicious_body({ appName }, { locale })}</Text>
 
       <EmailInfoCard>
         <Row className="mb-2">
           <Column className="text-xs text-muted-foreground">
-            Attempted On
+            {msg.mail_suspicious_attempted_on({}, { locale })}
           </Column>
           <Column className="text-right text-xs font-bold text-foreground">
             {attemptTimestamp}
           </Column>
         </Row>
         <Row className="mb-2">
-          <Column className="text-xs text-muted-foreground">Location</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_location({}, { locale })}
+          </Column>
           <Column className="text-right text-xs font-bold text-foreground">
             {location}
           </Column>
         </Row>
         <Row className="mb-2">
-          <Column className="text-xs text-muted-foreground">Device</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_device({}, { locale })}
+          </Column>
           <Column className="text-right text-xs font-bold text-foreground">
             {deviceInfo}
           </Column>
         </Row>
         <Row>
-          <Column className="text-xs text-muted-foreground">IP Address</Column>
+          <Column className="text-xs text-muted-foreground">
+            {msg.mail_ip_address({}, { locale })}
+          </Column>
           <Column className="text-right font-mono text-xs font-bold text-foreground">
             {ipAddress}
           </Column>
@@ -72,17 +79,18 @@ export default function SuspiciousLoginMail({
       </EmailInfoCard>
 
       <Text className="text-sm font-semibold text-foreground">
-        Was this you? If this was you, you can ignore this message. If not,
-        please secure your account immediately.
+        {msg.mail_suspicious_question({}, { locale })}
       </Text>
 
       <Section className="my-6 text-center">
-        <EmailButton href={secureAccountUrl}>Secure My Account</EmailButton>
+        <EmailButton href={secureAccountUrl}>
+          {msg.mail_secure_account_cta({}, { locale })}
+        </EmailButton>
       </Section>
 
       <Section className="my-6">
         <Text className="text-sm text-muted-foreground">
-          If the button above doesn&apos;t work, click the following link:
+          {msg.mail_fallback_link({}, { locale })}
         </Text>
         <EmailLink href={secureAccountUrl}>{secureAccountUrl}</EmailLink>
       </Section>
@@ -99,4 +107,5 @@ SuspiciousLoginMail.PreviewProps = {
   location: "Lagos, Nigeria",
   deviceInfo: "Firefox on Linux",
   secureAccountUrl: "http://localhost:3000/security/lock",
-};
+  locale: "en",
+} satisfies SuspiciousLoginMailProps;

@@ -1,4 +1,6 @@
 /** @jsxRuntime automatic */
+import * as msg from "#paraglide/messages";
+import { getTextDirection } from "#paraglide/runtime";
 import {
   Body,
   Container,
@@ -11,7 +13,7 @@ import {
   Text,
 } from "react-email";
 
-import { EmailLink } from "./EmailLink";
+import type { AppLocale } from "#/lib/i18n";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -20,14 +22,16 @@ export function EmailLayout({
   appName,
   children,
   supportMail,
+  locale,
 }: {
   appName: string;
   previewText: string;
   children: React.ReactNode;
   supportMail: string;
+  locale?: AppLocale | undefined;
 }) {
   return (
-    <Html>
+    <Html lang={locale} dir={getTextDirection(locale)}>
       <Head />
       <Tailwind
         config={{
@@ -62,13 +66,13 @@ export function EmailLayout({
 
             <Section className="mt-8 border-t border-border text-center">
               <Text className="text-center text-sm text-muted-foreground">
-                Need help? Contact our support team at{" "}
-                <EmailLink href={`mailto:${supportMail}`}>
-                  {supportMail}
-                </EmailLink>
+                {msg.mail_footer_help({ supportMail }, { locale })}
               </Text>
               <Text className="text-mutated-foreground text-xs">
-                {`© ${CURRENT_YEAR} ${appName}. All rights reserved.`}
+                {msg.mail_footer_rights(
+                  { year: CURRENT_YEAR, appName },
+                  { locale }
+                )}
               </Text>
             </Section>
           </Container>
