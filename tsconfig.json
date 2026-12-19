@@ -1,6 +1,12 @@
 {
-  "include": ["src", "plugins", "*.config.ts"],
-  "exclude": [".cloudflare", ".output", ".wrangler", "dist", "storybook-static"],
+  "include": ["src", "test", "plugins"],
+  "exclude": [
+    ".cloudflare",
+    ".output",
+    ".wrangler",
+    "dist",
+    "storybook-static"
+  ],
 
   "compilerOptions": {
     "target": "ES2024",
