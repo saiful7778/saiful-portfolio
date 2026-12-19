@@ -578,7 +578,7 @@ function SectionBlock({ section }: { section: CaseStudySection }) {
               {section.intro}
             </p>
           )}
-          <pre className="overflow-x-auto rounded-xl border bg-muted/40 p-4 text-sm leading-relaxed">
+          <pre className="whitespace-pre-wrap wrap-break-word rounded-xl border bg-muted/40 p-4 text-sm leading-relaxed">
             <code className={`language-${section.language}`}>
               {section.code}
             </code>
