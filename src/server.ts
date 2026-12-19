@@ -4,7 +4,10 @@ import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 import { isRateLimited } from "#/lib/rate-limit";
 import { withSecurityHeaders } from "#/lib/security-headers";
 
-export default createServerEntry({
+import { queueLog } from "./lib/logger/logger.server";
+import { bindMailQueue } from "./mail";
+
+const serverEntry = createServerEntry({
   async fetch(req) {
     if (await isRateLimited(req)) {
       return withSecurityHeaders(
@@ -22,3 +25,21 @@ export default createServerEntry({
     return withSecurityHeaders(response);
   },
 });
+
+export default {
+  fetch(request) {
+    return serverEntry.fetch(request);
+  },
+  async queue(batch, env): Promise<void> {
+    switch (batch.queue) {
+      case "mail-queue": {
+        await bindMailQueue(env).handleBatch(batch);
+        break;
+      }
+
+      default:
+        queueLog.warn({ queue: batch.queue }, "queue.unknown");
+        break;
+    }
+  },
+} satisfies ExportedHandler<Env>;

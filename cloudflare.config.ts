@@ -1,4 +1,4 @@
-import { bindings, defineConfig } from "cf/config";
+import { bindings, defineConfig, triggers } from "cf/config";
 
 export default defineConfig(({ mode }) => {
   const isProduction = mode === "production";
@@ -11,6 +11,7 @@ export default defineConfig(({ mode }) => {
       entrypoint: "src/server.ts",
       assets: { htmlHandling: "drop-trailing-slash" },
       domains: isProduction ? ["saifulislamrafi.com"] : [],
+      triggers: [triggers.queue({ name: "mail-queue" })],
       workersDev: true,
       observability: { enabled: true },
       env: {
@@ -19,6 +20,7 @@ export default defineConfig(({ mode }) => {
           name: "saiful-portfolio-db",
           dev: { remote: isProduction },
         }),
+        MAIL_QUEUE: bindings.queue({ name: "mail-queue" }),
         RATE_LIMITER: bindings.rateLimit({
           namespace: "1001",
           simple: { limit: 60, period: 60 },
@@ -26,6 +28,11 @@ export default defineConfig(({ mode }) => {
         ENVIRONMENT: bindings.text(isProduction ? "production" : "development"),
         VITE_ENVIRONMENT: bindings.text(
           isProduction ? "production" : "development"
+        ),
+        LOG_LEVEL: bindings.text(isProduction ? "warn" : "info"),
+        VITE_SUPPORT_MAIL: bindings.text("support@mail.saifulislamrafi.com"),
+        VITE_SYSTEM_MAIL: bindings.text(
+          "notification@mail.saifulislamrafi.com"
         ),
       },
     },

@@ -26,9 +26,25 @@
       "remote": false,
     },
   ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "MAIL_QUEUE",
+        "queue": "mail-queue",
+      },
+    ],
+    "consumers": [
+      {
+        "queue": "mail-queue",
+      },
+    ],
+  },
   "vars": {
     "ENVIRONMENT": "development",
     "VITE_ENVIRONMENT": "development",
+    "LOG_LEVEL": "info",
+    "VITE_SUPPORT_MAIL": "support@mail.saifulislamrafi.com",
+    "VITE_SYSTEM_MAIL": "notification@mail.saifulislamrafi.com",
   },
   "env": {
     "production": {
@@ -42,6 +58,19 @@
           "remote": true,
         },
       ],
+      "queues": {
+        "producers": [
+          {
+            "binding": "MAIL_QUEUE",
+            "queue": "mail-queue",
+          },
+        ],
+        "consumers": [
+          {
+            "queue": "mail-queue",
+          },
+        ],
+      },
       "ratelimits": [
         {
           "name": "RATE_LIMITER",
@@ -58,6 +87,9 @@
       "vars": {
         "ENVIRONMENT": "production",
         "VITE_ENVIRONMENT": "production",
+        "LOG_LEVEL": "warn",
+        "VITE_SUPPORT_MAIL": "support@mail.saifulislamrafi.com",
+        "VITE_SYSTEM_MAIL": "notification@mail.saifulislamrafi.com",
       },
     },
   },
