@@ -1,6 +1,7 @@
 @layer lottie-react;
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource-variable/noto-sans-arabic';
@@ -212,4 +213,11 @@
 
 @utility portrait-mask {
   mask-image: linear-gradient(to bottom, #000 68%, transparent);
+}
+
+.__react-hot-toast {
+  @apply bg-popover! text-popover-foreground! rounded-lg! border shadow-md;
+}
+.link:hover {
+  text-decoration-line: underline;
 }

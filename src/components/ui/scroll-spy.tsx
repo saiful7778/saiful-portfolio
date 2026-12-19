@@ -12,7 +12,7 @@ import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
 import { useTimeout } from "@base-ui/utils/useTimeout";
 import { cn } from "cn";
 
-import { useDirection } from "#/components/ui/direction.tsx";
+import { useDirection } from "#/components/ui/direction";
 
 const ROOT_NAME = "ScrollSpy";
 const NAV_NAME = "ScrollSpyNav";
