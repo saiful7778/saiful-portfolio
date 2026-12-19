@@ -26,6 +26,9 @@ import { Route as PublicLayoutServicesIndexRouteImport } from './routes/_publicL
 import { Route as PublicLayoutServicesServiceSlugRouteImport } from './routes/_publicLayout/services/$serviceSlug'
 import { Route as PublicLayoutWorksIndexRouteImport } from './routes/_publicLayout/works/index'
 import { Route as PublicLayoutWorksWordSlugRouteImport } from './routes/_publicLayout/works/$wordSlug'
+import { Route as ApiMailResendEventRouteImport } from './routes/api/mail/resend/event'
+import { Route as ApiMailResendInboundRouteImport } from './routes/api/mail/resend/inbound'
+import { Route as ApiMailResendOutboundRouteImport } from './routes/api/mail/resend/outbound'
 
 const PublicLayoutRoute = PublicLayoutRouteImport.update({
   id: '/_publicLayout',
@@ -116,6 +119,21 @@ const PublicLayoutWorksWordSlugRoute =
     path: '/works/$wordSlug',
     getParentRoute: () => PublicLayoutRoute,
   } as any)
+const ApiMailResendEventRoute = ApiMailResendEventRouteImport.update({
+  id: '/api/mail/resend/event',
+  path: '/api/mail/resend/event',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMailResendInboundRoute = ApiMailResendInboundRouteImport.update({
+  id: '/api/mail/resend/inbound',
+  path: '/api/mail/resend/inbound',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMailResendOutboundRoute = ApiMailResendOutboundRouteImport.update({
+  id: '/api/mail/resend/outbound',
+  path: '/api/mail/resend/outbound',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicLayoutIndexRoute
@@ -134,6 +152,9 @@ export interface FileRoutesByFullPath {
   '/case-studies/': typeof PublicLayoutCaseStudiesIndexRoute
   '/services/': typeof PublicLayoutServicesIndexRoute
   '/works/': typeof PublicLayoutWorksIndexRoute
+  '/api/mail/resend/event': typeof ApiMailResendEventRoute
+  '/api/mail/resend/inbound': typeof ApiMailResendInboundRoute
+  '/api/mail/resend/outbound': typeof ApiMailResendOutboundRoute
 }
 export interface FileRoutesByTo {
   '/humans.txt': typeof HumansDottxtRoute
@@ -152,6 +173,9 @@ export interface FileRoutesByTo {
   '/case-studies': typeof PublicLayoutCaseStudiesIndexRoute
   '/services': typeof PublicLayoutServicesIndexRoute
   '/works': typeof PublicLayoutWorksIndexRoute
+  '/api/mail/resend/event': typeof ApiMailResendEventRoute
+  '/api/mail/resend/inbound': typeof ApiMailResendInboundRoute
+  '/api/mail/resend/outbound': typeof ApiMailResendOutboundRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -172,6 +196,9 @@ export interface FileRoutesById {
   '/_publicLayout/case-studies/': typeof PublicLayoutCaseStudiesIndexRoute
   '/_publicLayout/services/': typeof PublicLayoutServicesIndexRoute
   '/_publicLayout/works/': typeof PublicLayoutWorksIndexRoute
+  '/api/mail/resend/event': typeof ApiMailResendEventRoute
+  '/api/mail/resend/inbound': typeof ApiMailResendInboundRoute
+  '/api/mail/resend/outbound': typeof ApiMailResendOutboundRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -192,6 +219,9 @@ export interface FileRouteTypes {
     | '/case-studies/'
     | '/services/'
     | '/works/'
+    | '/api/mail/resend/event'
+    | '/api/mail/resend/inbound'
+    | '/api/mail/resend/outbound'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/humans.txt'
@@ -210,6 +240,9 @@ export interface FileRouteTypes {
     | '/case-studies'
     | '/services'
     | '/works'
+    | '/api/mail/resend/event'
+    | '/api/mail/resend/inbound'
+    | '/api/mail/resend/outbound'
   id:
     | '__root__'
     | '/_publicLayout'
@@ -229,6 +262,9 @@ export interface FileRouteTypes {
     | '/_publicLayout/case-studies/'
     | '/_publicLayout/services/'
     | '/_publicLayout/works/'
+    | '/api/mail/resend/event'
+    | '/api/mail/resend/inbound'
+    | '/api/mail/resend/outbound'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -239,6 +275,9 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SiteDotwebmanifestRoute: typeof SiteDotwebmanifestRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiMailResendEventRoute: typeof ApiMailResendEventRoute
+  ApiMailResendInboundRoute: typeof ApiMailResendInboundRoute
+  ApiMailResendOutboundRoute: typeof ApiMailResendOutboundRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -362,6 +401,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicLayoutWorksWordSlugRouteImport
       parentRoute: typeof PublicLayoutRoute
     }
+    '/api/mail/resend/event': {
+      id: '/api/mail/resend/event'
+      path: '/api/mail/resend/event'
+      fullPath: '/api/mail/resend/event'
+      preLoaderRoute: typeof ApiMailResendEventRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mail/resend/inbound': {
+      id: '/api/mail/resend/inbound'
+      path: '/api/mail/resend/inbound'
+      fullPath: '/api/mail/resend/inbound'
+      preLoaderRoute: typeof ApiMailResendInboundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mail/resend/outbound': {
+      id: '/api/mail/resend/outbound'
+      path: '/api/mail/resend/outbound'
+      fullPath: '/api/mail/resend/outbound'
+      preLoaderRoute: typeof ApiMailResendOutboundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -403,6 +463,9 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SiteDotwebmanifestRoute: SiteDotwebmanifestRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiMailResendEventRoute: ApiMailResendEventRoute,
+  ApiMailResendInboundRoute: ApiMailResendInboundRoute,
+  ApiMailResendOutboundRoute: ApiMailResendOutboundRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
