@@ -1,4 +1,11 @@
-import { House, Settings, ShieldUser, User, UsersRound } from "lucide-react";
+import {
+  House,
+  MessageSquare,
+  Settings,
+  ShieldUser,
+  User,
+  UsersRound,
+} from "lucide-react";
 
 import type {
   PermissionType,
@@ -26,11 +33,13 @@ export const sidebarMenuLinks: Array<SidebarGroupMenuLinkType> = [
         pathRegex: /^\/dashboard\/?$/,
         icon: <House />,
       },
-    ],
-  },
-  {
-    groupName: "Administration",
-    items: [
+      {
+        title: "Contacts",
+        path: "/dashboard/contacts",
+        pathRegex: /^\/dashboard\/contacts(?:\/.*)?$/,
+        permissions: manageOrList("contact_submission"),
+        icon: <MessageSquare />,
+      },
       {
         title: "All Users",
         path: "/dashboard/users",

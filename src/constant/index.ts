@@ -32,6 +32,10 @@ export const breadcrumbRoutes: Array<BreadcrumbRouteType> = [
         path: "/dashboard/users",
       },
       {
+        title: "Contacts",
+        path: "/dashboard/contacts",
+      },
+      {
         title: "Roles and Permissions",
         path: "/dashboard/roles",
       },

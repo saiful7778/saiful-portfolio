@@ -41,6 +41,8 @@ import { Route as ApiMailResendEventRouteImport } from './routes/api/mail/resend
 import { Route as ApiMailResendInboundRouteImport } from './routes/api/mail/resend/inbound'
 import { Route as ApiMailResendOutboundRouteImport } from './routes/api/mail/resend/outbound'
 import { Route as DashboardDashboardLayoutadminRolesRouteImport } from './routes/dashboard/_dashboardLayout/(admin)/roles'
+import { Route as DashboardDashboardLayoutContactsIndexRouteImport } from './routes/dashboard/_dashboardLayout/contacts/index'
+import { Route as DashboardDashboardLayoutContactsSubmissionIdRouteImport } from './routes/dashboard/_dashboardLayout/contacts/$submissionId'
 import { Route as DashboardDashboardLayoutSettingsSettingsLayoutRouteImport } from './routes/dashboard/_dashboardLayout/settings/_settingsLayout'
 import { Route as DashboardDashboardLayoutadminUsersIndexRouteImport } from './routes/dashboard/_dashboardLayout/(admin)/users/index'
 import { Route as DashboardDashboardLayoutadminUsersUserIdRouteImport } from './routes/dashboard/_dashboardLayout/(admin)/users/$userId'
@@ -217,6 +219,18 @@ const DashboardDashboardLayoutadminRolesRoute =
     path: '/roles',
     getParentRoute: () => DashboardDashboardLayoutRoute,
   } as any)
+const DashboardDashboardLayoutContactsIndexRoute =
+  DashboardDashboardLayoutContactsIndexRouteImport.update({
+    id: '/contacts/',
+    path: '/contacts/',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutContactsSubmissionIdRoute =
+  DashboardDashboardLayoutContactsSubmissionIdRouteImport.update({
+    id: '/contacts/$submissionId',
+    path: '/contacts/$submissionId',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
 const DashboardDashboardLayoutSettingsSettingsLayoutRoute =
   DashboardDashboardLayoutSettingsSettingsLayoutRouteImport.update({
     id: '/settings/_settingsLayout',
@@ -293,7 +307,9 @@ export interface FileRoutesByFullPath {
   '/api/mail/resend/inbound': typeof ApiMailResendInboundRoute
   '/api/mail/resend/outbound': typeof ApiMailResendOutboundRoute
   '/dashboard/roles': typeof DashboardDashboardLayoutadminRolesRoute
+  '/dashboard/contacts/$submissionId': typeof DashboardDashboardLayoutContactsSubmissionIdRoute
   '/dashboard/settings': typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
+  '/dashboard/contacts/': typeof DashboardDashboardLayoutContactsIndexRoute
   '/dashboard/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
   '/dashboard/settings/profile': typeof DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute
   '/dashboard/settings/sessions': typeof DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute
@@ -331,6 +347,8 @@ export interface FileRoutesByTo {
   '/api/mail/resend/inbound': typeof ApiMailResendInboundRoute
   '/api/mail/resend/outbound': typeof ApiMailResendOutboundRoute
   '/dashboard/roles': typeof DashboardDashboardLayoutadminRolesRoute
+  '/dashboard/contacts/$submissionId': typeof DashboardDashboardLayoutContactsSubmissionIdRoute
+  '/dashboard/contacts': typeof DashboardDashboardLayoutContactsIndexRoute
   '/dashboard/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
   '/dashboard/settings/profile': typeof DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute
   '/dashboard/settings/sessions': typeof DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute
@@ -372,7 +390,9 @@ export interface FileRoutesById {
   '/api/mail/resend/inbound': typeof ApiMailResendInboundRoute
   '/api/mail/resend/outbound': typeof ApiMailResendOutboundRoute
   '/dashboard/_dashboardLayout/(admin)/roles': typeof DashboardDashboardLayoutadminRolesRoute
+  '/dashboard/_dashboardLayout/contacts/$submissionId': typeof DashboardDashboardLayoutContactsSubmissionIdRoute
   '/dashboard/_dashboardLayout/settings/_settingsLayout': typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
+  '/dashboard/_dashboardLayout/contacts/': typeof DashboardDashboardLayoutContactsIndexRoute
   '/dashboard/_dashboardLayout/(admin)/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
   '/dashboard/_dashboardLayout/settings/_settingsLayout/profile': typeof DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute
   '/dashboard/_dashboardLayout/settings/_settingsLayout/sessions': typeof DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute
@@ -413,7 +433,9 @@ export interface FileRouteTypes {
     | '/api/mail/resend/inbound'
     | '/api/mail/resend/outbound'
     | '/dashboard/roles'
+    | '/dashboard/contacts/$submissionId'
     | '/dashboard/settings'
+    | '/dashboard/contacts/'
     | '/dashboard/users/$userId'
     | '/dashboard/settings/profile'
     | '/dashboard/settings/sessions'
@@ -451,6 +473,8 @@ export interface FileRouteTypes {
     | '/api/mail/resend/inbound'
     | '/api/mail/resend/outbound'
     | '/dashboard/roles'
+    | '/dashboard/contacts/$submissionId'
+    | '/dashboard/contacts'
     | '/dashboard/users/$userId'
     | '/dashboard/settings/profile'
     | '/dashboard/settings/sessions'
@@ -491,7 +515,9 @@ export interface FileRouteTypes {
     | '/api/mail/resend/inbound'
     | '/api/mail/resend/outbound'
     | '/dashboard/_dashboardLayout/(admin)/roles'
+    | '/dashboard/_dashboardLayout/contacts/$submissionId'
     | '/dashboard/_dashboardLayout/settings/_settingsLayout'
+    | '/dashboard/_dashboardLayout/contacts/'
     | '/dashboard/_dashboardLayout/(admin)/users/$userId'
     | '/dashboard/_dashboardLayout/settings/_settingsLayout/profile'
     | '/dashboard/_dashboardLayout/settings/_settingsLayout/sessions'
@@ -743,6 +769,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardDashboardLayoutadminRolesRouteImport
       parentRoute: typeof DashboardDashboardLayoutRoute
     }
+    '/dashboard/_dashboardLayout/contacts/': {
+      id: '/dashboard/_dashboardLayout/contacts/'
+      path: '/contacts'
+      fullPath: '/dashboard/contacts/'
+      preLoaderRoute: typeof DashboardDashboardLayoutContactsIndexRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/contacts/$submissionId': {
+      id: '/dashboard/_dashboardLayout/contacts/$submissionId'
+      path: '/contacts/$submissionId'
+      fullPath: '/dashboard/contacts/$submissionId'
+      preLoaderRoute: typeof DashboardDashboardLayoutContactsSubmissionIdRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
     '/dashboard/_dashboardLayout/settings/_settingsLayout': {
       id: '/dashboard/_dashboardLayout/settings/_settingsLayout'
       path: '/settings'
@@ -873,7 +913,9 @@ interface DashboardDashboardLayoutRouteChildren {
   DashboardDashboardLayoutProfileRoute: typeof DashboardDashboardLayoutProfileRoute
   DashboardDashboardLayoutIndexRoute: typeof DashboardDashboardLayoutIndexRoute
   DashboardDashboardLayoutadminRolesRoute: typeof DashboardDashboardLayoutadminRolesRoute
+  DashboardDashboardLayoutContactsSubmissionIdRoute: typeof DashboardDashboardLayoutContactsSubmissionIdRoute
   DashboardDashboardLayoutSettingsSettingsLayoutRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
+  DashboardDashboardLayoutContactsIndexRoute: typeof DashboardDashboardLayoutContactsIndexRoute
   DashboardDashboardLayoutadminUsersUserIdRoute: typeof DashboardDashboardLayoutadminUsersUserIdRoute
   DashboardDashboardLayoutadminUsersIndexRoute: typeof DashboardDashboardLayoutadminUsersIndexRoute
 }
@@ -884,8 +926,12 @@ const DashboardDashboardLayoutRouteChildren: DashboardDashboardLayoutRouteChildr
     DashboardDashboardLayoutIndexRoute: DashboardDashboardLayoutIndexRoute,
     DashboardDashboardLayoutadminRolesRoute:
       DashboardDashboardLayoutadminRolesRoute,
+    DashboardDashboardLayoutContactsSubmissionIdRoute:
+      DashboardDashboardLayoutContactsSubmissionIdRoute,
     DashboardDashboardLayoutSettingsSettingsLayoutRoute:
       DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren,
+    DashboardDashboardLayoutContactsIndexRoute:
+      DashboardDashboardLayoutContactsIndexRoute,
     DashboardDashboardLayoutadminUsersUserIdRoute:
       DashboardDashboardLayoutadminUsersUserIdRoute,
     DashboardDashboardLayoutadminUsersIndexRoute:
