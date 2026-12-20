@@ -7,6 +7,7 @@ import { redisWebsocketScaling } from "./redis-websocket-scaling";
 import { reliableBackgroundProcessing } from "./reliable-background-processing";
 import { resumableChunkedUploads } from "./resumable-chunked-uploads";
 import { selfHostedObservability } from "./self-hosted-observability";
+import { turnstileBotProtection } from "./turnstile-bot-protection";
 import type { CaseStudy } from "./types";
 
 export const CASE_STUDIES = [
@@ -19,6 +20,7 @@ export const CASE_STUDIES = [
   selfHostedObservability,
   reliableBackgroundProcessing,
   clientSideProcessingArchitecture,
+  turnstileBotProtection,
 ];
 
 export function getCaseStudiesByProject(projectSlug: string): Array<CaseStudy> {
@@ -37,6 +39,10 @@ export const CASE_STUDY_CATEGORIES: Array<{
   {
     value: "infrastructure-and-observability",
     label: "Infrastructure & observability",
+  },
+  {
+    value: "security-and-abuse-prevention",
+    label: "Security & abuse prevention",
   },
   { value: "system-design", label: "System design" },
 ];
