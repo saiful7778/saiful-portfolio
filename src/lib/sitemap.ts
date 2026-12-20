@@ -1,4 +1,4 @@
-import { locales, localizeUrl } from "#paraglide/runtime.js";
+import { baseLocale, locales, localizeUrl } from "#paraglide/runtime.js";
 
 import { withoutTrailingSlash } from "./i18n";
 
@@ -45,6 +45,18 @@ export function makeSitemap(urls: Array<SitemapUrlType>): string {
       if (url.priority !== undefined) {
         parts.push(`<priority>${url.priority.toFixed(1)}</priority>`);
       }
+      for (const altLocale of locales) {
+        const alt = localizeUrl(url.path, { locale: altLocale });
+        alt.pathname = withoutTrailingSlash(alt.pathname);
+        parts.push(
+          `<xhtml:link rel="alternate" hreflang="${escapeXml(altLocale)}" href="${escapeXml(alt.href)}" />`
+        );
+      }
+      const xDefault = localizeUrl(url.path, { locale: baseLocale });
+      xDefault.pathname = withoutTrailingSlash(xDefault.pathname);
+      parts.push(
+        `<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(xDefault.href)}" />`
+      );
 
       return `<url>${parts.join("")}</url>`;
     })
