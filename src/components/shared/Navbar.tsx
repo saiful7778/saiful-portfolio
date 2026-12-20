@@ -355,7 +355,7 @@ export function Navbar() {
 
         <nav
           aria-label={msg.nav_main_label()}
-          className="group/nav hidden items-center rounded-full border bg-card/50 p-1.5 shadow-sm backdrop-blur-lg md:flex"
+          className="group/nav hidden items-center rounded-full border bg-muted/70 p-1.5 shadow-sm backdrop-blur-md md:flex"
         >
           <NavigationMenu
             className="max-w-none flex-none"
