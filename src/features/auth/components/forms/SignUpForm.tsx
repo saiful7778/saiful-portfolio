@@ -8,11 +8,13 @@ import toast from "react-hot-toast";
 
 import { InputField } from "#/components/form-fields/InputField";
 import { PasswordInputField } from "#/components/form-fields/PasswordInputField";
+import { TurnstileWidget } from "#/components/shared/TurnstileWidget";
 import { ButtonSpinner } from "#/components/ui/button-spinner";
 import { FieldGroup } from "#/components/ui/field";
 import { authClient } from "#/features/auth/auth.client";
+import { useTurnstile } from "#/hooks/use-turnstile";
 
-import { signUpSchema } from "../../auth.schema";
+import { AUTH_TURNSTILE_ACTION, signUpSchema } from "../../auth.schema";
 import type { SignUpType } from "../../auth.schema";
 
 export function SignUpForm({
@@ -25,6 +27,7 @@ export function SignUpForm({
   email?: string | undefined;
 }) {
   const [isLoading, setIsLoading] = useState(false);
+  const turnstile = useTurnstile();
 
   const redirectURL = invitationId
     ? `/accept-invitation?invitationId=${invitationId}`
@@ -42,6 +45,9 @@ export function SignUpForm({
 
   const handleSubmit = createClientOnlyFn(async (e: SignUpType) => {
     const toastId = "register_toast_message";
+    const turnstileToken = turnstile.token;
+
+    if (!turnstileToken) return;
 
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
@@ -53,6 +59,7 @@ export function SignUpForm({
       timezone,
       locale: getLocale(),
       fetchOptions: {
+        headers: { "x-captcha-response": turnstileToken },
         onRequest: () => {
           toast.loading("Registering...", { id: toastId });
           setIsLoading(true);
@@ -61,6 +68,7 @@ export function SignUpForm({
           toast.success("Registration Successfully", { id: toastId });
           setIsLoading(false);
           form.reset();
+          turnstile.reset();
         },
         onError: ({ error }) => {
           toast.error(error.message, {
@@ -68,6 +76,7 @@ export function SignUpForm({
           });
           setIsLoading(false);
           form.reset();
+          turnstile.reset();
         },
       },
     });
@@ -110,11 +119,18 @@ export function SignUpForm({
           disabled={isLoading}
           requiredField
         />
+        <TurnstileWidget
+          key={turnstile.widgetKey}
+          action={AUTH_TURNSTILE_ACTION}
+          onToken={turnstile.setToken}
+        />
+
         <ButtonSpinner
           size="lg"
           type="submit"
           className="w-full"
           isLoading={isLoading}
+          disabled={turnstile.enabled && !turnstile.token}
         >
           Register
         </ButtonSpinner>

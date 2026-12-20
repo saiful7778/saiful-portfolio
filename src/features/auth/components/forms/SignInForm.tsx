@@ -7,6 +7,7 @@ import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 
 import { InputField } from "#/components/form-fields/InputField";
+import { TurnstileWidget } from "#/components/shared/TurnstileWidget";
 import { Button } from "#/components/ui/button";
 import { ButtonSpinner } from "#/components/ui/button-spinner";
 import {
@@ -17,8 +18,9 @@ import {
 } from "#/components/ui/field";
 import { PasswordInput } from "#/components/ui/password-input";
 import { authClient } from "#/features/auth/auth.client";
+import { useTurnstile } from "#/hooks/use-turnstile";
 
-import { signInSchema } from "../../auth.schema";
+import { AUTH_TURNSTILE_ACTION, signInSchema } from "../../auth.schema";
 import type { SignInType } from "../../auth.schema";
 import { RememberMe } from "../RememberMe";
 
@@ -30,6 +32,7 @@ export function SignInForm({
   invitationId?: string | undefined;
 }) {
   const [isLoading, setIsLoading] = useState(false);
+  const turnstile = useTurnstile();
 
   const redirectURL = invitationId
     ? `/accept-invitation?invitationId=${invitationId}`
@@ -46,6 +49,9 @@ export function SignInForm({
 
   const handleSubmit = createClientOnlyFn(async (e: SignInType) => {
     const toastId = "login_toast_message";
+    const turnstileToken = turnstile.token;
+
+    if (!turnstileToken) return;
 
     await authClient.signIn.email(
       {
@@ -55,6 +61,7 @@ export function SignInForm({
         rememberMe: e.rememberMe,
       },
       {
+        headers: { "x-captcha-response": turnstileToken },
         onRequest: () => {
           toast.loading("Logging...", { id: toastId });
           setIsLoading(true);
@@ -63,6 +70,7 @@ export function SignInForm({
           toast.success("Login Successfully", { id: toastId });
           setIsLoading(false);
           form.reset();
+          turnstile.reset();
         },
         onError: ({ error }) => {
           if (error.code === "EMAIL_NOT_VERIFIED") {
@@ -125,6 +133,7 @@ export function SignInForm({
           }
           setIsLoading(false);
           form.reset();
+          turnstile.reset();
         },
       }
     );
@@ -169,11 +178,17 @@ export function SignInForm({
           name="rememberMe"
           disabled={isLoading}
         />
+        <TurnstileWidget
+          key={turnstile.widgetKey}
+          action={AUTH_TURNSTILE_ACTION}
+          onToken={turnstile.setToken}
+        />
         <ButtonSpinner
           size="lg"
           type="submit"
           className="w-full"
           isLoading={isLoading}
+          disabled={turnstile.enabled && !turnstile.token}
         >
           Login
         </ButtonSpinner>
