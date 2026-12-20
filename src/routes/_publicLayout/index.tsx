@@ -56,7 +56,7 @@ import { WORK_PROCESSES } from "#/constant/contents/work";
 import { pageMetadata } from "#/lib/build-metadata";
 import { isRtl } from "#/lib/i18n";
 import { webPageJsonLD } from "#/lib/json-ld";
-import { rise, softSpring } from "#/lib/motion";
+import { softSpring } from "#/lib/motion";
 
 export const Route = createFileRoute("/_publicLayout/")({
   head: ({ match }) =>
@@ -232,20 +232,12 @@ function Hero() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_50%_at_50%_48%,color-mix(in_oklab,var(--brand)_13%,transparent),transparent_70%)]"
       />
 
-      <m.div
-        initial="hidden"
-        animate="show"
-        className="mx-auto grid w-full max-w-336 items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:gap-10 xl:gap-16"
-      >
+      <div className="mx-auto grid w-full max-w-336 items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:gap-10 xl:gap-16">
         {/* Left: role heading + buttons */}
         <div className="order-1 lg:ps-8 xl:ps-14">
           <h1 className="text-2xl font-semibold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
             <span className="sr-only">{`${msg.site_name()}, `}</span>
-            <m.span
-              variants={rise}
-              custom={0.15}
-              className="relative block min-h-[3.3em] overflow-hidden pb-[0.12em] sm:min-h-[2.3em] lg:min-h-[3.4em]"
-            >
+            <m.span className="animate-in fade-in slide-in-from-bottom-7 duration-800 ease-brand fill-mode-both delay-150 relative block min-h-[3.3em] overflow-hidden pb-[0.12em] sm:min-h-[2.3em] lg:min-h-[3.4em]">
               <WordRotate
                 words={heroRoles}
                 duration={3400}
@@ -267,7 +259,7 @@ function Hero() {
           </h1>
 
           <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-2">
-            <m.div variants={rise} custom={0.5}>
+            <div className="animate-in fade-in slide-in-from-bottom-7 duration-800 ease-brand fill-mode-both delay-500">
               <Button
                 variant="ghost"
                 size="lg"
@@ -277,8 +269,8 @@ function Hero() {
               >
                 {msg.action_about_me()}
               </Button>
-            </m.div>
-            <m.div variants={rise} custom={0.6}>
+            </div>
+            <div className="animate-in fade-in slide-in-from-bottom-7 duration-800 ease-brand fill-mode-both delay-600">
               <Magnetic>
                 <Button
                   variant="glow"
@@ -291,14 +283,10 @@ function Hero() {
                   <ArrowUpRight className="rtl:-scale-x-100" />
                 </Button>
               </Magnetic>
-            </m.div>
+            </div>
           </div>
 
-          <m.p
-            variants={rise}
-            custom={1.2}
-            className="mt-8 hidden items-center gap-2 text-xs text-muted-foreground lg:flex"
-          >
+          <m.p className="animate-in fade-in slide-in-from-bottom-7 duration-800 ease-brand fill-mode-both delay-1200 mt-8 hidden items-center gap-2 text-xs text-muted-foreground lg:flex">
             <m.span
               aria-hidden
               className="h-2 w-2 rounded-full bg-brand"
@@ -314,11 +302,7 @@ function Hero() {
         </div>
 
         {/* Centre: portrait */}
-        <m.div
-          variants={rise}
-          custom={0.35}
-          className="order-2 mx-auto w-[min(68vw,300px)] lg:w-85 xl:w-95"
-        >
+        <div className="animate-in fade-in slide-in-from-bottom-7 duration-800 ease-brand fill-mode-both delay-350 order-2 mx-auto w-[min(68vw,300px)] lg:w-85 xl:w-95">
           <m.div style={{ x, y }}>
             <m.div
               className="relative"
@@ -331,38 +315,27 @@ function Hero() {
                   alt={msg.common_avatar_alt({ name: msg.site_name() })}
                   width={640}
                   height={640}
+                  fetchPriority="high"
                   className="h-full w-full object-cover object-top"
                 />
               </div>
               <OrbitScene px={px} py={py} />
             </m.div>
           </m.div>
-        </m.div>
+        </div>
 
         {/* Right: statements */}
         <div className="order-3 max-w-md space-y-4 lg:pe-8">
-          <m.p variants={rise} custom={0.7} className="text-base font-medium">
+          <m.p className="animate-in fade-in slide-in-from-bottom-7 duration-800 ease-brand fill-mode-both delay-700 text-base font-medium">
             {msg.home_hero_statement_1()}
           </m.p>
-          <m.p
-            variants={rise}
-            custom={0.8}
-            className="text-lg text-muted-foreground text-pretty"
-          >
+          <m.p className="animate-in fade-in slide-in-from-bottom-7 duration-800 ease-brand fill-mode-both delay-800 text-lg text-muted-foreground text-pretty">
             {msg.home_hero_statement_2()}
           </m.p>
-          <m.p
-            variants={rise}
-            custom={0.9}
-            className="text-base leading-relaxed text-muted-foreground text-pretty"
-          >
+          <m.p className="animate-in fade-in slide-in-from-bottom-7 duration-800 ease-brand fill-mode-both delay-900 text-base leading-relaxed text-muted-foreground text-pretty">
             {msg.home_hero_statement_3()}
           </m.p>
-          <m.p
-            variants={rise}
-            custom={1.1}
-            className="flex items-center gap-2 pt-2 text-xs text-muted-foreground lg:hidden"
-          >
+          <m.p className="animate-in fade-in slide-in-from-bottom-7 duration-800 ease-brand fill-mode-both delay-1100 flex items-center gap-2 pt-2 text-xs text-muted-foreground lg:hidden">
             <m.span
               aria-hidden
               className="h-2 w-2 rounded-full bg-brand"
@@ -376,7 +349,7 @@ function Hero() {
             {msg.home_hero_availability()}
           </m.p>
         </div>
-      </m.div>
+      </div>
     </section>
   );
 }
