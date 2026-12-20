@@ -153,10 +153,16 @@ export function createMetadata({
 
   function resolveTitle(t: Metadata["title"], isGlobal: boolean, tpl?: string) {
     if (!t) return undefined;
-    if (typeof t === "string") return isGlobal ? t : applyTemplate(tpl, t);
+    if (typeof t === "string") return isGlobal ? t : withTemplate(t, tpl);
     if (t.absolute) return t.absolute;
-    return t.default && !isGlobal ? applyTemplate(tpl, t.default) : t.default;
+    return t.default && !isGlobal ? withTemplate(t.default, tpl) : t.default;
   }
+
+  // Search results truncate around 60 characters, so drop the brand suffix before it eats the phrase.
+  const withTemplate = (text: string, tpl?: string) => {
+    const composed = applyTemplate(tpl, text);
+    return composed.length > 60 ? text : composed;
+  };
 
   const applyTemplate = (tpl: string | undefined, text: string) =>
     tpl ? tpl.split("%s").join(text) : text;
