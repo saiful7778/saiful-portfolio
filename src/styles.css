@@ -218,6 +218,9 @@
 .__react-hot-toast {
   @apply bg-popover! text-popover-foreground! rounded-lg! border shadow-md;
 }
+.link {
+  color: var(--brand)
+}
 .link:hover {
   text-decoration-line: underline;
 }
