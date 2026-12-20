@@ -29,6 +29,7 @@ export const Route = createFileRoute("/_publicLayout/about")({
       title: {
         absolute: msg.about_page_title(),
       },
+      description: msg.about_page_description(),
       alternates: { canonical: match.pathname },
       jsonLd: [
         webPageJsonLD({

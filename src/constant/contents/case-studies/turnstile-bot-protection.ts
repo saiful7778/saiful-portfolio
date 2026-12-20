@@ -4,7 +4,7 @@ export const turnstileBotProtection: CaseStudy = {
   slug: "turnstile-bot-protection",
   title: "Layered Bot Protection on a Public Contact Form",
   summary:
-    "Protecting an SSR contact form with Cloudflare Turnstile plus honeypot, fill-time, duplicate and rate-limit checks, deciding bot verdicts on the server and recording them instead of rejecting the sender.",
+    "Protecting an SSR contact form with Cloudflare Turnstile, a honeypot, fill-time, duplicate and rate-limit checks, with verdicts decided on the server.",
   category: "Security and Abuse Prevention",
   categoryId: "security-and-abuse-prevention",
   caseStudyType: "Implementation",
