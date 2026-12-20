@@ -13,8 +13,14 @@ const SECURITY_HEADERS: Record<string, string> = {
 };
 
 export function withSecurityHeaders(response: Response): Response {
+  // Redirect and asset responses have immutable headers; rebuild instead of mutating.
+  const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
-    if (!response.headers.has(name)) response.headers.set(name, value);
+    if (!headers.has(name)) headers.set(name, value);
   }
-  return response;
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
