@@ -4,7 +4,6 @@ import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 import { lowercaseUrl } from "#/lib/lowercase-url";
 import { isRateLimited } from "#/lib/rate-limit";
 import { withSecurityHeaders } from "#/lib/security-headers";
-import { restoreServerFnBase } from "#/lib/server-fn-path";
 
 import { queueLog } from "./lib/logger/logger.server";
 import { bindMailQueue } from "./mail";
@@ -30,10 +29,7 @@ const serverEntry = createServerEntry({
         new Response(null, { status: 301, headers: { Location: lowercase } })
       );
 
-    const request = await restoreServerFnBase(req);
-    const response = await paraglideMiddleware(request, () =>
-      handler.fetch(request)
-    );
+    const response = await paraglideMiddleware(req, () => handler.fetch(req));
     return withSecurityHeaders(response);
   },
 });

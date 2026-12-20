@@ -1,7 +1,7 @@
 /**
  * 301 target for a path requested with uppercase letters, or null when the path
  * is already lowercase. Routes are lowercase; assets carry case-sensitive hashes
- * and TanStack server functions use a case-sensitive /_serverFn/ base, so those
+ * and TanStack server-function paths carry case-sensitive base64 ids, so those
  * paths are left alone.
  */
 export function lowercaseUrl(requestUrl: string): string | null {
@@ -11,7 +11,7 @@ export function lowercaseUrl(requestUrl: string): string | null {
   if (!/[A-Z]/.test(pathname)) return null;
   if (
     pathname.startsWith("/assets/") ||
-    pathname.startsWith("/_serverFn/") ||
+    pathname.toLowerCase().startsWith("/_serverfn/") ||
     /\.[a-z0-9]+$/i.test(pathname)
   )
     return null;

@@ -27,6 +27,11 @@ describe("lowercaseUrl", () => {
   it("leaves TanStack server-function paths alone", () => {
     expect(
       lowercaseUrl(
+        "https://example.com/_serverfn/eyJmaWxlIjoiL3NyYy9mZWF0dXJlcy9hdXRoL2F1dGguZnVuY3Rpb25zLnRzIn0"
+      )
+    ).toBeNull();
+    expect(
+      lowercaseUrl(
         "https://example.com/_serverFn/66e60b43dc0a7300dec90151395b519f13909ae0ae34c016e1a25bcc72a159a1"
       )
     ).toBeNull();

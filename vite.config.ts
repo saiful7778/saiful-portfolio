@@ -33,6 +33,7 @@ const config = defineConfig(() => {
       devtools(),
       tailwindcss(),
       tanstackStart({
+        serverFns: { base: "/_serverfn" },
         pages: [{ path: "/" }, { path: "/ar" }, { path: "/fr" }],
         prerender: {
           enabled: true,
