@@ -115,9 +115,9 @@ export const TECH_STACKS: Array<{
     items: [
       { name: "Redis", slug: "redis" },
       { name: "Upstash Redis", slug: "upstash" },
-      "Redis Pub/Sub",
-      "BullMQ",
-      "QStash",
+      { name: "Redis Pub/Sub", slug: "redis" },
+      { name: "BullMQ", slug: "redbull" },
+      { name: "QStash", slug: "upstash" },
       { name: "Cloudflare Queues", slug: "cloudflare" },
       { name: "Cloudflare Workflows", slug: "cloudflare" },
     ],

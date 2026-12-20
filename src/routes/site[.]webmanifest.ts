@@ -39,7 +39,7 @@ const manifest = (locale: AppLocale, dir: "rtl" | "ltr") => ({
   description: msg.site_description(),
   lang: locale,
   dir,
-  start_url: locale === "ar" ? "/ar/" : "/",
+  start_url: locale === "en" ? "/" : `/${locale}/`,
   scope: "/",
   display: "standalone",
   orientation: "portrait-primary",

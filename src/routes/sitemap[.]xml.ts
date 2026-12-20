@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PAGES } from "#/constant";
+import { CASE_STUDIES } from "#/constant/contents/case-studies";
 import { PROJECTS } from "#/constant/contents/projects";
 import { SERVICE_DETAILS } from "#/constant/contents/service-details";
 import { makeSitemap } from "#/lib/sitemap";
@@ -15,6 +16,11 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...PROJECTS.map((p) => ({
             path: `/works/${p.slug}`,
             priority: p.featured ? 0.8 : 0.6,
+          })),
+          ...CASE_STUDIES.map((c) => ({
+            path: `/case-studies/${c.slug}`,
+            changeFrequency: "monthly" as const,
+            priority: 0.7,
           })),
           ...SERVICE_DETAILS().map((service) => ({
             path: `/services/${service.slug}`,

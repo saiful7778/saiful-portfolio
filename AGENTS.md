@@ -12,18 +12,21 @@ pnpm check        # prettier --check on src/**/*.{ts,tsx}
 pnpm format       # prettier --write + eslint --fix
 pnpm build        # vite build -> .cloudflare/output (verify routing/plugin changes)
 pnpm storybook:dev # :6006, framework @storybook/tanstack-react
-pnpm deploy:prod  # CLOUDFLARE_ENV=production + build + wrangler deploy
+pnpm deploy:prod  # cf deploy (builds with Vite's production mode, then deploys)
+pnpm db:generate  # drizzle-kit generate -> migrations/*.sql
+pnpm test         # vitest (jsdom unit tests + storybook browser tests)
 ```
 
 Verify with `pnpm typecheck && pnpm lint && pnpm check` before claiming work is done; add `pnpm build` when you touched routing, `vite.config.ts`, or `plugins/`.
 
 `pnpm generate-routes` is just an alias for `vite build` — there is no separate route-generation step to run.
 
-## Testing (currently broken scaffold)
+## Testing
 
-- No `*.test.ts(x)` files exist. The only suite is `src/components/ui/button.stories.tsx`, run as a smoke test by the `storybook` Vitest project.
-- `pnpm test` fails until browsers are installed: `pnpm exec playwright install`.
-- `vitest.config.ts` references `./test/setup.ts` and `./test/cloudflare-workers.ts`; the `test/` directory does not exist. Create those files before adding unit tests to the jsdom project.
+- Unit tests live next to the code as `src/**/*.test.ts`; they run in the `jsdom` Vitest project (config in `vitest.config.ts`).
+- `test/setup.ts` loads `@testing-library/jest-dom`; `test/cloudflare-workers.ts` stands in for `cloudflare:workers` in tests.
+- The `storybook` Vitest project adds a browser smoke test from `src/components/ui/button.stories.tsx`.
+- `pnpm test` needs Playwright browsers: `pnpm exec playwright install chromium`.
 - Focused run: `pnpm exec vitest run <path>`.
 
 ## Gotchas
@@ -34,7 +37,7 @@ Verify with `pnpm typecheck && pnpm lint && pnpm check` before claiming work is 
 - Commit with `pnpm commit`; `.husky/commit-msg` enforces commitlint conventional commits.
 - `VITE_SITE_URL` is required (`src/lib/env.ts` validates it as a URL). Copy `.env.example`; `SKIP_ENV_VALIDATION=true` bypasses checks.
 - Tailwind is v4: no `tailwind.config.*`. Design tokens live in `@theme` / `:root` in `src/styles.css`. `.prettierrc` points `tailwindStylesheet` at `packages/ui/src/styles/globals.css`, which does not exist here, so Prettier's class sorting is not authoritative — don't churn class order for it.
-- `wrangler.jsonc` is the deploy truth (`main: src/server.ts`, vars per `env.production`). `cloudflare.config.ts` is a typed duplicate of the same worker — update both when changing name, entrypoint, or compatibility settings.
+- `cloudflare.config.ts` is the deploy truth (`main: src/server.ts`). `wrangler.jsonc` is kept only for the Wrangler-based scripts (`cf-typegen`), so mirror name, entrypoint, bindings and compatibility changes there. Vite's default modes pick the branch: `development` (`cf dev`) → dev config, `production` (`cf build`/`cf deploy`) → prod config. `cf` rejects `--mode` for TanStack Start, so the cases cannot be renamed to `prod`. `db:seed:*` reads the `DB` binding (and `dev.remote`) straight from `cloudflare.config.ts`.
 
 ## Architecture
 

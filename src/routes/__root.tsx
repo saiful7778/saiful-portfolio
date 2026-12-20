@@ -1,10 +1,19 @@
 import * as msg from "#paraglide/messages";
 import { localizeHref } from "#paraglide/runtime.js";
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import type { QueryClient } from "@tanstack/react-query";
+import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
+import {
+  createRootRouteWithContext,
+  HeadContent,
+  Scripts,
+} from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { Toaster } from "react-hot-toast";
 
+import { DevPanel } from "#/components/dev-panel";
 import { MotionProvider } from "#/components/motion/provider";
+import { TanstackQueryProvider } from "#/components/providers/tanstack-query-provider";
 import {
   THEME_SCRIPT,
   ThemeProvider,
@@ -12,12 +21,28 @@ import {
 import { PublicNotFound } from "#/components/shared/PublicNotFound";
 import { DirectionProvider } from "#/components/ui/direction";
 import { TooltipProvider } from "#/components/ui/tooltip";
+import { requireSessions } from "#/features/auth/auth.functions";
 import { globalMetadata } from "#/lib/build-metadata";
+import { env } from "#/lib/env";
 import { currentDir, currentLocale } from "#/lib/i18n";
 
 import appCss from "../styles.css?url";
 
-export const Route = createRootRoute({
+interface RouterContextProps {
+  queryClient: QueryClient;
+}
+
+export const Route = createRootRouteWithContext<RouterContextProps>()({
+  beforeLoad: async () => {
+    const result = await requireSessions();
+
+    return {
+      user: result?.user,
+      session: result?.session,
+      roles: result?.roles,
+      permissions: result?.permissions,
+    };
+  },
   head: () =>
     globalMetadata(
       {},
@@ -44,6 +69,7 @@ export const Route = createRootRoute({
 
 function RootComponent({ children }: { children: React.ReactNode }) {
   const dirValue = currentDir();
+  const { queryClient } = Route.useRouteContext();
   return (
     <html lang={currentLocale()} dir={dirValue} suppressHydrationWarning>
       <head>
@@ -53,32 +79,54 @@ function RootComponent({ children }: { children: React.ReactNode }) {
         </noscript>
       </head>
       <body>
-        <DirectionProvider direction={dirValue}>
-          <MotionProvider>
-            <ThemeProvider>
-              <TooltipProvider>
-                <a
-                  href="#main"
-                  className="sr-only focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-60 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-                >
-                  {msg.common_skip_to_content()}
-                </a>
-                {children}
-              </TooltipProvider>
-            </ThemeProvider>
-          </MotionProvider>
-        </DirectionProvider>
-        <TanStackDevtools
-          config={{
-            position: "bottom-right",
-          }}
-          plugins={[
-            {
-              name: "Tanstack Router",
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        />
+        <TanstackQueryProvider queryClient={queryClient}>
+          <DirectionProvider direction={dirValue}>
+            <MotionProvider>
+              <ThemeProvider>
+                <TooltipProvider>
+                  <a
+                    href="#main"
+                    className="sr-only focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-60 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+                  >
+                    {msg.common_skip_to_content()}
+                  </a>
+                  {children}
+                </TooltipProvider>
+                <Toaster
+                  position="top-center"
+                  reverseOrder={true}
+                  gutter={6}
+                  toastOptions={{
+                    duration: 3000,
+                    removeDelay: 2000,
+                    className: "__react-hot-toast",
+                  }}
+                />
+              </ThemeProvider>
+            </MotionProvider>
+          </DirectionProvider>
+          <DevPanel
+            currentEnv={env.VITE_ENVIRONMENT}
+            envVars={Object.entries(import.meta.env)
+              .filter(([k]) => k.startsWith("VITE_"))
+              .map(([key, value]) => ({ key, value: value ?? "" }))}
+          />
+          <TanStackDevtools
+            config={{
+              position: "bottom-right",
+            }}
+            plugins={[
+              {
+                name: "Tanstack Router",
+                render: <TanStackRouterDevtoolsPanel />,
+              },
+              {
+                name: "Tanstack Query",
+                render: <ReactQueryDevtoolsPanel />,
+              },
+            ]}
+          />
+        </TanstackQueryProvider>
         <Scripts />
       </body>
     </html>

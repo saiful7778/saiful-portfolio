@@ -43,6 +43,14 @@ export type ServiceDetail = {
   related: Array<string>;
 };
 
+export const SERVICE_SLUGS = [
+  "saas-mvp-development",
+  "business-dashboards",
+  "backend-api-development",
+  "ai-integration",
+  "web-application-development",
+] as const;
+
 /** A function, not a constant, because messages resolve per request. */
 export const SERVICE_DETAILS = (): Array<ServiceDetail> => [
   {
@@ -620,7 +628,7 @@ export const SERVICE_DETAILS = (): Array<ServiceDetail> => [
           },
           {
             title: msg.service_3_technology_group_7_title(),
-            techs: ["BullMQ"],
+            techs: [{ name: "BullMQ", slug: "redbull" }],
           },
           {
             title: msg.service_3_technology_group_8_title(),

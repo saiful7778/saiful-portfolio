@@ -41,46 +41,71 @@ export const Route = createFileRoute("/_publicLayout/works/")({
   component: WorkPage,
 });
 
+const KIND_LABEL: Record<string, () => string> = {
+  client: () => msg.work_type_client(),
+  personal: () => msg.work_type_personal(),
+  product: () => msg.work_type_product(),
+  "open-source": () => msg.work_type_open_source(),
+  experiment: () => msg.work_type_experiment(),
+};
+
 function WorkPage() {
-  const client = PROJECTS.filter((p) => p.kind === "client");
-  const other = PROJECTS.filter((p) => p.kind !== "client");
+  const groups: Array<{
+    id: string;
+    label: () => string;
+    items: typeof PROJECTS;
+  }> = [
+    {
+      id: "client",
+      label: () => msg.work_filter_client(),
+      items: PROJECTS.filter((p) => p.kind === "client"),
+    },
+    {
+      id: "personal",
+      label: () => msg.work_filter_personal(),
+      items: PROJECTS.filter((p) => p.kind === "personal"),
+    },
+    {
+      id: "product",
+      label: () => msg.work_filter_product(),
+      items: PROJECTS.filter((p) => p.kind === "product"),
+    },
+    {
+      id: "open-source",
+      label: () => msg.work_filter_open_source(),
+      items: PROJECTS.filter((p) => p.kind === "open-source"),
+    },
+    {
+      id: "experiment",
+      label: () => msg.work_filter_experiment(),
+      items: PROJECTS.filter((p) => p.kind === "experiment"),
+    },
+  ].filter((g) => g.items.length > 0);
 
   return (
     <>
-      <PageHero title={msg.nav_work()} summary={msg.nav_work_summary()} />
+      <PageHero
+        title={msg.work_page_heading()}
+        summary={msg.work_page_summary()}
+      />
 
       <div className="space-y-30 wrap pb-20 divide-y">
-        <section aria-labelledby="client-work">
-          <div className="space-y-2 border-b pb-4">
-            <h2 id="client-work" className="eyebrow">
-              {msg.work_client_heading()}
-            </h2>
-          </div>
-          <div className="divide-y">
-            {client.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 70}>
-                <ProjectRow project={p} />
-              </Reveal>
-            ))}
-          </div>
-        </section>
-        <section aria-labelledby="experiments">
-          <div className="border-b space-y-2 pb-4">
-            <h2 id="experiments" className="eyebrow">
-              {msg.work_other_heading()}
-            </h2>
-            <p className="max-w-2xl w-full text-sm text-muted-foreground">
-              {msg.work_other_note()}
-            </p>
-          </div>
-          <div className="divide-y">
-            {other.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 70}>
-                <ProjectRow project={p} />
-              </Reveal>
-            ))}
-          </div>
-        </section>
+        {groups.map((g) => (
+          <section key={g.id} aria-labelledby={`work-${g.id}`}>
+            <div className="space-y-2 border-b pb-4">
+              <h2 id={`work-${g.id}`} className="eyebrow">
+                {g.label()}
+              </h2>
+            </div>
+            <div className="divide-y">
+              {g.items.map((p, i) => (
+                <Reveal key={p.slug} delay={i * 70}>
+                  <ProjectRow project={p} />
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        ))}
         <section aria-labelledby="more">
           <div className="space-y-2 pb-6">
             <h2 id="more" className="eyebrow">
@@ -113,6 +138,7 @@ function WorkPage() {
 }
 
 function ProjectRow({ project }: { project: Project }) {
+  const label = (KIND_LABEL[project.kind] ?? (() => project.kindLabel))();
   return (
     <Link
       to="/works/$wordSlug"
@@ -121,8 +147,13 @@ function ProjectRow({ project }: { project: Project }) {
     >
       <div>
         <div className="flex flex-wrap items-center gap-2">
-          <p className="eyebrow">{project.kindLabel}</p>
+          <p className="eyebrow">{label}</p>
           <Badge variant="outline">{project.status}</Badge>
+          {project.period && (
+            <span className="text-xs text-muted-foreground">
+              {project.period}
+            </span>
+          )}
         </div>
         <h3 className="mt-2 text-xl font-semibold tracking-tight">
           {project.title}
@@ -151,7 +182,7 @@ function ProjectRow({ project }: { project: Project }) {
           })}
         </p>
         <span className="inline-flex items-center gap-1.5 text-sm font-medium text-brand">
-          {msg.project_read()}
+          {msg.work_view_project()}
           <ArrowRight
             aria-hidden
             className="size-3.5 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"

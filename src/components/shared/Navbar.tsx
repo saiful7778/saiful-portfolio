@@ -6,6 +6,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { cn } from "cn";
 import {
   ArrowRight,
+  BookOpenText,
   Briefcase,
   House,
   Layers,
@@ -36,6 +37,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "#/components/ui/navigation-menu";
+import { CASE_STUDIES } from "#/constant/contents/case-studies";
 import { PROJECTS } from "#/constant/contents/projects";
 import { SERVICES } from "#/constant/contents/services";
 import { ease, spring } from "#/lib/motion";
@@ -298,6 +300,28 @@ export function Navbar() {
                 ))}
               </MobileSub>
               <MobileSub
+                to="/case-studies"
+                icon={BookOpenText}
+                label={msg.nav_case_studies()}
+                allLabel={msg.nav_case_studies_all()}
+                active={isActive(pathname, "/case-studies")}
+              >
+                {CASE_STUDIES.slice(0, 6).map((c) => (
+                  <DropdownMenuItem
+                    key={c.slug}
+                    className="py-2"
+                    render={
+                      <Link
+                        to="/case-studies/$slug"
+                        params={{ slug: c.slug }}
+                      />
+                    }
+                  >
+                    {c.title}
+                  </DropdownMenuItem>
+                ))}
+              </MobileSub>
+              <MobileSub
                 to="/services"
                 icon={Wrench}
                 label={msg.nav_services()}
@@ -384,6 +408,19 @@ export function Navbar() {
                 </NavigationMenuContent>
               </NavigationMenuItem>
 
+              <NavigationMenuItem value="/case-studies">
+                <NavTrigger
+                  to="/case-studies"
+                  icon={BookOpenText}
+                  label={msg.nav_case_studies()}
+                  active={isActive(pathname, "/case-studies")}
+                  pinned={pinned}
+                />
+                <NavigationMenuContent className="w-80">
+                  <CaseStudiesMenu />
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
               <NavigationMenuItem value="/services">
                 <NavTrigger
                   to="/services"
@@ -458,6 +495,10 @@ function WorksMenu() {
           key={p.slug}
           render={<Link to="/works/$wordSlug" params={{ wordSlug: p.slug }} />}
         >
+          <Briefcase
+            className="shrink-0 text-muted-foreground"
+            strokeWidth={1.75}
+          />
           <span className="line-clamp-2">{p.title}</span>
         </NavigationMenuLink>
       ))}
@@ -467,6 +508,33 @@ function WorksMenu() {
         className="justify-between hover:text-foreground text-xs font-medium text-muted-foreground"
       >
         {msg.nav_work_all()}
+        <ArrowRight />
+      </NavigationMenuLink>
+    </div>
+  );
+}
+
+function CaseStudiesMenu() {
+  return (
+    <div className="grid" dir="ltr">
+      {CASE_STUDIES.slice(0, 6).map((c) => (
+        <NavigationMenuLink
+          key={c.slug}
+          render={<Link to="/case-studies/$slug" params={{ slug: c.slug }} />}
+        >
+          <BookOpenText
+            className="shrink-0 text-muted-foreground"
+            strokeWidth={1.75}
+          />
+          <span className="line-clamp-2">{c.title}</span>
+        </NavigationMenuLink>
+      ))}
+      <Separator className="h-px my-1" />
+      <NavigationMenuLink
+        render={<Link to="/case-studies" />}
+        className="justify-between hover:text-foreground text-xs font-medium text-muted-foreground"
+      >
+        {msg.nav_case_studies_all()}
         <ArrowRight />
       </NavigationMenuLink>
     </div>

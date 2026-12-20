@@ -9,6 +9,7 @@ import { currentLocale, localeMeta } from "./i18n";
 import type { AppLocale } from "./i18n";
 import { profilePageJsonLD } from "./json-ld";
 import { createMetadata } from "./metadata";
+import type { Head, Metadata } from "./metadata";
 
 export const { globalMetadata, pageMetadata, createPageMetadata } =
   createMetadata({
@@ -48,3 +49,7 @@ export const { globalMetadata, pageMetadata, createPageMetadata } =
       jsonLd: profilePageJsonLD(),
     }),
   });
+
+/** Private pages (auth, dashboard): never indexed, no canonical. */
+export const privatePageMetadata = (config: Metadata, extra?: Partial<Head>) =>
+  pageMetadata({ robots: { index: false, follow: false }, ...config }, extra);

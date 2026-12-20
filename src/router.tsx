@@ -1,6 +1,7 @@
 import { deLocalizeUrl, localizeUrl } from "#paraglide/runtime";
 import { createRouter, ErrorComponent } from "@tanstack/react-router";
 
+import { createQueryClient } from "./lib/tanstack-query/query-client.orpc";
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
@@ -13,6 +14,9 @@ export function getRouter() {
     rewrite: {
       input: ({ url }) => deLocalizeUrl(url),
       output: ({ url }) => localizeUrl(url),
+    },
+    context: {
+      queryClient: createQueryClient(),
     },
   });
 }

@@ -76,6 +76,7 @@ export function webPageJsonLD({
     inLanguage: currentLocale(),
     isPartOf: { "@id": websiteId },
     about: { "@id": personId },
+    ...(type === "ProfilePage" ? { mainEntity: { "@id": personId } } : {}),
   };
 }
 

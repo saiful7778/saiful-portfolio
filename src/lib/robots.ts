@@ -5,6 +5,27 @@ type RobotsRule = {
   crawlDelay?: number;
 };
 
+/** Private areas: authentication, dashboard and API endpoints. */
+const PRIVATE_PATHS = [
+  "/sign-in",
+  "/sign-up",
+  "/forgot-password",
+  "/reset-password",
+  "/auth-error",
+  "/dashboard",
+  "/api",
+];
+
+/** Private paths in every published locale, for robots.txt `Disallow`. */
+export function privateDisallowPaths<TLocale extends string>(
+  locales: ReadonlyArray<TLocale>,
+  localize: (path: string, locale: TLocale) => string
+): Array<string> {
+  return PRIVATE_PATHS.flatMap((path) =>
+    locales.map((locale) => localize(path, locale))
+  );
+}
+
 type RobotsOptions = {
   rules: RobotsRule | Array<RobotsRule>;
   sitemap?: string | Array<string>;

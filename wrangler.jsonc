@@ -16,12 +16,74 @@
       "simple": { "limit": 60, "period": 60 },
     },
   ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "saiful-portfolio-db",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "migrations",
+      "migrations_table": "d1_migrations",
+      "remote": false,
+    },
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "MAIL_QUEUE",
+        "queue": "mail-queue",
+      },
+    ],
+    "consumers": [
+      {
+        "queue": "mail-queue",
+      },
+    ],
+  },
   "vars": {
     "ENVIRONMENT": "development",
     "VITE_ENVIRONMENT": "development",
+    "VITE_SITE_URL": "http://localhost:3000",
+    "LOG_LEVEL": "info",
+    "VITE_SUPPORT_MAIL": "support@mail.saifulislamrafi.com",
+    "VITE_SYSTEM_MAIL": "notification@mail.saifulislamrafi.com",
+    "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAG4MjIDkeJazmfMx",
+  },
+  "secrets": {
+    "required": [
+      "RESEND_API_KEY",
+      "RESEND_BASE_URL",
+      "RESEND_INBOUND_WEBHOOK_SECRET",
+      "RESEND_OUTBOUND_WEBHOOK_SECRET",
+      "RESEND_EVENT_WEBHOOK_SECRET",
+      "BETTER_AUTH_SECRET",
+      "TURNSTILE_SECRET_KEY",
+    ],
   },
   "env": {
     "production": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "saiful-portfolio-db",
+          "database_id": "b54c1fd4-6f7f-494b-a9e2-42c62a6d1367",
+          "migrations_dir": "migrations",
+          "migrations_table": "d1_migrations",
+          "remote": false,
+        },
+      ],
+      "queues": {
+        "producers": [
+          {
+            "binding": "MAIL_QUEUE",
+            "queue": "mail-queue",
+          },
+        ],
+        "consumers": [
+          {
+            "queue": "mail-queue",
+          },
+        ],
+      },
       "ratelimits": [
         {
           "name": "RATE_LIMITER",
@@ -38,6 +100,22 @@
       "vars": {
         "ENVIRONMENT": "production",
         "VITE_ENVIRONMENT": "production",
+        "VITE_SITE_URL": "https://saifulislamrafi.com",
+        "LOG_LEVEL": "warn",
+        "VITE_SUPPORT_MAIL": "support@mail.saifulislamrafi.com",
+        "VITE_SYSTEM_MAIL": "notification@mail.saifulislamrafi.com",
+        "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAG4MjIDkeJazmfMx",
+      },
+      "secrets": {
+        "required": [
+          "RESEND_API_KEY",
+          "RESEND_BASE_URL",
+          "RESEND_INBOUND_WEBHOOK_SECRET",
+          "RESEND_OUTBOUND_WEBHOOK_SECRET",
+          "RESEND_EVENT_WEBHOOK_SECRET",
+          "BETTER_AUTH_SECRET",
+          "TURNSTILE_SECRET_KEY",
+        ],
       },
     },
   },

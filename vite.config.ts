@@ -8,43 +8,41 @@ import { defineConfig } from "vite";
 
 import { publicMetadata } from "./plugins/metadata-plugin.ts";
 
-const config = defineConfig({
-  resolve: { tsconfigPaths: true },
-  define: {
-    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
-  },
-  server: {
-    port: 3000,
-  },
-  preview: {
-    port: 4173,
-  },
-  plugins: [
-    publicMetadata(),
-    paraglideVitePlugin({
-      project: "./project.inlang",
-      outdir: "./paraglide",
-      strategy: ["url", "cookie", "preferredLanguage", "baseLocale"],
-    }),
-    devtools(),
-    cloudflare({
-      viteEnvironment: { name: "ssr" },
-      persistState: {
-        path: ".wrangler",
-      },
-    }),
-    tailwindcss(),
-    tanstackStart({
-      pages: [
-        { path: "/" },
-        { path: "/ar" },
-        { path: "/ar/services" },
-        { path: "/ar/works" },
-      ],
-      prerender: { enabled: true, crawlLinks: true },
-    }),
-    viteReact(),
-  ],
+const config = defineConfig(() => {
+  return {
+    resolve: { tsconfigPaths: true },
+    define: {
+      __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+    },
+    server: {
+      port: 3000,
+    },
+    preview: {
+      port: 4173,
+    },
+    plugins: [
+      cloudflare({
+        viteEnvironment: { name: "ssr" },
+      }),
+      publicMetadata(),
+      paraglideVitePlugin({
+        project: "./project.inlang",
+        outdir: "./paraglide",
+        strategy: ["url", "cookie", "preferredLanguage", "baseLocale"],
+      }),
+      devtools(),
+      tailwindcss(),
+      tanstackStart({
+        pages: [{ path: "/" }, { path: "/ar" }, { path: "/fr" }],
+        prerender: {
+          enabled: true,
+          crawlLinks: true,
+          filter: (page) => !page.path.startsWith("/dashboard"),
+        },
+      }),
+      viteReact(),
+    ],
+  };
 });
 
 export default config;

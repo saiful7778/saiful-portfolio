@@ -58,6 +58,7 @@ export function Marquee({
         .fill(0)
         .map((_, i) => (
           <div
+            // eslint-disable-next-line @eslint-react/no-array-index-key -- identical repeated segments have no stable identity
             key={i}
             className={cn(
               "flex shrink-0 justify-around gap-(--gap) motion-reduce:animate-none",
