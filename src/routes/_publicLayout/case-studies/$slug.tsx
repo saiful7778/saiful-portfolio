@@ -12,7 +12,7 @@ import { CASE_STUDIES } from "#/constant/contents/case-studies";
 import type { CaseStudySection } from "#/constant/contents/case-studies/types";
 import { PROJECTS } from "#/constant/contents/projects";
 import { pageMetadata } from "#/lib/build-metadata";
-import { breadcrumbJsonLD, webPageJsonLD } from "#/lib/json-ld";
+import { articleJsonLD, breadcrumbJsonLD, webPageJsonLD } from "#/lib/json-ld";
 
 export const Route = createFileRoute("/_publicLayout/case-studies/$slug")({
   loader: ({ params }) => {
@@ -28,10 +28,24 @@ export const Route = createFileRoute("/_publicLayout/case-studies/$slug")({
     const title = loaderData?.item.title ?? msg.nav_case_studies();
     const description =
       loaderData?.item.summary ?? msg.case_studies_page_summary();
+    const item = loaderData?.item;
     return pageMetadata({
       title,
       description,
+      keywords: item
+        ? [
+            item.title,
+            item.category,
+            item.caseStudyType,
+            ...item.technologies.map((t) =>
+              typeof t === "string" ? t : t.name
+            ),
+            "Saiful Islam Rafi",
+            "case study",
+          ]
+        : undefined,
       alternates: { canonical: match.pathname },
+      openGraph: { type: "article" },
       jsonLd: [
         webPageJsonLD({
           pathname: match.pathname,
@@ -43,6 +57,22 @@ export const Route = createFileRoute("/_publicLayout/case-studies/$slug")({
           pathname: "/case-studies",
           name: msg.nav_case_studies(),
         }),
+        ...(item
+          ? [
+              articleJsonLD({
+                pathname: match.pathname,
+                headline: item.title,
+                description: item.summary,
+                keywords: [
+                  item.category,
+                  item.caseStudyType,
+                  ...item.technologies.map((t) =>
+                    typeof t === "string" ? t : t.name
+                  ),
+                ],
+              }),
+            ]
+          : []),
       ],
     });
   },
@@ -87,6 +117,9 @@ function CaseStudyPage() {
             className="mt-5 max-w-2xl text-lg text-muted-foreground text-pretty"
           >
             {item.summary}
+          </RiseItem>
+          <RiseItem as="p" className="mt-4 text-sm text-muted-foreground">
+            {msg.case_study_author()}: {msg.site_name()}
           </RiseItem>
         </RiseGroup>
       </header>
