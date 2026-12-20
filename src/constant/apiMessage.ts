@@ -41,4 +41,13 @@ export const getApiMessages = () => ({
       NOT_FOUND: msg.api_user_role_not_found(),
     },
   },
+  CONTACT_SUBMISSION: {
+    CREATED: msg.api_contact_submission_created(),
+    LIST: msg.api_contact_submission_list(),
+    DETAILS: msg.api_contact_submission_details(),
+    REPLY_SENT: msg.api_contact_submission_reply_sent(),
+    REPLY_FAILED: msg.api_contact_submission_reply_failed(),
+    STATUS_UPDATED: msg.api_contact_submission_status_updated(),
+    NOT_FOUND: msg.api_contact_submission_not_found(),
+  },
 });
