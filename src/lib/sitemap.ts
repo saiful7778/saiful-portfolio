@@ -1,5 +1,7 @@
 import { locales, localizeUrl } from "#paraglide/runtime.js";
 
+import { withoutTrailingSlash } from "./i18n";
+
 type ChangeFrequency =
   "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
 
@@ -31,9 +33,9 @@ function toIsoDate(value: string | Date): string {
 export function makeSitemap(urls: Array<SitemapUrlType>): string {
   const entries = urls.flatMap((url) =>
     locales.map((locale) => {
-      const parts = [
-        `<loc>${escapeXml(localizeUrl(url.path, { locale }).href)}</loc>`,
-      ];
+      const localized = localizeUrl(url.path, { locale });
+      localized.pathname = withoutTrailingSlash(localized.pathname);
+      const parts = [`<loc>${escapeXml(localized.href)}</loc>`];
       if (url.lastModified) {
         parts.push(`<lastmod>${toIsoDate(url.lastModified)}</lastmod>`);
       }

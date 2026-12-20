@@ -6,7 +6,7 @@ import { EMAIL, GITHUB_URL, LINKEDIN_URL, X_URL } from "#/constant";
 import { TECH_STACKS } from "#/constant/contents/tech-stacks";
 
 import { env } from "./env";
-import { currentLocale } from "./i18n";
+import { currentLocale, withoutTrailingSlash } from "./i18n";
 
 const SCHEMA = "https://schema.org";
 const siteUrl = env.VITE_SITE_URL;
@@ -16,7 +16,10 @@ const websiteId = `${siteUrl}/#website`;
 
 /** Absolute, locale-aware URL for a site path. */
 const absolute = (pathname: string) =>
-  new URL(localizeHref(pathname, { locale: currentLocale() }), siteUrl).href;
+  new URL(
+    withoutTrailingSlash(localizeHref(pathname, { locale: currentLocale() })),
+    siteUrl
+  ).href;
 
 export function profilePageJsonLD() {
   return {

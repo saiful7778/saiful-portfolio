@@ -12,6 +12,10 @@ export const localeMeta: Record<
   fr: { label: "Français", short: "FR", ogLocale: "fr_FR" },
 };
 
+/** Trailing-slash URLs are 307'd by the router, so canonical/hreflang/schema/sitemap URLs omit them. */
+export const withoutTrailingSlash = (pathname: string) =>
+  pathname.replace(/([^/])\/$/, "$1");
+
 export const currentLocale = () => getLocale();
 export const currentDir = () => getTextDirection(getLocale());
 export const isRtl = () => currentDir() === "rtl";
