@@ -11,8 +11,10 @@ import {
   LINKEDIN_URL,
   MEDIUM_URL,
   PAGES,
+  PERSONAL_PHONE,
   X_URL,
 } from "#/constant";
+import { env } from "#/lib/env";
 import { currentLocale } from "#/lib/i18n";
 import { formatDateTz } from "#/utils/formatDate";
 
@@ -44,6 +46,25 @@ export function Footer() {
           <p className="mt-2 max-w-xs text-sm text-muted-foreground">
             {`${msg.site_role()}. ${msg.footer_blurb()}`}
           </p>
+
+          <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
+            <li>
+              <a
+                href={`mailto:${env.VITE_SUPPORT_MAIL}`}
+                className="transition-colors hover:text-foreground"
+              >
+                {env.VITE_SUPPORT_MAIL}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`tel:${PERSONAL_PHONE}`}
+                className="transition-colors hover:text-foreground"
+              >
+                {PERSONAL_PHONE}
+              </a>
+            </li>
+          </ul>
 
           <ul className="mt-6 flex items-center gap-2">
             {social.map(({ label, href, Icon }) => (

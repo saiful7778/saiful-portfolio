@@ -1,7 +1,13 @@
 import * as msg from "#paraglide/messages";
 import { locales } from "#paraglide/runtime";
 
-import { GITHUB_URL, LINKEDIN_URL, LOCATION, X_USERNAME } from "#/constant";
+import {
+  GITHUB_URL,
+  LINKEDIN_URL,
+  LOCATION,
+  PERSONAL_PHONE,
+  X_USERNAME,
+} from "#/constant";
 import { currentLocale } from "#/lib/i18n";
 import { formatDateTz } from "#/utils/formatDate";
 
@@ -20,6 +26,7 @@ export function makeHumansTxt(): string {
     `Name: ${msg.site_name()}`,
     `Role: ${msg.site_role()}`,
     `Contact: ${env.VITE_SUPPORT_MAIL}`,
+    `Phone: ${PERSONAL_PHONE}`,
     `X: @${X_USERNAME}`,
     `GitHub: ${GITHUB_URL}`,
     `LinkedIn: ${LINKEDIN_URL}`,

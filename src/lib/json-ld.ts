@@ -2,7 +2,7 @@ import * as msg from "#paraglide/messages";
 import { locales, localizeHref } from "#paraglide/runtime.js";
 
 import profileImage from "#/assets/images/saiful.jpg";
-import { GITHUB_URL, LINKEDIN_URL, X_URL } from "#/constant";
+import { GITHUB_URL, LINKEDIN_URL, PERSONAL_PHONE, X_URL } from "#/constant";
 import { TECH_STACKS } from "#/constant/contents/tech-stacks";
 
 import { env } from "./env";
@@ -43,6 +43,7 @@ export function profilePageJsonLD() {
         ],
         sameAs: [LINKEDIN_URL, GITHUB_URL, X_URL],
         email: env.VITE_SUPPORT_MAIL,
+        telephone: PERSONAL_PHONE,
       },
       {
         "@type": "WebSite",

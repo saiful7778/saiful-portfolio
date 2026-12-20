@@ -8,9 +8,10 @@ import { Reveal } from "#/components/motion/reveal";
 import { PageHero } from "#/components/sections/page-hero";
 import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
-import { GITHUB_URL, LINKEDIN_URL, X_URL } from "#/constant";
+import { GITHUB_URL, LINKEDIN_URL, PERSONAL_PHONE, X_URL } from "#/constant";
 import { ContactForm } from "#/features/contact/components/ContactForm";
 import { pageMetadata } from "#/lib/build-metadata";
+import { env } from "#/lib/env";
 import { breadcrumbJsonLD, webPageJsonLD } from "#/lib/json-ld";
 
 export const Route = createFileRoute("/_publicLayout/contact")({
@@ -60,6 +61,30 @@ function ContactPage() {
             <p className="mt-3 text-[15px] text-muted-foreground text-pretty">
               {msg.contact_recruiters_body()}
             </p>
+            <div className="mt-5 space-y-2 text-sm">
+              <p>
+                <span className="text-muted-foreground">
+                  {msg.contact_email()}:{" "}
+                </span>
+                <a
+                  href={`mailto:${env.VITE_SUPPORT_MAIL}`}
+                  className="font-medium underline-offset-4 hover:underline"
+                >
+                  {env.VITE_SUPPORT_MAIL}
+                </a>
+              </p>
+              <p>
+                <span className="text-muted-foreground">
+                  {msg.contact_phone()}:{" "}
+                </span>
+                <a
+                  href={`tel:${PERSONAL_PHONE}`}
+                  className="font-medium underline-offset-4 hover:underline"
+                >
+                  {PERSONAL_PHONE}
+                </a>
+              </p>
+            </div>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button
                 variant="outline"

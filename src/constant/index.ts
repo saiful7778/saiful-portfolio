@@ -16,6 +16,7 @@ export const X_URL = `https://x.com/${X_USERNAME}`;
 export const DEV_TO_URL = `https://dev.to/${DEV_TO_USERNAME}`;
 export const MEDIUM_URL = `https://medium.com/${MEDIUM_USERNAME}`;
 export const PERSONAL_GMAIL = "saiful.islam.rafi.88@gmail.com";
+export const PERSONAL_PHONE = "+8801325977677";
 export const LOCATION = "Dhaka, Bangladesh";
 
 export { PAGES } from "./pages";
