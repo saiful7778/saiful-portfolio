@@ -3,6 +3,9 @@ import z from "zod";
 import { env } from "#/lib/env";
 import { emailField, passwordField } from "#/lib/zod-schemas/baseZodSchema";
 
+/** Turnstile action shared by the sign-in and sign-up forms. */
+export const AUTH_TURNSTILE_ACTION = "auth";
+
 const restrict = env.VITE_ENVIRONMENT === "production";
 
 export const signUpSchema = z

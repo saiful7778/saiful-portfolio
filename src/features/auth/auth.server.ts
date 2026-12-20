@@ -4,7 +4,7 @@ import { APIError, betterAuth } from "better-auth";
 import type { BetterAuthPlugin } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { createAuthMiddleware } from "better-auth/api";
-import { admin, haveIBeenPwned } from "better-auth/plugins";
+import { admin, captcha, haveIBeenPwned } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import { and, eq } from "drizzle-orm";
 
@@ -30,12 +30,14 @@ import { RoleEnumSchema } from "#/db/schemas/enums/zod-db-enums";
 import { db } from "#/lib/db.server";
 import { currentLocale } from "#/lib/i18n";
 import { authLog } from "#/lib/logger/logger.server";
+import { expectedTurnstileHostnames } from "#/lib/turnstile/turnstile.server";
 import { parseUserAgent } from "#/utils/device-fingerprint";
 import { getIp } from "#/utils/getIp";
 
 import { env } from "../../lib/env";
 import { mail } from "../../lib/mail.server";
 import { systemAc, systemRoles } from "./access-control";
+import { AUTH_TURNSTILE_ACTION } from "./auth.schema";
 import { secureAccountUrl } from "./authUrls";
 import { assertPasswordPolicy } from "./passwordPolicy";
 
@@ -75,6 +77,21 @@ function createAuth() {
   const defaultPlugins: Array<BetterAuthPlugin> = [];
 
   const isDev = env.ENVIRONMENT === "development";
+
+  // Fail open without a secret, like the contact form: a misconfigured key must
+  // not lock every user out of auth entirely.
+  if (env.TURNSTILE_SECRET_KEY) {
+    defaultPlugins.push(
+      captcha({
+        provider: "cloudflare-turnstile",
+        secretKey: env.TURNSTILE_SECRET_KEY,
+        // Forgot-password is deliberately left out: it has no widget yet.
+        endpoints: ["/sign-up/email", "/sign-in/email"],
+        expectedAction: AUTH_TURNSTILE_ACTION,
+        allowedHostnames: expectedTurnstileHostnames(),
+      })
+    );
+  }
 
   if (!isDev) {
     defaultPlugins.push(
