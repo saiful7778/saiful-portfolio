@@ -118,6 +118,90 @@ export function faqJsonLD(items: Array<{ q: string; a: string }>) {
   };
 }
 
+export function articleJsonLD({
+  pathname,
+  headline,
+  description,
+  keywords,
+  datePublished,
+  dateModified,
+}: {
+  pathname: string;
+  headline: string;
+  description: string;
+  keywords?: Array<string>;
+  datePublished?: string;
+  dateModified?: string;
+}) {
+  const url = absolute(pathname);
+  return {
+    "@context": SCHEMA,
+    "@type": "TechArticle",
+    "@id": `${url}#article`,
+    headline,
+    description,
+    url,
+    inLanguage: currentLocale(),
+    author: { "@id": personId },
+    publisher: { "@id": personId },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    isPartOf: { "@id": websiteId },
+    ...(keywords?.length ? { keywords } : {}),
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
+  };
+}
+
+export function creativeWorkJsonLD({
+  pathname,
+  name,
+  description,
+  keywords,
+}: {
+  pathname: string;
+  name: string;
+  description: string;
+  keywords?: Array<string>;
+}) {
+  const url = absolute(pathname);
+  return {
+    "@context": SCHEMA,
+    "@type": "CreativeWork",
+    "@id": `${url}#work`,
+    name,
+    description,
+    url,
+    inLanguage: currentLocale(),
+    author: { "@id": personId },
+    ...(keywords?.length ? { keywords } : {}),
+  };
+}
+
+export function serviceJsonLD({
+  pathname,
+  name,
+  description,
+  serviceType,
+}: {
+  pathname: string;
+  name: string;
+  description: string;
+  serviceType?: string;
+}) {
+  const url = absolute(pathname);
+  return {
+    "@context": SCHEMA,
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name,
+    description,
+    url,
+    provider: { "@id": personId },
+    areaServed: "Worldwide",
+    ...(serviceType ? { serviceType } : {}),
+  };
+}
+
 export function itemListJsonLD({
   pathname,
   name,
