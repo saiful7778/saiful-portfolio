@@ -37,9 +37,7 @@ export default defineConfig((ctx) => {
             VITE_ENVIRONMENT: bindings.text("production"),
             VITE_SITE_URL: bindings.text("https://saifulislamrafi.com"),
             LOG_LEVEL: bindings.text("warn"),
-            VITE_SUPPORT_MAIL: bindings.text(
-              "support@mail.saifulislamrafi.com"
-            ),
+            VITE_SUPPORT_MAIL: bindings.text("saiful@mail.saifulislamrafi.com"),
             VITE_SYSTEM_MAIL: bindings.text(
               "notification@mail.saifulislamrafi.com"
             ),
@@ -95,9 +93,7 @@ export default defineConfig((ctx) => {
             VITE_ENVIRONMENT: bindings.text("development"),
             VITE_SITE_URL: bindings.text("http://localhost:3000"),
             LOG_LEVEL: bindings.text("info"),
-            VITE_SUPPORT_MAIL: bindings.text(
-              "support@mail.saifulislamrafi.com"
-            ),
+            VITE_SUPPORT_MAIL: bindings.text("saiful@mail.saifulislamrafi.com"),
             VITE_SYSTEM_MAIL: bindings.text(
               "notification@mail.saifulislamrafi.com"
             ),

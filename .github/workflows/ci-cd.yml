@@ -15,7 +15,7 @@ env:
   VITE_ENVIRONMENT: production
   LOG_LEVEL: warn
   VITE_SITE_URL: https://saifulislamrafi.com
-  VITE_SUPPORT_MAIL: support@mail.saifulislamrafi.com
+  VITE_SUPPORT_MAIL: saiful@mail.saifulislamrafi.com
   VITE_SYSTEM_MAIL: notification@mail.saifulislamrafi.com
   VITE_TURNSTILE_SITE_KEY: 0x4AAAAAAG4MjIDkeJazmfMx
   RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
