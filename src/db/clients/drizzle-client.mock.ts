@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+
 import { createClient } from "@libsql/client";
 import type { Client, InValue, ResultSet } from "@libsql/client";
 import { drizzle } from "drizzle-orm/d1";
@@ -8,6 +11,8 @@ import * as schema from "../schemas";
 export type MockDatabaseType = DrizzleD1Database<typeof schema> & {
   $client: AnyD1Database;
 };
+
+const MIGRATIONS_DIR = path.resolve(process.cwd(), "migrations");
 
 function toRowObjects(result: ResultSet) {
   return result.rows.map((row) =>
@@ -99,4 +104,20 @@ export function createMockDrizzleClient(): MockDatabaseType {
   const db = drizzle(createD1Database(client), { schema });
 
   return db;
+}
+
+// Applies the tracked drizzle migrations; full-schema.sql is generated and gitignored.
+const migrationsSql = readdirSync(MIGRATIONS_DIR)
+  .filter((file) => file.endsWith(".sql"))
+  .sort()
+  .map((file) => readFileSync(path.join(MIGRATIONS_DIR, file), "utf8"))
+  .join("\n");
+
+/** An in-memory database with the full schema applied, for tests. */
+export async function createTestDatabase(): Promise<MockDatabaseType> {
+  const database = createMockDrizzleClient();
+
+  await database.$client.exec(migrationsSql);
+
+  return database;
 }

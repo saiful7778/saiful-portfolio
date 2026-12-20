@@ -18,6 +18,9 @@ export default defineConfig({
   },
   test: {
     passWithNoTests: true,
+    env: {
+      SKIP_ENV_VALIDATION: "true",
+    },
     coverage: {
       provider: "v8",
       reporter: ["text", "html", "lcov"],

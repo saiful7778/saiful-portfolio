@@ -23,8 +23,8 @@ import { DirectionProvider } from "#/components/ui/direction";
 import { TooltipProvider } from "#/components/ui/tooltip";
 import { requireSessions } from "#/features/auth/auth.functions";
 import { globalMetadata } from "#/lib/build-metadata";
-import { env } from "#/lib/env";
 import { currentDir, currentLocale } from "#/lib/i18n";
+import type { NODE_ENV_TYPE } from "#/types";
 
 import appCss from "../styles.css?url";
 
@@ -105,12 +105,14 @@ function RootComponent({ children }: { children: React.ReactNode }) {
               </ThemeProvider>
             </MotionProvider>
           </DirectionProvider>
-          <DevPanel
-            currentEnv={env.VITE_ENVIRONMENT}
-            envVars={Object.entries(import.meta.env)
-              .filter(([k]) => k.startsWith("VITE_"))
-              .map(([key, value]) => ({ key, value: value ?? "" }))}
-          />
+          {import.meta.env.DEV && (
+            <DevPanel
+              currentEnv={import.meta.env.VITE_ENVIRONMENT as NODE_ENV_TYPE}
+              envVars={Object.entries(import.meta.env)
+                .filter(([k]) => k.startsWith("VITE_"))
+                .map(([key, value]) => ({ key, value: value ?? "" }))}
+            />
+          )}
           <TanStackDevtools
             config={{
               position: "bottom-right",

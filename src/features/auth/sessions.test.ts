@@ -1,26 +1,14 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { beforeEach, describe, expect, it } from "vitest";
 
-import { beforeAll, beforeEach, describe, expect, it } from "vitest";
-
-import { createMockDrizzleClient } from "#/db/clients/drizzle-client.mock";
+import { createTestDatabase } from "#/db/clients/drizzle-client.mock";
 import { SessionTable, UserTable } from "#/db/schemas";
 
 import { findUserSession, listUserSessions } from "./sessions";
 
-const SCHEMA_SQL = readFileSync(
-  path.resolve(process.cwd(), "full-schema.sql"),
-  "utf8"
-);
-
-const database = createMockDrizzleClient();
+const database = await createTestDatabase();
 
 const CREATED_AT = new Date("2026-01-01T00:00:00.000Z");
 const EXPIRES_AT = new Date("2026-02-01T00:00:00.000Z");
-
-beforeAll(async () => {
-  await database.$client.exec(SCHEMA_SQL);
-});
 
 beforeEach(async () => {
   await database.delete(SessionTable);

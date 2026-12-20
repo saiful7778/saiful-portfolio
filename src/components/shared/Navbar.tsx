@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { m } from "motion/react";
-import type { Variants } from "motion/react";
 
 import {
   DropdownMenu,
@@ -40,16 +39,11 @@ import {
 import { CASE_STUDIES } from "#/constant/contents/case-studies";
 import { PROJECTS } from "#/constant/contents/projects";
 import { SERVICES } from "#/constant/contents/services";
-import { ease, spring } from "#/lib/motion";
+import { spring } from "#/lib/motion";
 
 import { LangSwitcher } from "../LangSwitcher";
 import { ThemeToggle } from "../ThemeToggle";
 import { Separator } from "../ui/separator";
-
-const drop: Variants = {
-  hidden: { opacity: 0, y: -26 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
-};
 
 function isActive(pathname: string, to: string) {
   return to === "/" ? pathname === "/" : pathname.startsWith(to);
@@ -75,7 +69,7 @@ function NavLink({
       aria-label={label}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative flex h-10 items-center overflow-hidden rounded-full px-3 outline-none transition-[gap,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "relative flex h-10 items-center overflow-hidden rounded-full px-3 outline-none transition-[gap,color] duration-300 ease-brand focus-visible:ring-[3px] focus-visible:ring-ring/50",
         "text-muted-foreground hover:text-foreground aria-[current=page]:bg-foreground/10 aria-[current=page]:text-foreground aria-[current=page]:ring-1 aria-[current=page]:ring-border",
         pinned ? "gap-2" : "gap-0 [@media(hover:hover)]:group-hover/nav:gap-2"
       )}
@@ -83,7 +77,7 @@ function NavLink({
       <Icon size={18} strokeWidth={1.75} className="relative shrink-0" />
       <span
         className={cn(
-          "grid grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)]:group-hover/nav:grid-cols-[1fr] [@media(hover:hover)]:group-hover/nav:opacity-100",
+          "grid grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity] duration-300 ease-brand [@media(hover:hover)]:group-hover/nav:grid-cols-[1fr] [@media(hover:hover)]:group-hover/nav:opacity-100",
           pinned && "grid-cols-[1fr] opacity-100"
         )}
       >
@@ -114,12 +108,12 @@ function NavTrigger({
       aria-label={label}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative flex h-10 items-center overflow-hidden rounded-full px-3 outline-none transition-[gap,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "relative flex h-10 items-center overflow-hidden rounded-full px-3 outline-none transition-[gap,color] duration-300 ease-brand focus-visible:ring-[3px] focus-visible:ring-ring/50",
         "text-muted-foreground hover:text-foreground aria-[current=page]:bg-foreground/10 aria-[current=page]:text-foreground aria-[current=page]:ring-1 aria-[current=page]:ring-border",
         // The primitive's trigger gives every item a filled hover/open state; this nav signals state with text colour + the ring instead.
         "group/navigation-menu-trigger hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-popup-open:hover:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent",
         // The chevron collapses with the label instead of popping in.
-        "[&>svg:last-child]:ml-0 [&>svg:last-child]:w-0 [&>svg:last-child]:opacity-0 [&>svg:last-child]:transition-[width,margin-left,opacity] [&>svg:last-child]:duration-300 [&>svg:last-child]:ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)]:group-hover/nav:[&>svg:last-child]:ml-1 [@media(hover:hover)]:group-hover/nav:[&>svg:last-child]:w-3 [@media(hover:hover)]:group-hover/nav:[&>svg:last-child]:opacity-100",
+        "[&>svg:last-child]:ml-0 [&>svg:last-child]:w-0 [&>svg:last-child]:opacity-0 [&>svg:last-child]:transition-[width,margin-left,opacity] [&>svg:last-child]:duration-300 [&>svg:last-child]:ease-brand [@media(hover:hover)]:group-hover/nav:[&>svg:last-child]:ml-1 [@media(hover:hover)]:group-hover/nav:[&>svg:last-child]:w-3 [@media(hover:hover)]:group-hover/nav:[&>svg:last-child]:opacity-100",
         // While a menu is open the pill stays expanded, so it does not collapse when the pointer leaves the pill for the popup.
         pinned
           ? "gap-2 [&>svg:last-child]:ml-1 [&>svg:last-child]:w-3 [&>svg:last-child]:opacity-100"
@@ -129,7 +123,7 @@ function NavTrigger({
       <Icon size={18} strokeWidth={1.75} className="relative shrink-0" />
       <span
         className={cn(
-          "grid grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)]:group-hover/nav:grid-cols-[1fr] [@media(hover:hover)]:group-hover/nav:opacity-100",
+          "grid grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity] duration-300 ease-brand [@media(hover:hover)]:group-hover/nav:grid-cols-[1fr] [@media(hover:hover)]:group-hover/nav:opacity-100",
           pinned && "grid-cols-[1fr] opacity-100"
         )}
       >
@@ -242,19 +236,11 @@ export function Navbar() {
   }
 
   return (
-    <m.header
-      initial="hidden"
-      animate="show"
-      variants={{
-        hidden: {},
-        show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
-      }}
-      className="pointer-events-none fixed inset-x-0 top-3 z-50 flex items-center justify-between px-3 md:grid md:grid-cols-[1fr_auto_1fr] md:px-6"
-    >
+    <header className="animate-in fade-in slide-in-from-top-6 duration-800 delay-100 ease-brand fill-mode-both pointer-events-none fixed inset-x-0 top-3 z-50 flex items-center justify-between px-3 md:grid md:grid-cols-[1fr_auto_1fr] md:px-6">
       <div className="hidden md:block" />
 
       <div className="pointer-events-auto relative flex items-center gap-2">
-        <m.div variants={drop} className="md:hidden">
+        <div className="md:hidden">
           <DropdownMenu open={open} onOpenChange={setOpen}>
             <DropdownMenuTrigger
               aria-label={msg.nav_main_label()}
@@ -363,10 +349,9 @@ export function Navbar() {
               />
             </DropdownMenuContent>
           </DropdownMenu>
-        </m.div>
+        </div>
 
-        <m.nav
-          variants={drop}
+        <nav
           aria-label={msg.nav_main_label()}
           className="group/nav hidden items-center rounded-full border bg-card/50 p-1.5 shadow-sm backdrop-blur-lg md:flex"
         >
@@ -455,10 +440,9 @@ export function Navbar() {
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
-        </m.nav>
+        </nav>
 
         <m.div
-          variants={drop}
           whileHover={{ scale: 1.035 }}
           whileTap={{ scale: 0.97 }}
           transition={spring}
@@ -476,14 +460,11 @@ export function Navbar() {
         </m.div>
       </div>
 
-      <m.div
-        variants={drop}
-        className="pointer-events-auto flex items-center gap-2 justify-self-end"
-      >
+      <div className="pointer-events-auto flex items-center gap-2 justify-self-end">
         <LangSwitcher />
         <ThemeToggle />
-      </m.div>
-    </m.header>
+      </div>
+    </header>
   );
 }
 
