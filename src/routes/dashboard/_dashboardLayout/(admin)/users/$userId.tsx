@@ -25,7 +25,7 @@ import { ButtonSkeleton } from "#/components/ui/button-skeleton";
 import { Spinner } from "#/components/ui/spinner";
 import { requirePermissions } from "#/features/auth/auth.functions";
 import { DetailsStep } from "#/features/user/components/user-details/DetailsStep";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 import { orpcTQClient } from "#/oRPC/orpc";
 import { resolveUserImage } from "#/utils/resolveUserImage";
 import { strInitials } from "#/utils/strInitials";
@@ -57,10 +57,9 @@ export const Route = createFileRoute(
         },
       })
     ),
-  head: ({ match, loaderData }) =>
-    pageMetadata({
+  head: ({ loaderData }) =>
+    privatePageMetadata({
       title: loaderData ? `'${loaderData.data.name}' user` : "Users",
-      alternates: { canonical: match.pathname },
     }),
   pendingComponent: LoadingComponent,
   component: RouteComponent,

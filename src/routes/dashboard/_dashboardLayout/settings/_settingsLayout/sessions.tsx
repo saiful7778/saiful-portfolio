@@ -3,17 +3,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Spinner } from "#/components/ui/spinner";
 import { getSessions } from "#/features/auth/auth.functions";
 import { SessionManagement } from "#/features/auth/components/SessionManagement";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 
 export const Route = createFileRoute(
   "/dashboard/_dashboardLayout/settings/_settingsLayout/sessions"
 )({
   loader: () => getSessions(),
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Sessions",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Sessions" }),
   pendingComponent: LoadingComponent,
   component: RouteComponent,
 });

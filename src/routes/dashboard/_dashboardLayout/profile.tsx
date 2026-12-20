@@ -45,7 +45,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "#/components/ui/tooltip";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 import { formatEnumValue } from "#/utils/formatEnum";
 import { resolveUserImage } from "#/utils/resolveUserImage";
 import { strInitials } from "#/utils/strInitials";
@@ -57,11 +57,7 @@ export const Route = createFileRoute("/dashboard/_dashboardLayout/profile")({
       .optional()
       .default("details"),
   }),
-  head: ({ match }) =>
-    pageMetadata({
-      title: "My Profile",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "My Profile" }),
   pendingComponent: LoadingComponent,
   component: RouteComponent,
 });

@@ -7,7 +7,7 @@ import {
 
 import { FieldDescription } from "#/components/ui/field";
 import { DEFAULT_AUTH_PATH } from "#/constant";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 
 export const Route = createFileRoute("/_authLayout")({
   beforeLoad: ({ context }) => {
@@ -15,11 +15,7 @@ export const Route = createFileRoute("/_authLayout")({
       throw redirect({ to: DEFAULT_AUTH_PATH, replace: true });
     }
   },
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Authentication",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Authentication" }),
   component: AuthLayout,
 });
 

@@ -16,7 +16,7 @@ import { DataTableToolbarSkeleton } from "#/components/data-table/data-table-too
 import { requirePermissions } from "#/features/auth/auth.functions";
 import { UserManagementTable } from "#/features/user/components/user-table/UserManagementTable";
 import { UserStats } from "#/features/user/components/UserStats";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 import { querySearchSchema } from "#/lib/zod-schemas/querySearchSchema";
 import { orpcTQClient } from "#/oRPC/orpc";
 
@@ -53,8 +53,7 @@ export const Route = createFileRoute(
 
     await queryClient.query(orpcTQClient.user.stats.queryOptions());
   },
-  head: ({ match }) =>
-    pageMetadata({ title: "Users", alternates: { canonical: match.pathname } }),
+  head: () => privatePageMetadata({ title: "Users" }),
   pendingComponent: LoadingComponent,
   component: RouteComponent,
 });

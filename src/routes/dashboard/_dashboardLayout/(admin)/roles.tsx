@@ -15,7 +15,7 @@ import { DataTableSkeleton } from "#/components/data-table/data-table-skeleton";
 import { DataTableToolbarSkeleton } from "#/components/data-table/data-table-toolbar-skeleton";
 import { requirePermissions } from "#/features/auth/auth.functions";
 import { RoleManagementTable } from "#/features/role/components/role-table/RoleManagementTable";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 
 export const Route = createFileRoute(
   "/dashboard/_dashboardLayout/(admin)/roles"
@@ -27,11 +27,7 @@ export const Route = createFileRoute(
       context.user.id
     );
   },
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Roles & Permissions",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Roles & Permissions" }),
   pendingComponent: LoadingComponent,
   component: RouteComponent,
 });

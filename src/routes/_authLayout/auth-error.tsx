@@ -5,14 +5,10 @@ import z from "zod";
 import { Button } from "#/components/ui/button";
 import { Card, CardContent, CardFooter } from "#/components/ui/card";
 import { authErrors } from "#/features/auth/authErrors";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 
 export const Route = createFileRoute("/_authLayout/auth-error")({
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Error Page",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Authentication Error" }),
   validateSearch: z.object({
     error: z.string().optional(),
   }),

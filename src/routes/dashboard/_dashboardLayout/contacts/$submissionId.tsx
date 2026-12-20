@@ -12,7 +12,7 @@ import { requirePermissions } from "#/features/auth/auth.functions";
 import { SubmissionDetails } from "#/features/contact/components/SubmissionDetails";
 import { SubmissionStatusBadge } from "#/features/contact/components/SubmissionStatusBadge";
 import { SubmissionStatusControl } from "#/features/contact/components/SubmissionStatusControl";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 import { orpcTQClient } from "#/oRPC/orpc";
 
 export const Route = createFileRoute(
@@ -34,11 +34,7 @@ export const Route = createFileRoute(
         input: { submissionId },
       })
     ),
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Contact Submission",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Contact Submission" }),
   component: RouteComponent,
 });
 

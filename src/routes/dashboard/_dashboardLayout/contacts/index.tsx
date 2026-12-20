@@ -17,7 +17,7 @@ import { DataTableToolbarSkeleton } from "#/components/data-table/data-table-too
 import { ContactSubmissionStatusEnumSchema } from "#/db/schemas/enums/zod-db-enums";
 import { requirePermissions } from "#/features/auth/auth.functions";
 import { SubmissionManagementTable } from "#/features/contact/components/SubmissionManagementTable";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 import { querySearchSchema } from "#/lib/zod-schemas/querySearchSchema";
 import { orpcTQClient } from "#/oRPC/orpc";
 
@@ -64,11 +64,7 @@ export const Route = createFileRoute("/dashboard/_dashboardLayout/contacts/")({
       })
     );
   },
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Contact Submissions",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Contact Submissions" }),
   pendingComponent: LoadingComponent,
   component: RouteComponent,
 });

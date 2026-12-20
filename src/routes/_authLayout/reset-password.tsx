@@ -3,14 +3,10 @@ import z from "zod";
 
 import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";
 import { ResetPasswordForm } from "#/features/auth/components/forms/ResetPasswordForm";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 
 export const Route = createFileRoute("/_authLayout/reset-password")({
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Reset Password",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Reset Password" }),
   validateSearch: z.object({
     error: z.string().optional(),
     token: z.string().optional(),

@@ -5,6 +5,7 @@ import { Topbar } from "#/components/shared/topbar";
 import { SidebarInset, SidebarProvider } from "#/components/ui/sidebar";
 import { DEFAULT_UNAUTH_PATH } from "#/constant";
 import { RoleEnumSchema } from "#/db/schemas/enums/zod-db-enums";
+import { privatePageMetadata } from "#/lib/build-metadata";
 import { currentDir } from "#/lib/i18n";
 import { AuthStoreProvider } from "#/zustand/auth/AuthStoreContext";
 import { useSettingStore } from "#/zustand/setting/settingStore";
@@ -31,6 +32,7 @@ export const Route = createFileRoute("/dashboard/_dashboardLayout")({
       permissions,
     };
   },
+  head: () => privatePageMetadata({ title: "Dashboard" }),
   component: RouteComponent,
 });
 

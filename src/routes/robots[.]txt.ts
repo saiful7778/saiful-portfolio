@@ -1,13 +1,17 @@
-import { localizeUrl } from "#paraglide/runtime.js";
+import { locales, localizeUrl } from "#paraglide/runtime.js";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { makeRobotsTxt } from "#/lib/robots";
+import { makeRobotsTxt, privateDisallowPaths } from "#/lib/robots";
 
 export const Route = createFileRoute("/robots.txt")({
   server: {
     handlers: {
       GET: () => {
         const origin = localizeUrl("/", { locale: "en" });
+        const disallow = privateDisallowPaths(
+          locales,
+          (path, locale) => localizeUrl(path, { locale }).pathname
+        );
 
         return new Response(
           makeRobotsTxt({
@@ -15,6 +19,7 @@ export const Route = createFileRoute("/robots.txt")({
               {
                 userAgent: "*",
                 allow: "/",
+                disallow,
               },
               {
                 userAgent: [
@@ -34,6 +39,7 @@ export const Route = createFileRoute("/robots.txt")({
                   "meta-externalagent",
                 ],
                 allow: "/",
+                disallow,
               },
             ],
             sitemap: `${origin}/sitemap.xml`,

@@ -9,14 +9,10 @@ import {
   CardTitle,
 } from "#/components/ui/card";
 import { ForgetPasswordForm } from "#/features/auth/components/forms/ForgetPasswordForm";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 
 export const Route = createFileRoute("/_authLayout/forgot-password")({
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Forgot Password",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Forgot Password" }),
   component: ForgotPasswordPage,
 });
 

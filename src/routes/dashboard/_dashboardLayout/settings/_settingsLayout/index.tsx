@@ -1,15 +1,11 @@
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 
 export const Route = createFileRoute(
   "/dashboard/_dashboardLayout/settings/_settingsLayout/"
 )({
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Settings",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Settings" }),
   component: RouteComponent,
 });
 

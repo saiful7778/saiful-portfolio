@@ -6,14 +6,10 @@ import {
   DashboardShellHeader,
   DashboardShellTitle,
 } from "#/components/dashboard-shell/DashboardShellHeader";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 
 export const Route = createFileRoute("/dashboard/_dashboardLayout/")({
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Dashboard",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Dashboard" }),
   component: RouteComponent,
 });
 

@@ -13,7 +13,7 @@ import { Spinner } from "#/components/ui/spinner";
 import { getAuth } from "#/features/auth/auth.server";
 import UpdatePasswordForm from "#/features/auth/components/forms/UpdatePasswordForm";
 import SetPasswordButton from "#/features/auth/components/SetPasswordButton";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 
 const getAccounts = createServerFn({ method: "GET" }).handler(async () => {
   const headers = getRequestHeaders();
@@ -24,11 +24,7 @@ export const Route = createFileRoute(
   "/dashboard/_dashboardLayout/settings/_settingsLayout/update-password"
 )({
   loader: () => getAccounts(),
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Update password",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Update password" }),
   pendingComponent: LoadingComponent,
   component: RouteComponent,
 });

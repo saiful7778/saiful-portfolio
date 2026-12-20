@@ -11,14 +11,10 @@ import {
 } from "#/components/ui/card";
 import { DEFAULT_AUTH_PATH } from "#/constant";
 import { SignInForm } from "#/features/auth/components/forms/SignInForm";
-import { pageMetadata } from "#/lib/build-metadata";
+import { privatePageMetadata } from "#/lib/build-metadata";
 
 export const Route = createFileRoute("/_authLayout/sign-in")({
-  head: ({ match }) =>
-    pageMetadata({
-      title: "Sign In",
-      alternates: { canonical: match.pathname },
-    }),
+  head: () => privatePageMetadata({ title: "Sign In" }),
   validateSearch: z.object({
     redirect: z.string().optional(),
     invitationId: z.uuid().optional(),
