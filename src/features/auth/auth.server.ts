@@ -28,6 +28,7 @@ import type {
 } from "#/db/schemas";
 import { RoleEnumSchema } from "#/db/schemas/enums/zod-db-enums";
 import { db } from "#/lib/db.server";
+import { currentLocale } from "#/lib/i18n";
 import { authLog } from "#/lib/logger/logger.server";
 import { parseUserAgent } from "#/utils/device-fingerprint";
 import { getIp } from "#/utils/getIp";
@@ -174,6 +175,9 @@ function createAuth() {
         const newSession = ctx.context.newSession;
         const userAgent = headers?.get("user-agent") ?? null;
         const ip = headers ? getIp(headers) : null;
+        // Captured here: background tasks can run outside the request scope,
+        // where the current locale is no longer resolvable.
+        const locale = currentLocale();
 
         // Record the login session, device and events after the endpoint has
         // committed. Runs in the background so telemetry can never break auth.
@@ -249,6 +253,7 @@ function createAuth() {
                 ipAddress: ip,
                 approximateLocation: "not available",
                 secureAccountUrl: secureAccountUrl(env.VITE_SITE_URL),
+                locale,
               });
             })()
           );
@@ -293,6 +298,7 @@ function createAuth() {
                   changeTimestamp: Date.now().toString(),
                   ipAddress: ip,
                   deviceInfo: deviceType ?? "unknown",
+                  locale,
                 });
               })()
             );
@@ -313,6 +319,7 @@ function createAuth() {
                   to: user.email,
                   userName: user.name,
                   dashboardUrl: `${env.VITE_SITE_URL}/dashboard`,
+                  locale,
                 });
               })()
             );
@@ -366,6 +373,7 @@ function createAuth() {
           to: user.email,
           userName: user.name,
           verifyUrl: url,
+          locale: currentLocale(),
         });
       },
     },
@@ -387,6 +395,7 @@ function createAuth() {
           to: user.email,
           userName: user.name,
           resetUrl: url,
+          locale: currentLocale(),
         });
       },
     },
