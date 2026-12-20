@@ -9,6 +9,7 @@ import type { AppLocale } from "#/lib/i18n";
 
 import {
   AccountLockedMail,
+  ContactAlertMail,
   ContactReceivedMail,
   EmailVerificationMail,
   NewDeviceLoginMail,
@@ -29,7 +30,9 @@ const base = {
   message: "Message body",
 };
 
-const templates: Array<[string, (locale: AppLocale) => ReactElement]> = [
+const templates: Array<
+  [string, (locale: AppLocale) => ReactElement, { greets?: boolean }?]
+> = [
   [
     "welcome",
     (locale) => (
@@ -122,6 +125,14 @@ const templates: Array<[string, (locale: AppLocale) => ReactElement]> = [
     ),
   ],
   [
+    "contact alert",
+    (locale) => (
+      <ContactAlertMail {...base} email="jane@example.com" locale={locale} />
+    ),
+    // Internal alert: it names the sender but greets nobody.
+    { greets: false },
+  ],
+  [
     "notification",
     (locale) => (
       <NotificationMail
@@ -137,11 +148,12 @@ const templates: Array<[string, (locale: AppLocale) => ReactElement]> = [
 
 describe("mail templates", () => {
   for (const locale of locales)
-    for (const [name, element] of templates)
+    for (const [name, element, { greets = true } = {}] of templates)
       it(`${name} renders in ${locale} without company voice`, async () => {
         const html = await render(element(locale));
 
-        expect(html).toContain(msg.mail_hello({ name: "Jane" }, { locale }));
+        if (greets)
+          expect(html).toContain(msg.mail_hello({ name: "Jane" }, { locale }));
         expect(html).toContain(`lang="${locale}"`);
         expect(html).toContain(locale === "ar" ? 'dir="rtl"' : 'dir="ltr"');
         expect(html).not.toMatch(/support team|our team|\bWe\b/);
