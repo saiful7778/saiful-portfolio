@@ -5,6 +5,7 @@ import { Topbar } from "#/components/shared/topbar";
 import { SidebarInset, SidebarProvider } from "#/components/ui/sidebar";
 import { DEFAULT_UNAUTH_PATH } from "#/constant";
 import { RoleEnumSchema } from "#/db/schemas/enums/zod-db-enums";
+import { currentDir } from "#/lib/i18n";
 import { AuthStoreProvider } from "#/zustand/auth/AuthStoreContext";
 import { useSettingStore } from "#/zustand/setting/settingStore";
 
@@ -35,6 +36,7 @@ export const Route = createFileRoute("/dashboard/_dashboardLayout")({
 
 function RouteComponent() {
   const { session, user, roles, permissions } = Route.useRouteContext();
+  const dir = currentDir();
 
   const sidebarOpen = useSettingStore((state) => state.sidebar.open);
   const setSidebarOpen = useSettingStore((state) => state.setSidebarOpen);
@@ -52,7 +54,7 @@ function RouteComponent() {
       isAdminUser={isAdminUser}
     >
       <SidebarProvider open={sidebarOpen} onOpenChange={setSidebarOpen}>
-        <AppSidebar />
+        <AppSidebar side={dir === "rtl" ? "right" : "left"} />
         <SidebarInset>
           <Topbar />
           <main className="min-h-[calc(100vh-125px)] flex-1">
