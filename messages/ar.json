@@ -998,5 +998,6 @@
   "api_contact_submission_reply_sent": "تم إرسال الرد بنجاح.",
   "api_contact_submission_reply_failed": "تعذر إرسال الرد. يرجى المحاولة مرة أخرى.",
   "api_contact_submission_status_updated": "تم تحديث حالة رسالة التواصل بنجاح.",
-  "api_contact_submission_not_found": "لم يتم العثور على رسالة التواصل."
+  "api_contact_submission_not_found": "لم يتم العثور على رسالة التواصل.",
+  "case_study_author": "الكاتب"
 }

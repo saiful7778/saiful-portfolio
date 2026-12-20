@@ -998,5 +998,6 @@
   "api_contact_submission_reply_sent": "Reply sent successfully.",
   "api_contact_submission_reply_failed": "Could not send the reply. Please try again.",
   "api_contact_submission_status_updated": "Contact submission status updated successfully.",
-  "api_contact_submission_not_found": "Contact submission not found."
+  "api_contact_submission_not_found": "Contact submission not found.",
+  "case_study_author": "Author"
 }

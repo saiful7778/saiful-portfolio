@@ -998,5 +998,6 @@
   "api_contact_submission_reply_sent": "Réponse envoyée avec succès.",
   "api_contact_submission_reply_failed": "Impossible d'envoyer la réponse. Veuillez réessayer.",
   "api_contact_submission_status_updated": "Statut du message de contact mis à jour avec succès.",
-  "api_contact_submission_not_found": "Message de contact introuvable."
+  "api_contact_submission_not_found": "Message de contact introuvable.",
+  "case_study_author": "Auteur"
 }
