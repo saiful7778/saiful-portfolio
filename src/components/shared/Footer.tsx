@@ -2,12 +2,14 @@ import * as msg from "#paraglide/messages";
 import { Link } from "@tanstack/react-router";
 
 import { GithubIcon } from "#/assets/icons/github-icon";
+import { InstagramIcon } from "#/assets/icons/instagram-icon";
 import { LinkedinIcon } from "#/assets/icons/linkedin-icon";
 import { XIcon } from "#/assets/icons/x-icon";
 import { TextAnimate } from "#/components/ui/text-animate";
 import {
   DEV_TO_URL,
   GITHUB_URL,
+  INSTAGRAM_URL,
   LINKEDIN_URL,
   MEDIUM_URL,
   PAGES,
@@ -22,6 +24,7 @@ const social = [
   { label: "GitHub", href: GITHUB_URL, Icon: GithubIcon },
   { label: "LinkedIn", href: LINKEDIN_URL, Icon: LinkedinIcon },
   { label: "X", href: X_URL, Icon: XIcon },
+  { label: "Instagram", href: INSTAGRAM_URL, Icon: InstagramIcon },
 ] as const;
 
 export function Footer() {

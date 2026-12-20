@@ -3,6 +3,7 @@ import { locales } from "#paraglide/runtime";
 
 import {
   GITHUB_URL,
+  INSTAGRAM_URL,
   LINKEDIN_URL,
   LOCATION,
   PERSONAL_PHONE,
@@ -30,6 +31,7 @@ export function makeHumansTxt(): string {
     `X: @${X_USERNAME}`,
     `GitHub: ${GITHUB_URL}`,
     `LinkedIn: ${LINKEDIN_URL}`,
+    `Instagram: ${INSTAGRAM_URL}`,
     `From: ${LOCATION}`,
     "",
     "/* THANKS */",

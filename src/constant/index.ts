@@ -7,12 +7,14 @@ export const BACKGROUND_COLOR = "#fbfaf8";
 export const LINKEDIN_USERNAME = "saifulislamrafi";
 export const GITHUB_USERNAME = "saiful7778";
 export const X_USERNAME = "SaifulI16792848";
+export const INSTAGRAM_USERNAME = "saifulislam_0088";
 export const DEV_TO_USERNAME = "saiful7778";
 export const MEDIUM_USERNAME = "@saiful.islam.rafi.88";
 
 export const LINKEDIN_URL = `https://www.linkedin.com/in/${LINKEDIN_USERNAME}`;
 export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
 export const X_URL = `https://x.com/${X_USERNAME}`;
+export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_USERNAME}`;
 export const DEV_TO_URL = `https://dev.to/${DEV_TO_USERNAME}`;
 export const MEDIUM_URL = `https://medium.com/${MEDIUM_USERNAME}`;
 export const PERSONAL_GMAIL = "saiful.islam.rafi.88@gmail.com";

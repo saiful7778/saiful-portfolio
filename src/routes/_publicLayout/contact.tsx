@@ -2,13 +2,20 @@ import * as msg from "#paraglide/messages";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { GithubIcon } from "#/assets/icons/github-icon";
+import { InstagramIcon } from "#/assets/icons/instagram-icon";
 import { LinkedinIcon } from "#/assets/icons/linkedin-icon";
 import { XIcon } from "#/assets/icons/x-icon";
 import { Reveal } from "#/components/motion/reveal";
 import { PageHero } from "#/components/sections/page-hero";
 import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
-import { GITHUB_URL, LINKEDIN_URL, PERSONAL_PHONE, X_URL } from "#/constant";
+import {
+  GITHUB_URL,
+  INSTAGRAM_URL,
+  LINKEDIN_URL,
+  PERSONAL_PHONE,
+  X_URL,
+} from "#/constant";
 import { ContactForm } from "#/features/contact/components/ContactForm";
 import { pageMetadata } from "#/lib/build-metadata";
 import { env } from "#/lib/env";
@@ -133,6 +140,22 @@ function ContactPage() {
               >
                 <XIcon />
                 {msg.contact_x()}
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                nativeButton={false}
+                render={
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="me noopener"
+                    aria-label="Instagram"
+                  />
+                }
+              >
+                <InstagramIcon />
+                {msg.contact_instagram()}
               </Button>
             </div>
           </Card>
