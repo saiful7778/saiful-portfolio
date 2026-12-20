@@ -1,17 +1,12 @@
 import * as msg from "#paraglide/messages";
 import { locales } from "#paraglide/runtime";
 
-import {
-  EMAIL,
-  GITHUB_URL,
-  LINKEDIN_URL,
-  LOCATION,
-  X_USERNAME,
-} from "#/constant";
+import { GITHUB_URL, LINKEDIN_URL, LOCATION, X_USERNAME } from "#/constant";
 import { currentLocale } from "#/lib/i18n";
 import { formatDateTz } from "#/utils/formatDate";
 
 import pkg from "../../package.json";
+import { env } from "./env";
 
 const LIBRARIES = Object.keys(pkg.dependencies).sort();
 
@@ -24,7 +19,7 @@ export function makeHumansTxt(): string {
     "/* TEAM */",
     `Name: ${msg.site_name()}`,
     `Role: ${msg.site_role()}`,
-    `Contact: ${EMAIL}`,
+    `Contact: ${env.VITE_SUPPORT_MAIL}`,
     `X: @${X_USERNAME}`,
     `GitHub: ${GITHUB_URL}`,
     `LinkedIn: ${LINKEDIN_URL}`,

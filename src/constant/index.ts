@@ -15,7 +15,7 @@ export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
 export const X_URL = `https://x.com/${X_USERNAME}`;
 export const DEV_TO_URL = `https://dev.to/${DEV_TO_USERNAME}`;
 export const MEDIUM_URL = `https://medium.com/${MEDIUM_USERNAME}`;
-export const EMAIL = "saiful.islam.rafi.88@gmail.com";
+export const PERSONAL_GMAIL = "saiful.islam.rafi.88@gmail.com";
 export const LOCATION = "Dhaka, Bangladesh";
 
 export { PAGES } from "./pages";

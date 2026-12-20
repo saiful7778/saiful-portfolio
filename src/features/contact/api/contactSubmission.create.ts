@@ -1,6 +1,6 @@
 import { and, eq, gte, sql } from "drizzle-orm";
 
-import { EMAIL } from "#/constant";
+import { PERSONAL_GMAIL } from "#/constant";
 import type { DatabaseType } from "#/db/clients/drizzle-client";
 import { ContactSubmissionTable, ContactSubmitterTable } from "#/db/schemas";
 import type { InsertContactSubmission } from "#/db/schemas";
@@ -296,7 +296,7 @@ export async function createContactSubmission({
     // Owner alert first: even if the visitor's confirmation fails, the message
     // still reaches the inbox that answers it.
     await mail.sendContactAlertMail({
-      to: EMAIL,
+      to: PERSONAL_GMAIL,
       replyTo: input.email,
       name: input.name,
       email: input.email,
