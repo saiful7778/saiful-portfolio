@@ -5,9 +5,11 @@ import { GithubIcon } from "#/assets/icons/github-icon";
 import { LinkedinIcon } from "#/assets/icons/linkedin-icon";
 import { XIcon } from "#/assets/icons/x-icon";
 import { TextAnimate } from "#/components/ui/text-animate";
-import { GITHUB_URL, LINKEDIN_URL, PAGES, X_URL } from "#/constant";
+import { DEV_TO_URL, GITHUB_URL, LINKEDIN_URL, PAGES, X_URL } from "#/constant";
 import { currentLocale } from "#/lib/i18n";
 import { formatDateTz } from "#/utils/formatDate";
+
+import { TechLogo } from "../ui/tech-logo";
 
 const social = [
   { label: "GitHub", href: GITHUB_URL, Icon: GithubIcon },
@@ -52,6 +54,17 @@ export function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href={DEV_TO_URL}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Dev.to"
+                className="flex size-10 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              >
+                <TechLogo slug="devdotto" />
+              </a>
+            </li>
           </ul>
         </div>
 
