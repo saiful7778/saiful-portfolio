@@ -11,7 +11,7 @@ export const reliableBackgroundProcessing: CaseStudy = {
   technologies: [
     { name: "Node.js", slug: "nodedotjs" },
     { name: "Redis", slug: "redis" },
-    "BullMQ",
+    { name: "BullMQ", slug: "redbull" },
     { name: "TypeScript", slug: "typescript" },
   ],
   relatedProjects: [],

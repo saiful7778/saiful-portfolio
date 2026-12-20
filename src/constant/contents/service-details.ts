@@ -628,7 +628,7 @@ export const SERVICE_DETAILS = (): Array<ServiceDetail> => [
           },
           {
             title: msg.service_3_technology_group_7_title(),
-            techs: ["BullMQ"],
+            techs: [{ name: "BullMQ", slug: "redbull" }],
           },
           {
             title: msg.service_3_technology_group_8_title(),
