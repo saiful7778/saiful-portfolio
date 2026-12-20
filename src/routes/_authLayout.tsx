@@ -1,11 +1,5 @@
-import {
-  createFileRoute,
-  Link,
-  Outlet,
-  redirect,
-} from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
-import { FieldDescription } from "#/components/ui/field";
 import { DEFAULT_AUTH_PATH } from "#/constant";
 import { privatePageMetadata } from "#/lib/build-metadata";
 
@@ -26,16 +20,6 @@ function AuthLayout() {
         <div>
           <Outlet />
         </div>
-        <FieldDescription className="px-6 text-center">
-          By clicking continue, you agree to our{" "}
-          <Link className="link" to=".">
-            Terms of Service
-          </Link>{" "}
-          and{" "}
-          <Link className="link" to=".">
-            Privacy Policy
-          </Link>
-        </FieldDescription>
       </div>
     </div>
   );
