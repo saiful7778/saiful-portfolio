@@ -43,12 +43,14 @@ export default defineConfig((ctx) => {
             VITE_SYSTEM_MAIL: bindings.text(
               "notification@mail.saifulislamrafi.com"
             ),
+            VITE_TURNSTILE_SITE_KEY: bindings.text("0x4AAAAAAG4MjIDkeJazmfMx"),
             RESEND_API_KEY: bindings.secret(),
             RESEND_BASE_URL: bindings.secret(),
             RESEND_INBOUND_WEBHOOK_SECRET: bindings.secret(),
             RESEND_OUTBOUND_WEBHOOK_SECRET: bindings.secret(),
             RESEND_EVENT_WEBHOOK_SECRET: bindings.secret(),
             BETTER_AUTH_SECRET: bindings.secret(),
+            TURNSTILE_SECRET_KEY: bindings.secret(),
             DB: bindings.d1({
               name: "saiful-portfolio-db",
               id: "b54c1fd4-6f7f-494b-a9e2-42c62a6d1367",
@@ -99,12 +101,14 @@ export default defineConfig((ctx) => {
             VITE_SYSTEM_MAIL: bindings.text(
               "notification@mail.saifulislamrafi.com"
             ),
+            VITE_TURNSTILE_SITE_KEY: bindings.text("0x4AAAAAAG4MjIDkeJazmfMx"),
             RESEND_API_KEY: bindings.secret(),
             RESEND_BASE_URL: bindings.secret(),
             RESEND_INBOUND_WEBHOOK_SECRET: bindings.secret(),
             RESEND_OUTBOUND_WEBHOOK_SECRET: bindings.secret(),
             RESEND_EVENT_WEBHOOK_SECRET: bindings.secret(),
             BETTER_AUTH_SECRET: bindings.secret(),
+            TURNSTILE_SECRET_KEY: bindings.secret(),
             DB: bindings.d1({
               name: "saiful-portfolio-db",
               id: "00000000-0000-4000-8000-000000000000",

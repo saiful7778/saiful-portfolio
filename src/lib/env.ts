@@ -28,6 +28,7 @@ export const env = createEnv({
     RESEND_OUTBOUND_WEBHOOK_SECRET: z.string().trim().optional(),
     RESEND_EVENT_WEBHOOK_SECRET: z.string().trim().optional(),
     BETTER_AUTH_SECRET: z.string(),
+    TURNSTILE_SECRET_KEY: z.string().trim(),
   },
   clientPrefix: "VITE_",
   client: {
@@ -35,6 +36,7 @@ export const env = createEnv({
     VITE_SITE_URL: z.url(),
     VITE_SUPPORT_MAIL: z.email(),
     VITE_SYSTEM_MAIL: z.email(),
+    VITE_TURNSTILE_SITE_KEY: z.string().trim(),
   },
   runtimeEnv:
     typeof window === "undefined"

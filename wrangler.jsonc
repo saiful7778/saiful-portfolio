@@ -46,6 +46,7 @@
     "LOG_LEVEL": "info",
     "VITE_SUPPORT_MAIL": "support@mail.saifulislamrafi.com",
     "VITE_SYSTEM_MAIL": "notification@mail.saifulislamrafi.com",
+    "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAG4MjIDkeJazmfMx",
   },
   "secrets": {
     "required": [
@@ -55,6 +56,7 @@
       "RESEND_OUTBOUND_WEBHOOK_SECRET",
       "RESEND_EVENT_WEBHOOK_SECRET",
       "BETTER_AUTH_SECRET",
+      "TURNSTILE_SECRET_KEY",
     ],
   },
   "env": {
@@ -102,6 +104,7 @@
         "LOG_LEVEL": "warn",
         "VITE_SUPPORT_MAIL": "support@mail.saifulislamrafi.com",
         "VITE_SYSTEM_MAIL": "notification@mail.saifulislamrafi.com",
+        "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAG4MjIDkeJazmfMx",
       },
       "secrets": {
         "required": [
@@ -111,6 +114,7 @@
           "RESEND_OUTBOUND_WEBHOOK_SECRET",
           "RESEND_EVENT_WEBHOOK_SECRET",
           "BETTER_AUTH_SECRET",
+          "TURNSTILE_SECRET_KEY",
         ],
       },
     },
