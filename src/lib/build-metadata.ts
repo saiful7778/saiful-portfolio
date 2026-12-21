@@ -5,7 +5,7 @@ import * as discovered from "virtual:metadata";
 import { THEME_COLOR_DARK, THEME_COLOR_LIGHT, X_URL } from "#/constant";
 
 import { env } from "./env";
-import { currentLocale, localeMeta } from "./i18n";
+import { currentLocale, localeMeta, withoutTrailingSlash } from "./i18n";
 import type { AppLocale } from "./i18n";
 import { profilePageJsonLD } from "./json-ld";
 import { createMetadata } from "./metadata";
@@ -17,9 +17,10 @@ export const { globalMetadata, pageMetadata, createPageMetadata } =
     locale: {
       locales,
       baseLocale,
-      currentLocale: currentLocale(),
+      currentLocale,
       ogLocale: (l) => localeMeta[l as AppLocale].ogLocale,
-      pathFor: (p, l) => localizeHref(p, { locale: l as AppLocale }),
+      pathFor: (p, l) =>
+        withoutTrailingSlash(localizeHref(p, { locale: l as AppLocale })),
     },
     defaults: () => ({
       metadataBase: env.VITE_SITE_URL,

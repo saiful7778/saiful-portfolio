@@ -235,3 +235,5 @@ apps/**/public/sw*
 apps/**/public/swe-worker*
 
 **/__pycache__/
+
+temp/

@@ -1,4 +1,6 @@
-import { locales, localizeUrl } from "#paraglide/runtime.js";
+import { baseLocale, locales, localizeUrl } from "#paraglide/runtime.js";
+
+import { withoutTrailingSlash } from "./i18n";
 
 type ChangeFrequency =
   "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
@@ -31,9 +33,9 @@ function toIsoDate(value: string | Date): string {
 export function makeSitemap(urls: Array<SitemapUrlType>): string {
   const entries = urls.flatMap((url) =>
     locales.map((locale) => {
-      const parts = [
-        `<loc>${escapeXml(localizeUrl(url.path, { locale }).href)}</loc>`,
-      ];
+      const localized = localizeUrl(url.path, { locale });
+      localized.pathname = withoutTrailingSlash(localized.pathname);
+      const parts = [`<loc>${escapeXml(localized.href)}</loc>`];
       if (url.lastModified) {
         parts.push(`<lastmod>${toIsoDate(url.lastModified)}</lastmod>`);
       }
@@ -43,6 +45,18 @@ export function makeSitemap(urls: Array<SitemapUrlType>): string {
       if (url.priority !== undefined) {
         parts.push(`<priority>${url.priority.toFixed(1)}</priority>`);
       }
+      for (const altLocale of locales) {
+        const alt = localizeUrl(url.path, { locale: altLocale });
+        alt.pathname = withoutTrailingSlash(alt.pathname);
+        parts.push(
+          `<xhtml:link rel="alternate" hreflang="${escapeXml(altLocale)}" href="${escapeXml(alt.href)}" />`
+        );
+      }
+      const xDefault = localizeUrl(url.path, { locale: baseLocale });
+      xDefault.pathname = withoutTrailingSlash(xDefault.pathname);
+      parts.push(
+        `<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(xDefault.href)}" />`
+      );
 
       return `<url>${parts.join("")}</url>`;
     })

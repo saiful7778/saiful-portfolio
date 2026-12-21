@@ -22,7 +22,12 @@ import type {
   ServiceSection,
 } from "#/constant/contents/service-details";
 import { pageMetadata } from "#/lib/build-metadata";
-import { breadcrumbJsonLD, faqJsonLD, webPageJsonLD } from "#/lib/json-ld";
+import {
+  breadcrumbJsonLD,
+  faqJsonLD,
+  serviceJsonLD,
+  webPageJsonLD,
+} from "#/lib/json-ld";
 import { formatNumber } from "#/utils/formatNumber";
 
 export const Route = createFileRoute("/_publicLayout/services/$serviceSlug")({
@@ -40,6 +45,14 @@ export const Route = createFileRoute("/_publicLayout/services/$serviceSlug")({
     return pageMetadata({
       title: { absolute: service?.meta.title ?? msg.nav_services() },
       description,
+      keywords: service
+        ? [
+            service.name,
+            service.eyebrow,
+            "Saiful Islam Rafi",
+            "web development service",
+          ]
+        : undefined,
       alternates: { canonical: match.pathname },
       jsonLd: [
         webPageJsonLD({
@@ -52,7 +65,17 @@ export const Route = createFileRoute("/_publicLayout/services/$serviceSlug")({
           pathname: "/services",
           name: msg.nav_services(),
         }),
-        ...(service ? [faqJsonLD(service.faqs)] : []),
+        ...(service
+          ? [
+              serviceJsonLD({
+                pathname: match.pathname,
+                name: service.name,
+                description,
+                serviceType: service.name,
+              }),
+              faqJsonLD(service.faqs),
+            ]
+          : []),
       ],
     });
   },

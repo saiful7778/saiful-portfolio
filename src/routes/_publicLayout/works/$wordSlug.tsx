@@ -17,7 +17,11 @@ import { getCaseStudiesByProject } from "#/constant/contents/case-studies";
 import { PROJECTS } from "#/constant/contents/projects";
 import { useDrawProgress } from "#/hooks/useDrawProgress";
 import { pageMetadata } from "#/lib/build-metadata";
-import { breadcrumbJsonLD, webPageJsonLD } from "#/lib/json-ld";
+import {
+  breadcrumbJsonLD,
+  creativeWorkJsonLD,
+  webPageJsonLD,
+} from "#/lib/json-ld";
 import { formatNumber } from "#/utils/formatNumber";
 
 export const Route = createFileRoute("/_publicLayout/works/$wordSlug")({
@@ -37,20 +41,43 @@ export const Route = createFileRoute("/_publicLayout/works/$wordSlug")({
   },
   head: ({ match, loaderData }) => {
     const title = loaderData?.project.title ?? msg.nav_work();
+    const description = loaderData?.project.summary ?? msg.nav_work_summary();
+    const project = loaderData?.project;
     return pageMetadata({
       title,
-      description: loaderData?.project.summary,
+      description,
+      keywords: project
+        ? [
+            project.title,
+            project.kindLabel,
+            ...project.stack.map((t) => (typeof t === "string" ? t : t.name)),
+            "Saiful Islam Rafi",
+            "portfolio project",
+          ]
+        : undefined,
       alternates: { canonical: match.pathname },
       jsonLd: [
         webPageJsonLD({
           pathname: match.pathname,
           name: title,
-          description: loaderData?.project.summary ?? msg.nav_work_summary(),
+          description,
         }),
         breadcrumbJsonLD(match.pathname, title, {
           pathname: "/works",
           name: msg.nav_work(),
         }),
+        ...(project
+          ? [
+              creativeWorkJsonLD({
+                pathname: match.pathname,
+                name: project.title,
+                description: project.summary,
+                keywords: project.stack.map((t) =>
+                  typeof t === "string" ? t : t.name
+                ),
+              }),
+            ]
+          : []),
       ],
     });
   },

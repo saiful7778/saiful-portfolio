@@ -270,20 +270,22 @@ export function Navbar() {
                 allLabel={msg.nav_work_all()}
                 active={isActive(pathname, "/works")}
               >
-                {PROJECTS.map((p) => (
-                  <DropdownMenuItem
-                    key={p.slug}
-                    className="py-2"
-                    render={
-                      <Link
-                        to="/works/$wordSlug"
-                        params={{ wordSlug: p.slug }}
-                      />
-                    }
-                  >
-                    {p.title}
-                  </DropdownMenuItem>
-                ))}
+                {PROJECTS.filter((p) => p.featured)
+                  .slice(0, 3)
+                  .map((p) => (
+                    <DropdownMenuItem
+                      key={p.slug}
+                      className="py-2"
+                      render={
+                        <Link
+                          to="/works/$wordSlug"
+                          params={{ wordSlug: p.slug }}
+                        />
+                      }
+                    >
+                      {p.title}
+                    </DropdownMenuItem>
+                  ))}
               </MobileSub>
               <MobileSub
                 to="/case-studies"
@@ -292,7 +294,7 @@ export function Navbar() {
                 allLabel={msg.nav_case_studies_all()}
                 active={isActive(pathname, "/case-studies")}
               >
-                {CASE_STUDIES.slice(0, 6).map((c) => (
+                {CASE_STUDIES.slice(0, 3).map((c) => (
                   <DropdownMenuItem
                     key={c.slug}
                     className="py-2"
@@ -353,7 +355,7 @@ export function Navbar() {
 
         <nav
           aria-label={msg.nav_main_label()}
-          className="group/nav hidden items-center rounded-full border bg-card/50 p-1.5 shadow-sm backdrop-blur-lg md:flex"
+          className="group/nav hidden items-center rounded-full border bg-muted/70 p-1.5 shadow-sm backdrop-blur-md md:flex"
         >
           <NavigationMenu
             className="max-w-none flex-none"
@@ -471,18 +473,22 @@ export function Navbar() {
 function WorksMenu() {
   return (
     <div className="grid" dir="ltr">
-      {PROJECTS.map((p) => (
-        <NavigationMenuLink
-          key={p.slug}
-          render={<Link to="/works/$wordSlug" params={{ wordSlug: p.slug }} />}
-        >
-          <Briefcase
-            className="shrink-0 text-muted-foreground"
-            strokeWidth={1.75}
-          />
-          <span className="line-clamp-2">{p.title}</span>
-        </NavigationMenuLink>
-      ))}
+      {PROJECTS.filter((p) => p.featured)
+        .slice(0, 3)
+        .map((p) => (
+          <NavigationMenuLink
+            key={p.slug}
+            render={
+              <Link to="/works/$wordSlug" params={{ wordSlug: p.slug }} />
+            }
+          >
+            <Briefcase
+              className="shrink-0 text-muted-foreground"
+              strokeWidth={1.75}
+            />
+            <span className="line-clamp-2">{p.title}</span>
+          </NavigationMenuLink>
+        ))}
       <Separator className="h-px my-1" />
       <NavigationMenuLink
         render={<Link to="/works" />}
@@ -498,7 +504,7 @@ function WorksMenu() {
 function CaseStudiesMenu() {
   return (
     <div className="grid" dir="ltr">
-      {CASE_STUDIES.slice(0, 6).map((c) => (
+      {CASE_STUDIES.slice(0, 3).map((c) => (
         <NavigationMenuLink
           key={c.slug}
           render={<Link to="/case-studies/$slug" params={{ slug: c.slug }} />}

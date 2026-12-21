@@ -2,11 +2,18 @@ import * as msg from "#paraglide/messages";
 import { locales, localizeHref } from "#paraglide/runtime.js";
 
 import profileImage from "#/assets/images/saiful.jpg";
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, X_URL } from "#/constant";
+import {
+  GITHUB_URL,
+  INSTAGRAM_URL,
+  LINKEDIN_URL,
+  PERSONAL_PHONE,
+  WHATSAPP_URL,
+  X_URL,
+} from "#/constant";
 import { TECH_STACKS } from "#/constant/contents/tech-stacks";
 
 import { env } from "./env";
-import { currentLocale } from "./i18n";
+import { currentLocale, withoutTrailingSlash } from "./i18n";
 
 const SCHEMA = "https://schema.org";
 const siteUrl = env.VITE_SITE_URL;
@@ -16,7 +23,10 @@ const websiteId = `${siteUrl}/#website`;
 
 /** Absolute, locale-aware URL for a site path. */
 const absolute = (pathname: string) =>
-  new URL(localizeHref(pathname, { locale: currentLocale() }), siteUrl).href;
+  new URL(
+    withoutTrailingSlash(localizeHref(pathname, { locale: currentLocale() })),
+    siteUrl
+  ).href;
 
 export function profilePageJsonLD() {
   return {
@@ -38,8 +48,9 @@ export function profilePageJsonLD() {
             )
           ),
         ],
-        sameAs: [LINKEDIN_URL, GITHUB_URL, X_URL],
-        email: EMAIL,
+        sameAs: [LINKEDIN_URL, GITHUB_URL, X_URL, INSTAGRAM_URL, WHATSAPP_URL],
+        email: env.VITE_SUPPORT_MAIL,
+        telephone: PERSONAL_PHONE,
       },
       {
         "@type": "WebSite",
@@ -112,6 +123,90 @@ export function faqJsonLD(items: Array<{ q: string; a: string }>) {
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
+  };
+}
+
+export function articleJsonLD({
+  pathname,
+  headline,
+  description,
+  keywords,
+  datePublished,
+  dateModified,
+}: {
+  pathname: string;
+  headline: string;
+  description: string;
+  keywords?: Array<string>;
+  datePublished?: string;
+  dateModified?: string;
+}) {
+  const url = absolute(pathname);
+  return {
+    "@context": SCHEMA,
+    "@type": "TechArticle",
+    "@id": `${url}#article`,
+    headline,
+    description,
+    url,
+    inLanguage: currentLocale(),
+    author: { "@id": personId },
+    publisher: { "@id": personId },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    isPartOf: { "@id": websiteId },
+    ...(keywords?.length ? { keywords } : {}),
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
+  };
+}
+
+export function creativeWorkJsonLD({
+  pathname,
+  name,
+  description,
+  keywords,
+}: {
+  pathname: string;
+  name: string;
+  description: string;
+  keywords?: Array<string>;
+}) {
+  const url = absolute(pathname);
+  return {
+    "@context": SCHEMA,
+    "@type": "CreativeWork",
+    "@id": `${url}#work`,
+    name,
+    description,
+    url,
+    inLanguage: currentLocale(),
+    author: { "@id": personId },
+    ...(keywords?.length ? { keywords } : {}),
+  };
+}
+
+export function serviceJsonLD({
+  pathname,
+  name,
+  description,
+  serviceType,
+}: {
+  pathname: string;
+  name: string;
+  description: string;
+  serviceType?: string;
+}) {
+  const url = absolute(pathname);
+  return {
+    "@context": SCHEMA,
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name,
+    description,
+    url,
+    provider: { "@id": personId },
+    areaServed: "Worldwide",
+    ...(serviceType ? { serviceType } : {}),
   };
 }
 

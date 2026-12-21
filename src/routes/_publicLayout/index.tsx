@@ -476,11 +476,13 @@ function Work() {
       action={<SeeMoreLink to="/works">{msg.home_work_all()}</SeeMoreLink>}
     >
       <div className="grid gap-5 lg:grid-cols-3">
-        {PROJECTS.filter((p) => p.featured).map((p, i) => (
-          <Reveal key={p.slug} delay={i * 90}>
-            <ProjectCard project={p} />
-          </Reveal>
-        ))}
+        {PROJECTS.filter((p) => p.featured)
+          .slice(0, 3)
+          .map((p, i) => (
+            <Reveal key={p.slug} delay={i * 90}>
+              <ProjectCard project={p} />
+            </Reveal>
+          ))}
       </div>
       <Reveal className="mt-6">
         <p className="max-w-2xl mx-auto text-center text-sm text-muted-foreground">
@@ -510,7 +512,7 @@ function CaseStudiesPreview() {
         </p>
       </Reveal>
       <div className="grid gap-5 lg:grid-cols-3">
-        {CASE_STUDIES.map((c, i) => (
+        {CASE_STUDIES.slice(0, 6).map((c, i) => (
           <Reveal key={c.slug} delay={i * 90} className="h-full">
             <Link
               to="/case-studies/$slug"

@@ -1,6 +1,7 @@
 import { paraglideMiddleware } from "#paraglide/server";
 import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 
+import { lowercaseUrl } from "#/lib/lowercase-url";
 import { isRateLimited } from "#/lib/rate-limit";
 import { withSecurityHeaders } from "#/lib/security-headers";
 
@@ -20,6 +21,13 @@ const serverEntry = createServerEntry({
         })
       );
     }
+
+    // Routes are lowercase; a mixed-case path is a duplicate URL, so send it to the canonical one.
+    const lowercase = lowercaseUrl(req.url);
+    if (lowercase)
+      return withSecurityHeaders(
+        new Response(null, { status: 301, headers: { Location: lowercase } })
+      );
 
     const response = await paraglideMiddleware(req, () => handler.fetch(req));
     return withSecurityHeaders(response);

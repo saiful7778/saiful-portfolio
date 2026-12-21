@@ -42,7 +42,7 @@ export const Route = createFileRoute("/robots.txt")({
                 disallow,
               },
             ],
-            sitemap: `${origin}/sitemap.xml`,
+            sitemap: `${origin}sitemap.xml`,
             comments: [
               `LLM-readable summary (English): ${localizeUrl("/llms.txt", { locale: "en" }).href}`,
               `LLM-readable summary (Arabic): ${localizeUrl("/llms.txt", { locale: "ar" }).href}`,

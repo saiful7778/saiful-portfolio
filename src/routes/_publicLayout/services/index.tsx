@@ -40,6 +40,7 @@ export const Route = createFileRoute("/_publicLayout/services/")({
   head: ({ match }) =>
     pageMetadata({
       title: msg.service_page_title(),
+      description: msg.service_page_description(),
       alternates: { canonical: match.pathname },
       jsonLd: [
         webPageJsonLD({

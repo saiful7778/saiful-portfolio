@@ -76,8 +76,11 @@ export interface LocaleConfig {
   locales: ReadonlyArray<string>;
   /** Locale served without a prefix and used for x-default. Defaults to the first. */
   baseLocale?: string;
-  /** Locale of the current request. Defaults to `baseLocale`. */
-  currentLocale?: string;
+  /**
+   * Locale of the current request. Defaults to `baseLocale`. Pass a getter when
+   * the config outlives a request (module scope), or it freezes on the first call.
+   */
+  currentLocale?: string | (() => string);
   /** Canonical path (unlocalized, e.g. "/about") -> localized path. Defaults to identity. */
   pathFor?: (path: string, locale: string) => string;
   /** Locale -> Open Graph locale (e.g. "en" -> "en_US"). Defaults to identity. */
@@ -101,7 +104,10 @@ const resolveLocale = (locale?: LocaleConfig): LocaleResolver | undefined => {
   return {
     all: locale.locales,
     base,
-    current: locale.currentLocale ?? base,
+    current:
+      typeof locale.currentLocale === "function"
+        ? locale.currentLocale()
+        : (locale.currentLocale ?? base),
     multi: locale.locales.length > 1,
     pathFor: locale.pathFor ?? ((path) => path),
     ogLocale: locale.ogLocale ?? ((l) => l),
@@ -147,10 +153,16 @@ export function createMetadata({
 
   function resolveTitle(t: Metadata["title"], isGlobal: boolean, tpl?: string) {
     if (!t) return undefined;
-    if (typeof t === "string") return isGlobal ? t : applyTemplate(tpl, t);
+    if (typeof t === "string") return isGlobal ? t : withTemplate(t, tpl);
     if (t.absolute) return t.absolute;
-    return t.default && !isGlobal ? applyTemplate(tpl, t.default) : t.default;
+    return t.default && !isGlobal ? withTemplate(t.default, tpl) : t.default;
   }
+
+  // Search results truncate around 60 characters, so drop the brand suffix before it eats the phrase.
+  const withTemplate = (text: string, tpl?: string) => {
+    const composed = applyTemplate(tpl, text);
+    return composed.length > 60 ? text : composed;
+  };
 
   const applyTemplate = (tpl: string | undefined, text: string) =>
     tpl ? tpl.split("%s").join(text) : text;

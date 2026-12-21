@@ -12,6 +12,7 @@ import { QueueMailService } from "../producer/mailQueue.producer";
 import type { IQueueMailService } from "../producer/mailQueue.producer";
 import {
   AccountLockedMail,
+  ContactAlertMail,
   ContactReceivedMail,
   EmailVerificationMail,
   NewDeviceLoginMail,
@@ -24,6 +25,7 @@ import {
 } from "../templates";
 import type {
   AccountLockedMailProps,
+  ContactAlertMailProps,
   ContactReceivedMailProps,
   EmailVerificationMailProps,
   NewDeviceLoginMailProps,
@@ -82,6 +84,10 @@ export interface IMailService extends IQueueMailService {
 
   sendContactReceivedMail: (
     options: MailTemplateOptions<ContactReceivedMailProps>
+  ) => Promise<QueueMailResult>;
+
+  sendContactAlertMail: (
+    options: MailTemplateOptions<ContactAlertMailProps>
   ) => Promise<QueueMailResult>;
 }
 
@@ -340,6 +346,33 @@ export class MailService extends QueueMailService implements IMailService {
         { locale: options.locale }
       ),
       <ContactReceivedMail
+        appName={this.mailConfig.appName}
+        supportMail={this.mailConfig.supportMail}
+        {...options}
+      />,
+      true,
+      options
+    );
+  }
+
+  /**
+   * Alert the site owner about a contact form submission.
+   *
+   * The owner's inbox is the `to`; callers pass the visitor's address as
+   * `replyTo` so answering from the inbox reaches them directly.
+   */
+  public async sendContactAlertMail({
+    to,
+    ...options
+  }: MailTemplateOptions<ContactAlertMailProps>): Promise<QueueMailResult> {
+    return this.sendMailTemplate(
+      `${msg.site_name()} <${this.mailConfig.systemMail}>`,
+      to,
+      msg.mail_subject_contact_alert(
+        { subject: options.subject },
+        { locale: options.locale }
+      ),
+      <ContactAlertMail
         appName={this.mailConfig.appName}
         supportMail={this.mailConfig.supportMail}
         {...options}
