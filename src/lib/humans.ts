@@ -7,6 +7,7 @@ import {
   LINKEDIN_URL,
   LOCATION,
   PERSONAL_PHONE,
+  WHATSAPP_URL,
   X_USERNAME,
 } from "#/constant";
 import { currentLocale } from "#/lib/i18n";
@@ -28,6 +29,7 @@ export function makeHumansTxt(): string {
     `Role: ${msg.site_role()}`,
     `Contact: ${env.VITE_SUPPORT_MAIL}`,
     `Phone: ${PERSONAL_PHONE}`,
+    `WhatsApp: ${WHATSAPP_URL}`,
     `X: @${X_USERNAME}`,
     `GitHub: ${GITHUB_URL}`,
     `LinkedIn: ${LINKEDIN_URL}`,

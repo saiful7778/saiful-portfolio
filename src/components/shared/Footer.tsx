@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { GithubIcon } from "#/assets/icons/github-icon";
 import { InstagramIcon } from "#/assets/icons/instagram-icon";
 import { LinkedinIcon } from "#/assets/icons/linkedin-icon";
+import { WhatsappIcon } from "#/assets/icons/whatsapp-icon";
 import { XIcon } from "#/assets/icons/x-icon";
 import { TextAnimate } from "#/components/ui/text-animate";
 import {
@@ -14,6 +15,7 @@ import {
   MEDIUM_URL,
   PAGES,
   PERSONAL_PHONE,
+  WHATSAPP_URL,
   X_URL,
 } from "#/constant";
 import { env } from "#/lib/env";
@@ -23,6 +25,7 @@ import { formatDateTz } from "#/utils/formatDate";
 const social = [
   { label: "GitHub", href: GITHUB_URL, Icon: GithubIcon },
   { label: "LinkedIn", href: LINKEDIN_URL, Icon: LinkedinIcon },
+  { label: "WhatsApp", href: WHATSAPP_URL, Icon: WhatsappIcon },
   { label: "X", href: X_URL, Icon: XIcon },
   { label: "Instagram", href: INSTAGRAM_URL, Icon: InstagramIcon },
 ] as const;

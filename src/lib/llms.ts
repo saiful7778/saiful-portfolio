@@ -6,6 +6,7 @@ import {
   INSTAGRAM_URL,
   LINKEDIN_URL,
   PAGES,
+  WHATSAPP_URL,
   X_URL,
 } from "#/constant";
 import { briefsMd } from "#/constant/contents/brief";
@@ -36,6 +37,7 @@ const CONTACT_MD = [
   `- [GitHub](${GITHUB_URL})`,
   `- [X](${X_URL})`,
   `- [Instagram](${INSTAGRAM_URL})`,
+  `- [WhatsApp](${WHATSAPP_URL})`,
 ].join("\n");
 
 export function llmsTxt(locale: AppLocale) {

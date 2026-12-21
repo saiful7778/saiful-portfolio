@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { GithubIcon } from "#/assets/icons/github-icon";
 import { InstagramIcon } from "#/assets/icons/instagram-icon";
 import { LinkedinIcon } from "#/assets/icons/linkedin-icon";
+import { WhatsappIcon } from "#/assets/icons/whatsapp-icon";
 import { XIcon } from "#/assets/icons/x-icon";
 import { Reveal } from "#/components/motion/reveal";
 import { PageHero } from "#/components/sections/page-hero";
@@ -14,6 +15,7 @@ import {
   INSTAGRAM_URL,
   LINKEDIN_URL,
   PERSONAL_PHONE,
+  WHATSAPP_URL,
   X_URL,
 } from "#/constant";
 import { ContactForm } from "#/features/contact/components/ContactForm";
@@ -91,6 +93,19 @@ function ContactPage() {
                   {PERSONAL_PHONE}
                 </a>
               </p>
+              <p>
+                <span className="text-muted-foreground">
+                  {msg.contact_whatsapp()}:{" "}
+                </span>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium underline-offset-4 hover:underline"
+                >
+                  {PERSONAL_PHONE}
+                </a>
+              </p>
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button
@@ -108,6 +123,22 @@ function ContactPage() {
               >
                 <LinkedinIcon />
                 {msg.contact_linkedin()}
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                nativeButton={false}
+                render={
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="WhatsApp"
+                  />
+                }
+              >
+                <WhatsappIcon />
+                {msg.contact_whatsapp()}
               </Button>
               <Button
                 variant="outline"

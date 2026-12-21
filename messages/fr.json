@@ -108,6 +108,7 @@
   "contact_subject": "Sujet",
   "contact_submit_btn": "Envoyer la requête",
   "contact_x": "X/Twitter",
+  "contact_whatsapp": "WhatsApp",
   "deploy_platform_1_body": "TanStack Start, Hono, Workers, D1, R2, KV, Objets durables, files d'attente et flux de travail.",
   "deploy_platform_1_title": "Flare nuageuse",
   "deploy_platform_2_body": "Next.js, Express.js, Supabase ou Neon PostgreSQL, Upstash Redis et QStash.",

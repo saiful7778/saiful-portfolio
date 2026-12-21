@@ -7,6 +7,7 @@ import {
   INSTAGRAM_URL,
   LINKEDIN_URL,
   PERSONAL_PHONE,
+  WHATSAPP_URL,
   X_URL,
 } from "#/constant";
 import { TECH_STACKS } from "#/constant/contents/tech-stacks";
@@ -47,7 +48,7 @@ export function profilePageJsonLD() {
             )
           ),
         ],
-        sameAs: [LINKEDIN_URL, GITHUB_URL, X_URL, INSTAGRAM_URL],
+        sameAs: [LINKEDIN_URL, GITHUB_URL, X_URL, INSTAGRAM_URL, WHATSAPP_URL],
         email: env.VITE_SUPPORT_MAIL,
         telephone: PERSONAL_PHONE,
       },
