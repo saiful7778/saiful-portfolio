@@ -1,5 +1,3 @@
-import { lazy, Suspense } from "react";
-
 import * as msg from "#paraglide/messages";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -9,10 +7,9 @@ import type { Project } from "#/constant/contents/projects";
 import { spring } from "#/lib/motion";
 
 import { Spotlight } from "./fx/spotlight";
+import { LottieGraphic } from "./lottie-graphic";
 import { Card } from "./ui/card";
 import { TechLogo } from "./ui/tech-logo";
-
-const ProjectLottie = lazy(() => import("./project-lottie"));
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
@@ -25,7 +22,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <Spotlight className="h-full rounded-2xl">
           <Card className="h-full gap-0 overflow-hidden p-0 transition-colors duration-200 group-hover:border-foreground/60">
             <div className="border-b bg-muted/40 px-5 py-4">
-              <ProjectGraphic lottieIconData={project.lottieIconData} />
+              <LottieGraphic data={project.lottieIconData} />
             </div>
             <div className="flex flex-1 flex-col p-6">
               <p className="eyebrow">{project.kindLabel}</p>
@@ -65,15 +62,5 @@ export function ProjectCard({ project }: { project: Project }) {
         </Spotlight>
       </m.div>
     </Link>
-  );
-}
-
-export function ProjectGraphic({ lottieIconData }: { lottieIconData: object }) {
-  return (
-    <div className="relative w-full h-24 max-h-24">
-      <Suspense fallback={null}>
-        <ProjectLottie data={lottieIconData} />
-      </Suspense>
-    </div>
   );
 }
