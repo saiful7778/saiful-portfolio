@@ -1,6 +1,5 @@
 import { browserImageProcessing } from "./browser-image-processing";
 import { browserPdfGeneration } from "./browser-pdf-generation";
-import { clientSideProcessingArchitecture } from "./client-side-processing-architecture";
 import { queuedEmailDelivery } from "./queued-email-delivery";
 import { redisPubsubNotifications } from "./redis-pubsub-notifications";
 import { redisWebsocketScaling } from "./redis-websocket-scaling";
@@ -19,7 +18,6 @@ export const CASE_STUDIES = [
   browserPdfGeneration,
   selfHostedObservability,
   reliableBackgroundProcessing,
-  clientSideProcessingArchitecture,
   turnstileBotProtection,
 ];
 
