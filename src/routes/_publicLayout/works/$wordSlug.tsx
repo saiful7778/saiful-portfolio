@@ -8,8 +8,8 @@ import { ChipCloud } from "#/components/fx/chip-cloud";
 import { DotGrid } from "#/components/fx/dot-grid";
 import { ScrollLine } from "#/components/fx/draw";
 import { ArchitectureDiagram } from "#/components/graphics/architecture-diagram";
+import { LottieGraphic } from "#/components/lottie-graphic";
 import { Reveal, RiseGroup, RiseItem } from "#/components/motion/reveal";
-import { ProjectGraphic } from "#/components/ProjectCard";
 import { Card, CardContent } from "#/components/ui/card";
 import { Separator } from "#/components/ui/separator";
 import { TechBadge } from "#/components/ui/tech-badge";
@@ -131,7 +131,7 @@ function RouteComponent() {
                 </div>
               </div>
             ) : (
-              <ProjectGraphic lottieIconData={project.lottieIconData} />
+              <LottieGraphic data={project.lottieIconData} />
             )}
           </div>
         </Reveal>
