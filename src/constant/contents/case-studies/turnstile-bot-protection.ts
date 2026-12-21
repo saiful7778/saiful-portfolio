@@ -1,7 +1,10 @@
+import shieldCheckAnim from "#/assets/lottie/shield-check.json";
+
 import type { CaseStudy } from "./types";
 
 export const turnstileBotProtection: CaseStudy = {
   slug: "turnstile-bot-protection",
+  lottieIconData: shieldCheckAnim,
   title: "Layered Bot Protection on a Public Contact Form",
   summary:
     "Protecting an SSR contact form with Cloudflare Turnstile, a honeypot, fill-time, duplicate and rate-limit checks, with verdicts decided on the server.",

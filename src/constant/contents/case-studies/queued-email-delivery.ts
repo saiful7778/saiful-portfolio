@@ -1,7 +1,10 @@
+import mailQueueAnim from "#/assets/lottie/mail-queue.json";
+
 import type { CaseStudy } from "./types";
 
 export const queuedEmailDelivery: CaseStudy = {
   slug: "queued-email-delivery",
+  lottieIconData: mailQueueAnim,
   title: "Reliable Email Delivery with Background Queues",
   summary:
     "Moving email delivery out of the HTTP request path into a background queue with retries, backoff and failure visibility.",

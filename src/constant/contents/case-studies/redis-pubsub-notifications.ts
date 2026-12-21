@@ -1,7 +1,10 @@
+import pubsubAnim from "#/assets/lottie/pubsub.json";
+
 import type { CaseStudy } from "./types";
 
 export const redisPubsubNotifications: CaseStudy = {
   slug: "redis-pubsub-notifications",
+  lottieIconData: pubsubAnim,
   title: "Decoupling Notification Delivery with Redis Pub/Sub",
   summary:
     "Using Redis Pub/Sub as a lightweight event channel so application components can trigger notifications without direct coupling.",

@@ -1,7 +1,10 @@
+import browserServerSplitAnim from "#/assets/lottie/browser-server-split.json";
+
 import type { CaseStudy } from "./types";
 
 export const clientSideProcessingArchitecture: CaseStudy = {
   slug: "client-side-processing-architecture",
+  lottieIconData: browserServerSplitAnim,
   title: "Browser-side Processing as a Server Cost Optimization Strategy",
   summary:
     "A decision framework for choosing what work belongs in the browser, what belongs on the server, and when a hybrid approach is safer.",

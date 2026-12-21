@@ -1,7 +1,10 @@
+import pdfGenerateAnim from "#/assets/lottie/pdf-generate.json";
+
 import type { CaseStudy } from "./types";
 
 export const browserPdfGeneration: CaseStudy = {
   slug: "browser-pdf-generation",
+  lottieIconData: pdfGenerateAnim,
   title: "Browser-side PDF Generation with @react-pdf/renderer",
   summary:
     "Generating PDFs in the browser with React components to avoid server-side rendering costs for document-style outputs.",

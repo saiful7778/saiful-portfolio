@@ -1,7 +1,10 @@
+import wsRedisAnim from "#/assets/lottie/ws-redis.json";
+
 import type { CaseStudy } from "./types";
 
 export const redisWebsocketScaling: CaseStudy = {
   slug: "redis-websocket-scaling",
+  lottieIconData: wsRedisAnim,
   title: "Scaling WebSocket Communication with Redis",
   summary:
     "How to broadcast real-time events across multiple Socket.IO server instances using a Redis adapter, and what trade-offs come with it.",
