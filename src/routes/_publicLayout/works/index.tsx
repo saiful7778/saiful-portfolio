@@ -1,19 +1,27 @@
 import * as msg from "#paraglide/messages";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { cn } from "cn";
+import { ArrowRight, LayoutGrid, List } from "lucide-react";
+import { z } from "zod";
 
 import { Spotlight } from "#/components/fx/spotlight";
+import { LottieGraphic } from "#/components/lottie-graphic";
 import { Reveal } from "#/components/motion/reveal";
 import { PageHero } from "#/components/sections/page-hero";
 import { Badge } from "#/components/ui/badge";
 import { Card } from "#/components/ui/card";
+import { TechBadge } from "#/components/ui/tech-badge";
 import { TechLogo } from "#/components/ui/tech-logo";
 import { PROJECT_EXPERIENCES, PROJECTS } from "#/constant/contents/projects";
 import type { Project } from "#/constant/contents/projects";
+import { useSearchFilter } from "#/hooks/use-search-filter";
 import { pageMetadata } from "#/lib/build-metadata";
 import { breadcrumbJsonLD, itemListJsonLD, webPageJsonLD } from "#/lib/json-ld";
 
 export const Route = createFileRoute("/_publicLayout/works/")({
+  validateSearch: z.object({
+    view: z.enum(["list", "card"]).optional().default("list"),
+  }),
   head: ({ match }) =>
     pageMetadata({
       title: msg.work_page_title(),
@@ -50,38 +58,40 @@ const KIND_LABEL: Record<string, () => string> = {
   experiment: () => msg.work_type_experiment(),
 };
 
+const groups: Array<{
+  id: string;
+  label: () => string;
+  items: typeof PROJECTS;
+}> = [
+  {
+    id: "client",
+    label: () => msg.work_filter_client(),
+    items: PROJECTS.filter((p) => p.kind === "client"),
+  },
+  {
+    id: "personal",
+    label: () => msg.work_filter_personal(),
+    items: PROJECTS.filter((p) => p.kind === "personal"),
+  },
+  {
+    id: "product",
+    label: () => msg.work_filter_product(),
+    items: PROJECTS.filter((p) => p.kind === "product"),
+  },
+  {
+    id: "open-source",
+    label: () => msg.work_filter_open_source(),
+    items: PROJECTS.filter((p) => p.kind === "open-source"),
+  },
+  {
+    id: "experiment",
+    label: () => msg.work_filter_experiment(),
+    items: PROJECTS.filter((p) => p.kind === "experiment"),
+  },
+].filter((g) => g.items.length > 0);
+
 function WorkPage() {
-  const groups: Array<{
-    id: string;
-    label: () => string;
-    items: typeof PROJECTS;
-  }> = [
-    {
-      id: "client",
-      label: () => msg.work_filter_client(),
-      items: PROJECTS.filter((p) => p.kind === "client"),
-    },
-    {
-      id: "personal",
-      label: () => msg.work_filter_personal(),
-      items: PROJECTS.filter((p) => p.kind === "personal"),
-    },
-    {
-      id: "product",
-      label: () => msg.work_filter_product(),
-      items: PROJECTS.filter((p) => p.kind === "product"),
-    },
-    {
-      id: "open-source",
-      label: () => msg.work_filter_open_source(),
-      items: PROJECTS.filter((p) => p.kind === "open-source"),
-    },
-    {
-      id: "experiment",
-      label: () => msg.work_filter_experiment(),
-      items: PROJECTS.filter((p) => p.kind === "experiment"),
-    },
-  ].filter((g) => g.items.length > 0);
+  const { filters, setFilters } = useSearchFilter("/_publicLayout/works/");
 
   return (
     <>
@@ -90,21 +100,54 @@ function WorkPage() {
         summary={msg.work_page_summary()}
       />
 
-      <div className="space-y-30 wrap pb-20 divide-y">
+      <div className="wrap flex justify-end pb-8">
+        <div
+          className="inline-flex items-center rounded-full border p-1"
+          role="group"
+          aria-label={msg.work_view_label()}
+        >
+          <ViewBtn
+            active={filters.view === "list"}
+            onClick={() => setFilters({ view: "list" }, { replace: true })}
+            label={msg.work_view_list()}
+          >
+            <List aria-hidden className="size-4" />
+          </ViewBtn>
+          <ViewBtn
+            active={filters.view === "card"}
+            onClick={() => setFilters({ view: "card" }, { replace: true })}
+            label={msg.work_view_card()}
+          >
+            <LayoutGrid aria-hidden className="size-4" />
+          </ViewBtn>
+        </div>
+      </div>
+
+      <div className="space-y-30 wrap pb-20">
         {groups.map((g) => (
           <section key={g.id} aria-labelledby={`work-${g.id}`}>
-            <div className="space-y-2 border-b pb-4">
+            <div className="space-y-2 border-b pb-2">
               <h2 id={`work-${g.id}`} className="eyebrow">
                 {g.label()}
               </h2>
             </div>
-            <div className="divide-y">
-              {g.items.map((p, i) => (
-                <Reveal key={p.slug} delay={i * 70}>
-                  <ProjectRow project={p} />
-                </Reveal>
-              ))}
-            </div>
+            {filters.view === "list" ? (
+              <div className="divide-y border-b">
+                {g.items.map((p, i) => (
+                  <Reveal key={p.slug} delay={i * 70}>
+                    <ProjectRow project={p} />
+                  </Reveal>
+                ))}
+              </div>
+            ) : (
+              <div className="grid gap-4 pt-4 sm:grid-cols-2 lg:grid-cols-3">
+                {g.items.map((p, i) => (
+                  <Reveal key={p.slug} delay={i * 70} className="h-full">
+                    <ProjectCard project={p} />
+                  </Reveal>
+                ))}
+              </div>
+            )}
           </section>
         ))}
         <section aria-labelledby="more">
@@ -135,6 +178,36 @@ function WorkPage() {
         </section>
       </div>
     </>
+  );
+}
+
+function ViewBtn({
+  active,
+  onClick,
+  label,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      aria-label={label}
+      title={label}
+      className={cn(
+        "inline-flex size-8 items-center justify-center rounded-full transition-colors",
+        active
+          ? "bg-foreground text-background"
+          : "text-muted-foreground hover:text-foreground"
+      )}
+    >
+      {children}
+    </button>
   );
 }
 
@@ -191,5 +264,49 @@ function ProjectRow({ project }: { project: Project }) {
         </span>
       </div>
     </Link>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const label = (KIND_LABEL[project.kind] ?? (() => project.kindLabel))();
+  return (
+    <Spotlight className="h-full rounded-xl">
+      <Link
+        to="/works/$wordSlug"
+        params={{ wordSlug: project.slug }}
+        className="group flex h-full flex-col rounded-xl border bg-card p-5 outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="eyebrow">{label}</p>
+          <Badge variant="outline">{project.status}</Badge>
+        </div>
+        <div className="shrink-0 my-10">
+          <LottieGraphic
+            data={project.lottieIconData}
+            containerClassName="max-h-30 h-30"
+          />
+        </div>
+        <h3 className="text-lg font-semibold tracking-tight text-balance">
+          {project.title}
+        </h3>
+        <p className="text-sm mb-2 text-muted-foreground text-pretty">
+          {project.summary}
+        </p>
+        <p dir="ltr" className="flex mt-auto flex-wrap items-center gap-2">
+          {project.stack.slice(0, 4).map((it) => {
+            const name = typeof it === "string" ? it : it.name;
+            const slug = typeof it === "string" ? null : it.slug;
+            return <TechBadge key={name} name={name} slug={slug} />;
+          })}
+        </p>
+        <div className="flex items-center mt-4 gap-1.5 text-sm font-medium text-brand">
+          {msg.work_view_project()}
+          <ArrowRight
+            aria-hidden
+            className="size-3.5 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+          />
+        </div>
+      </Link>
+    </Spotlight>
   );
 }

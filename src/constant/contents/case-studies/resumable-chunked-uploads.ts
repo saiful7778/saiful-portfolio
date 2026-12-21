@@ -1,7 +1,10 @@
+import uploadChunksAnim from "#/assets/lottie/upload-chunks.json";
+
 import type { CaseStudy } from "./types";
 
 export const resumableChunkedUploads: CaseStudy = {
   slug: "resumable-chunked-uploads",
+  lottieIconData: uploadChunksAnim,
   title: "Resumable Chunked Uploads for Large Video Files",
   summary:
     "Designing a chunked upload flow so large video files can survive network interruptions, be validated, and assembled safely on the server.",

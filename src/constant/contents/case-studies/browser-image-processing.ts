@@ -1,7 +1,10 @@
+import imageProcessAnim from "#/assets/lottie/image-process.json";
+
 import type { CaseStudy } from "./types";
 
 export const browserImageProcessing: CaseStudy = {
   slug: "browser-image-processing",
+  lottieIconData: imageProcessAnim,
   title: "Moving Image Processing to the Browser",
   summary:
     "Reducing unnecessary server work by resizing and compressing images in the browser before upload, while keeping server-side validation.",

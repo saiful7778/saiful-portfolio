@@ -3,10 +3,19 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { DotGrid } from "#/components/fx/dot-grid";
+import { LottieGraphic } from "#/components/lottie-graphic";
 import { Reveal, RiseGroup, RiseItem } from "#/components/motion/reveal";
 import { Badge } from "#/components/ui/badge";
 import { Card, CardContent } from "#/components/ui/card";
 import { Separator } from "#/components/ui/separator";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "#/components/ui/table";
 import { TechBadge } from "#/components/ui/tech-badge";
 import { CASE_STUDIES } from "#/constant/contents/case-studies";
 import type { CaseStudySection } from "#/constant/contents/case-studies/types";
@@ -123,6 +132,17 @@ function CaseStudyPage() {
           </RiseItem>
         </RiseGroup>
       </header>
+
+      <div className="wrap pb-12">
+        <Reveal>
+          <div className="rounded-3xl border bg-muted/40 p-6 sm:p-10">
+            <LottieGraphic
+              data={item.lottieIconData}
+              containerClassName="h-48 max-h-none sm:h-72"
+            />
+          </div>
+        </Reveal>
+      </div>
 
       <div className="wrap grid gap-12 pb-20 lg:grid-cols-[17rem_1fr] lg:gap-16">
         <aside className="lg:sticky lg:top-24 lg:self-start">
@@ -718,32 +738,29 @@ function SectionBlock({ section }: { section: CaseStudySection }) {
               {section.intro}
             </p>
           )}
-          <div className="overflow-x-auto rounded-xl border">
-            <table className="w-full min-w-140 text-sm">
-              <thead className="bg-muted/50">
-                <tr>
+          <div className="overflow-hidden rounded-md border">
+            <Table>
+              <TableHeader className="bg-muted/50">
+                <TableRow>
                   {section.columns.map((c) => (
-                    <th key={c} className="px-4 py-3 text-start font-medium">
+                    <TableHead key={c} className="px-4 py-3 text-start">
                       {c}
-                    </th>
+                    </TableHead>
                   ))}
-                </tr>
-              </thead>
-              <tbody>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {section.rows.map((row) => (
-                  <tr key={row.join("|")} className="border-t">
+                  <TableRow key={row.join("|")}>
                     {row.map((cell) => (
-                      <td
-                        key={cell}
-                        className="px-4 py-3 align-top text-muted-foreground"
-                      >
+                      <TableCell key={cell} className="px-4 py-3 align-top">
                         {cell}
-                      </td>
+                      </TableCell>
                     ))}
-                  </tr>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         </Reveal>
       );

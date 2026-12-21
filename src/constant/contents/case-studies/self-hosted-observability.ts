@@ -1,7 +1,10 @@
+import observabilityAnim from "#/assets/lottie/observability.json";
+
 import type { CaseStudy } from "./types";
 
 export const selfHostedObservability: CaseStudy = {
   slug: "self-hosted-observability",
+  lottieIconData: observabilityAnim,
   title: "Self-hosted Observability with Caddy, Grafana, Prometheus and Loki",
   summary:
     "A practical observability baseline for a self-hosted VPS stack: reverse proxy logs, metrics, log aggregation and dashboards.",

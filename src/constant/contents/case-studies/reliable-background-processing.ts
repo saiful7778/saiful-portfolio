@@ -1,7 +1,10 @@
+import jobQueueAnim from "#/assets/lottie/job-queue.json";
+
 import type { CaseStudy } from "./types";
 
 export const reliableBackgroundProcessing: CaseStudy = {
   slug: "reliable-background-processing",
+  lottieIconData: jobQueueAnim,
   title: "Designing Reliable Background Job Processing",
   summary:
     "A system-design view of background jobs: retries, idempotency, dead-letter handling and observability for asynchronous work.",

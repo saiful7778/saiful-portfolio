@@ -171,7 +171,7 @@ export const PROJECTS: Array<Project> = [
     title: "A NestJS-style framework on Express",
     summary:
       "A backend framework I built to understand how dependency injection, decorators, DTO validation and API documentation fit together.",
-    status: "Used in the dashboard project; built mainly for learning",
+    status: "Used in the dashboard project",
     role: "Author",
     engagement: "Self-directed",
     featured: true,

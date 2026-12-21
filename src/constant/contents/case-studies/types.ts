@@ -42,6 +42,7 @@ export type CaseStudySection =
 
 export type CaseStudy = {
   slug: string;
+  lottieIconData: object;
   title: string;
   summary: string;
   category: string;
