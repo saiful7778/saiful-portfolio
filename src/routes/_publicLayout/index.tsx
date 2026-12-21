@@ -29,6 +29,7 @@ import { Magnetic } from "#/components/fx/magnetic";
 import { Spotlight } from "#/components/fx/spotlight";
 import { ArchitectureDiagram } from "#/components/graphics/architecture-diagram";
 import { OrbitScene } from "#/components/graphics/orbit-scene";
+import { LottieGraphic } from "#/components/lottie-graphic";
 import { Reveal } from "#/components/motion/reveal";
 import ParticleRays from "#/components/ParticleRays";
 import { PetBotLoader } from "#/components/pet-bot/loader";
@@ -526,6 +527,7 @@ function CaseStudiesPreview() {
               >
                 <Spotlight className="h-full rounded-2xl">
                   <Card className="h-full gap-0 p-6 transition-colors duration-200 group-hover:border-foreground/60">
+                    <LottieGraphic data={c.lottieIconData} />
                     <p className="eyebrow">{c.category}</p>
                     <h3 className="mt-3 text-lg font-semibold tracking-tight text-balance">
                       {c.title}
