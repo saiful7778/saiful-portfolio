@@ -135,7 +135,7 @@ await sub.subscribe("notifications", async (raw) => {
   ],
   outcome: [
     "The producer no longer calls notification delivery directly. Notification logic can evolve behind a clear event boundary.",
-    "The trade-off is explicit: this pattern is suitable for lightweight triggers, not for guaranteed delivery.",
+    "This pattern suits lightweight triggers; it does not guarantee delivery.",
   ],
   limitations: [
     "No delivery guarantee for offline subscribers.",

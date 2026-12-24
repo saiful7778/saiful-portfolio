@@ -100,7 +100,7 @@ export const PROJECTS: Array<Project> = [
         title: "A separate authentication backend connected with gRPC",
         body: "Authentication runs as its own Express.js application in the monorepo, and the main backend talks to it over gRPC. I did this on purpose to learn service-to-service communication and microservice-style boundaries.",
         tradeoff:
-          "The requirements did not strictly need this split. A modular monolith would also have worked, with fewer moving parts to deploy and debug. This was a learning experiment, not evidence of running a large microservices system.",
+          "The requirements did not strictly need this split. A modular monolith would also have worked, with fewer moving parts to deploy and debug; I made the split to learn service-to-service communication.",
       },
       {
         title: "Caddy in front of everything",
@@ -112,14 +112,13 @@ export const PROJECTS: Array<Project> = [
     delivery: [
       "Each application is containerised. Backends run on Node Alpine images, and PostgreSQL runs in Docker. Docker Compose runs the services on the VPS.",
       "GitHub Actions builds Docker images when code is merged into the main branch, pushes them to GitHub Container Registry (GHCR), connects to the VPS and runs the latest images.",
-      "The system is deployed to a VPS.",
     ],
     reflection: [
       "The project did not start with a separate staging environment. I would add one earlier next time, and I have since explored Cloudflare environment configuration (staging in wrangler.jsonc) as one way to do it.",
       "I would question the authentication split sooner and start from a modular monolith unless a concrete requirement called for a separate service.",
     ],
     notPublished:
-      "The client name, screenshots, usage numbers and business outcomes are not published here. Client names and metrics can be discussed in an interview where appropriate.",
+      "The client name, screenshots, usage numbers and business outcomes are not published here. I can discuss client names and metrics in an interview.",
     relatedCaseStudies: [
       "self-hosted-observability",
       "reliable-background-processing",
@@ -155,10 +154,10 @@ export const PROJECTS: Array<Project> = [
     ],
     outcome: [
       "Delivered a working dashboard used by the client for managing company data.",
-      "The project established an end-to-end delivery workflow: requirements, schema, implementation, deployment and iteration.",
+      "The project gave me a repeatable delivery workflow: requirements, schema, implementation, deployment and iteration.",
     ],
     futureImprovements: [
-      "Add a staging environment earlier in the delivery lifecycle.",
+      "Add a staging environment earlier in the project.",
       "Evaluate whether the auth split should remain separate or be folded into a modular monolith for simpler operations.",
       "Add stronger automated test coverage around critical workflows.",
     ],

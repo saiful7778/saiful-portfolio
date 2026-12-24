@@ -30,7 +30,7 @@ export const redisWebsocketScaling: CaseStudy = {
   },
   context: [
     "Real-time features like chat, presence and live notifications rely on long-lived WebSocket connections. In a typical Node.js setup, Socket.IO manages those connections in memory on a single process.",
-    "This works well for one instance. The problem appears when the application needs more than one instance for availability or load, which is a normal next step for a growing application.",
+    "This works well for one instance. Problems start when the application needs more than one instance for availability or load.",
   ],
   problem: [
     "Each Socket.IO server only knows about the sockets connected to it. If user A is connected to instance 1 and user B to instance 2, an event emitted on instance 1 never reaches user B.",
@@ -141,7 +141,7 @@ io.to(roomId).emit("message:new", payload);`,
   ],
   outcome: [
     "The design removes the single-instance broadcast limit by propagating events through Redis.",
-    "The result is an architecture that can scale horizontally for real-time delivery, with explicit operational dependencies: sticky sessions, Redis availability, and a database for durable history.",
+    "The design scales horizontally for real-time delivery and depends on sticky sessions, Redis availability, and a database for durable history.",
   ],
   limitations: [
     "Redis Pub/Sub is at-most-once; offline subscribers miss events.",
@@ -156,7 +156,7 @@ io.to(roomId).emit("message:new", payload);`,
     "Load-test with realistic connection counts before claiming capacity.",
   ],
   takeaways: [
-    "Real-time scaling is a propagation problem, not just a deployment problem.",
+    "Scaling real-time features takes more than adding instances: events have to reach every instance.",
     "Keep transport, propagation and persistence as separate responsibilities.",
     "Document the failure modes of Pub/Sub before relying on it for important events.",
   ],

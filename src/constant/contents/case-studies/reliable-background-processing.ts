@@ -25,8 +25,7 @@ export const reliableBackgroundProcessing: CaseStudy = {
       "Design jobs around explicit lifecycle states, retry policy, idempotency and observable failure handling.",
     decision:
       "Prefer at-least-once execution with idempotent handlers over fragile exactly-once promises.",
-    outcome:
-      "A practical framework for making async work predictable. The article is a design exploration, not a claim of a single deployed queue platform.",
+    outcome: "A practical framework for making async work predictable.",
   },
   context: [
     "Many product features depend on asynchronous work: emails, file processing, notifications, report generation, webhooks. These tasks outlive the HTTP request that triggered them.",
@@ -113,13 +112,13 @@ export const reliableBackgroundProcessing: CaseStudy = {
     "Kill worker mid-job and confirm recovery behavior.",
   ],
   outcome: [
-    "The result is a set of design rules for background processing that can be applied to emails, media jobs or webhooks.",
-    "It is intentionally presented as a system-design exploration, not as a claim that every rule was deployed in one production system.",
+    "The design rules apply to emails, media jobs and webhooks.",
+    "This is a system-design exploration, not a claim that every rule was deployed in one production system.",
   ],
   limitations: [
     "Idempotency can be hard for external side effects.",
     "Queues add infrastructure and monitoring cost.",
-    "Ordering and concurrency require explicit choices.",
+    "Ordering and concurrency need deliberate choices.",
   ],
   futureImprovements: [
     "Add queue metrics and alerts.",
