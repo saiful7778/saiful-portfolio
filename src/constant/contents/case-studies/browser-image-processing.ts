@@ -135,6 +135,6 @@ export const browserImageProcessing: CaseStudy = {
   takeaways: [
     "Move cheap, non-authoritative work closer to the user.",
     "Never make browser-side processing a trust boundary.",
-    "Design for failure and fallback, not only the happy path.",
+    "Design for failure and fallback as well as the happy path.",
   ],
 };

@@ -25,13 +25,13 @@ export const selfHostedObservability: CaseStudy = {
     solution:
       "Use Caddy as the edge proxy, Prometheus for metrics scraping, Loki for logs, and Grafana for dashboards.",
     decision:
-      "Start with a small, understandable observability baseline on the same VPS stack; only describe components that are actually configured.",
+      "Start with a small observability baseline on the same VPS stack, covering only what is actually configured.",
     outcome:
       "Better visibility into requests, errors and runtime behavior. It adds resource and maintenance overhead on a small server.",
   },
   context: [
     "When deploying applications on a VPS, you own both the application and the operating environment. Failures can come from the app, proxy, container runtime, disk, memory or external dependencies.",
-    "Without observability, debugging becomes guesswork through ad-hoc SSH sessions.",
+    "Without observability, debugging means ad-hoc SSH sessions and guesswork.",
   ],
   problem: [
     "Logs are scattered across containers and services.",
@@ -110,12 +110,12 @@ export const selfHostedObservability: CaseStudy = {
   ],
   outcome: [
     "The deployment has a basic way to inspect logs and metrics instead of relying on ad-hoc server access.",
-    "The stack is intentionally small and can grow as needs become clear.",
+    "The stack is small and can grow as needs become clear.",
   ],
   limitations: [
     "Resource overhead on small VPS instances.",
     "Dashboards/alerts are only useful if maintained.",
-    "No claim of full production-grade SRE observability.",
+    "Alerts, tracing and retention policies are not configured yet.",
   ],
   futureImprovements: [
     "Add alert rules for error spikes, disk and memory pressure.",
@@ -123,7 +123,7 @@ export const selfHostedObservability: CaseStudy = {
     "Add tracing when request paths cross multiple services.",
   ],
   takeaways: [
-    "Observability is part of deployment, not an afterthought.",
+    "Build observability into deployment from the start.",
     "Start with a small baseline you understand.",
     "Protect observability endpoints like any admin surface.",
   ],

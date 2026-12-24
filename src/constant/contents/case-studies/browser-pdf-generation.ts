@@ -140,7 +140,7 @@ function ReportDoc({ data }: { data: Report }) {
     "Add document versioning/templates for regulated outputs.",
   ],
   takeaways: [
-    "Choose PDF generation location based on authority and workload, not habit.",
+    "Choose where PDFs are generated based on authority and workload.",
     "Browser-side rendering is good for on-demand user documents.",
     "Validate layout and memory with realistic document sizes.",
   ],

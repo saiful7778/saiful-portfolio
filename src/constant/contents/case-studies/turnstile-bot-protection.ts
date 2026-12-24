@@ -38,7 +38,7 @@ export const turnstileBotProtection: CaseStudy = {
   ],
   problem: [
     "An unprotected public form can be scripted for spam, phishing links or mail-bombing a third party by submitting with their address.",
-    "Client-side checks alone are decoration: the same endpoint accepts raw HTTP calls.",
+    "Client-side checks stop nothing: the same endpoint accepts raw HTTP calls.",
     "A hard reject on every suspicious signal tells the sender exactly what was detected and invites tuning.",
     "Aggressive captchas hurt real visitors, especially on shared networks and older devices.",
     "Tokens are single-use, so a retry after a validation error or network failure cannot reuse the previous one.",
@@ -142,7 +142,7 @@ export function isTrustedTurnstileResult(result, expectedAction, hostnames) {
           title: "Record bots instead of rejecting them",
           chosen:
             "Store the submission with `isBot: true` and a `botReason`, skip mail and skip the rate limit.",
-          why: "A silent accept teaches the sender nothing about which signal fired, and a rejection would just move the tuning loop to the attacker while losing review data.",
+          why: "A silent accept gives the sender no signal about which check fired. A rejection would tell them what to tune and throw away the review data.",
           alternatives:
             "Return 4xx to every flagged submission; drop flagged rows entirely.",
           advantages: [
@@ -212,7 +212,7 @@ export function isTrustedTurnstileResult(result, expectedAction, hostnames) {
   takeaways: [
     "A captcha is a signal, not the trust boundary: the decision and the evidence belong on the server.",
     "Evaluating cheap signals first keeps the expiry-prone token call off the path for obvious bots.",
-    "Designing bot handling around silence beats designing it around rejection when the goal is to stop spam, not to prosecute it.",
+    "When the goal is to stop spam, handling bots silently works better than rejecting them.",
   ],
   relatedCaseStudies: ["queued-email-delivery"],
 };

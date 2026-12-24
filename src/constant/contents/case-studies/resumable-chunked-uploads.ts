@@ -128,7 +128,7 @@ POST /uploads/:uploadId/complete -> 202 Accepted`,
     "Complete a valid upload and confirm assembled file size matches expected.",
   ],
   outcome: [
-    "The design makes large uploads resilient to interruption and gives the server clear control over validation and assembly.",
+    "The design makes large uploads resilient to interruption and keeps validation and assembly under server control.",
     "It also clarifies that upload, transcoding and streaming are separate problems.",
   ],
   limitations: [
@@ -144,7 +144,7 @@ POST /uploads/:uploadId/complete -> 202 Accepted`,
     "Add upload progress and expiration UI.",
   ],
   takeaways: [
-    "Large file upload is a state machine, not a single request.",
+    "Treat large file uploads as a state machine rather than a single request.",
     "Validation and ownership checks matter as much as the happy path.",
     "Separate upload, processing and delivery responsibilities.",
   ],

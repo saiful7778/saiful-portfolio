@@ -22,7 +22,7 @@ export const queuedEmailDelivery: CaseStudy = {
     problem:
       "Sending email synchronously inside an HTTP request makes user-facing actions slow and fragile when the mail provider is slow or unavailable.",
     solution:
-      "Enqueue an email job and let a worker send it asynchronously with retries and explicit failure handling.",
+      "Enqueue an email job and let a worker send it asynchronously with retries and visible failure handling.",
     decision:
       "Use a background queue with idempotent job design and exponential backoff; treat delivery as at-least-once and design for duplicates.",
     outcome:
