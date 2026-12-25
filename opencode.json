@@ -4,5 +4,12 @@
     "superpowers@git+https://github.com/obra/superpowers.git",
     "@dietrichgebert/ponytail"
   ],
-  "lsp": true
+  "lsp": true,
+  "mcp": {
+    "shadcn": {
+      "type": "local",
+      "command": ["npx", "shadcn@latest", "mcp"],
+      "enabled": true
+    }
+  }
 }

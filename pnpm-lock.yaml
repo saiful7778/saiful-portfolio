@@ -143,9 +143,6 @@ importers:
       resend:
         specifier: ^6.49.0
         version: 6.49.0(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
-      shadcn:
-        specifier: ^4.24.1
-        version: 4.24.1(supports-color@10.2.2)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -306,6 +303,9 @@ importers:
       prettier-plugin-tailwindcss:
         specifier: ^0.8.1
         version: 0.8.1(@trivago/prettier-plugin-sort-imports@7.0.0(prettier@3.10.3))(prettier@3.10.3)
+      shadcn:
+        specifier: ^4.24.1
+        version: 4.24.1(supports-color@10.2.2)
       storybook:
         specifier: ^11.0.5
         version: 11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
@@ -7894,7 +7894,7 @@ snapshots:
       '@babel/code-frame': 7.29.20
       '@babel/generator': 7.29.21
       '@babel/helper-globals': 7.29.17
-      '@babel/parser': 7.29.2
+      '@babel/parser': 7.29.21
       '@babel/template': 7.29.17
       '@babel/types': 7.29.20
       debug: 4.4.3(supports-color@10.2.2)
