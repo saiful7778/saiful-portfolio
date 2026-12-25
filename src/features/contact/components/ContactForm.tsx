@@ -1,20 +1,15 @@
 import { useEffect, useState } from "react";
 
+import * as msg from "#paraglide/messages";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import type z from "zod";
 
 import { InputField } from "#/components/form-fields/InputField";
+import { TextareaField } from "#/components/form-fields/TextareaField";
 import { TurnstileWidget } from "#/components/shared/TurnstileWidget";
 import { ButtonSpinner } from "#/components/ui/button-spinner";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "#/components/ui/field";
-import { Textarea } from "#/components/ui/textarea";
+import { FieldGroup } from "#/components/ui/field";
 import { useContactSubmissionCreate } from "#/features/contact/api/contactSubmission.api.hook";
 import {
   CONTACT_TURNSTILE_ACTION,
@@ -88,11 +83,10 @@ export function ContactForm() {
         className="rounded-lg border border-border bg-muted/40 p-6 text-center"
       >
         <h2 className="font-heading text-lg font-medium">
-          Thanks for reaching out
+          {msg.contact_success_title()}
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Your message is with our team. We have sent a confirmation to your
-          inbox, and someone will reply from our support address.
+          {msg.contact_success_description()}
         </p>
       </div>
     );
@@ -105,8 +99,8 @@ export function ContactForm() {
           <InputField
             control={form.control}
             name="name"
-            label="Your name"
-            placeholder="Jane Smith"
+            label={msg.contact_name()}
+            placeholder={msg.contact_name_placeholder()}
             autoComplete="name"
             disabled={isPending}
             requiredField
@@ -114,9 +108,9 @@ export function ContactForm() {
           <InputField
             control={form.control}
             name="email"
-            label="Email"
+            label={msg.contact_email()}
             type="email"
-            placeholder="jane@example.com"
+            placeholder={msg.contact_email_placeholder()}
             autoComplete="email"
             disabled={isPending}
             requiredField
@@ -126,35 +120,21 @@ export function ContactForm() {
         <InputField
           control={form.control}
           name="subject"
-          label="Subject"
-          placeholder="How can we help?"
+          label={msg.contact_subject()}
+          placeholder={msg.contact_subject_placeholder()}
           disabled={isPending}
           requiredField
         />
 
-        <Controller
+        <TextareaField
           control={form.control}
           name="message"
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="contact-message">
-                Message
-                <span className="text-destructive">*</span>
-              </FieldLabel>
-              <Textarea
-                {...field}
-                id="contact-message"
-                rows={6}
-                placeholder="Tell us what you need help with."
-                disabled={isPending}
-                aria-invalid={fieldState.invalid}
-              />
-              <FieldDescription>
-                At least 10 characters. The more detail, the faster we can help.
-              </FieldDescription>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
+          label={msg.contact_message()}
+          description={msg.contact_message_description()}
+          rows={6}
+          placeholder={msg.contact_message_placeholder()}
+          disabled={isPending}
+          requiredField
         />
 
         {/*
@@ -162,7 +142,7 @@ export function ContactForm() {
           never focusable, so an empty value is the expected human case.
         */}
         <div aria-hidden className="hidden">
-          <label htmlFor="contact-website">Website</label>
+          <label htmlFor="contact-website">{msg.contact_website()}</label>
           <input
             id="contact-website"
             type="text"
@@ -185,7 +165,7 @@ export function ContactForm() {
           isLoading={isPending}
           disabled={turnstile.enabled && !turnstile.token}
         >
-          Send message
+          {msg.contact_submit_btn()}
         </ButtonSpinner>
       </FieldGroup>
     </form>
