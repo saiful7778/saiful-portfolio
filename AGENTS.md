@@ -24,7 +24,7 @@ Verify with `pnpm typecheck && pnpm lint && pnpm check` before claiming work is 
 ## Testing
 
 - Unit tests live next to the code as `src/**/*.test.ts`; they run in the `jsdom` Vitest project (config in `vitest.config.ts`).
-- `test/setup.ts` loads `@testing-library/jest-dom`; `test/cloudflare-workers.ts` stands in for `cloudflare:workers` in tests.
+- `test/setup.ts` loads `@testing-library/jest-dom`; `test/**/*.test.ts` runs in the Workers runtime via `@cloudflare/vitest-plugin` (`cloudflare.config.ts`).
 - The `storybook` Vitest project adds a browser smoke test from `src/components/ui/button.stories.tsx`.
 - `pnpm test` needs Playwright browsers: `pnpm exec playwright install chromium`.
 - Focused run: `pnpm exec vitest run <path>`.

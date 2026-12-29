@@ -1,28 +1,27 @@
 import path from "node:path";
 
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 const dirname = import.meta.dirname;
 
-// More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [viteReact()],
   resolve: {
     tsconfigPaths: true,
-    alias: {
-      "cloudflare:workers": path.resolve(dirname, "test/cloudflare-workers.ts"),
-    },
   },
   test: {
     passWithNoTests: true,
     env: {
+      ENVIRONMENT: "test",
+      VITE_ENVIRONMENT: "test",
       SKIP_ENV_VALIDATION: "true",
     },
     coverage: {
-      provider: "v8",
+      provider: "istanbul",
       reporter: ["text", "html", "lcov"],
       include: ["src/**/*.{ts,tsx}"],
       exclude: [
@@ -34,20 +33,34 @@ export default defineConfig({
     projects: [
       {
         extends: true,
+        plugins: [viteReact()],
         test: {
+          name: "dom",
           environment: "jsdom",
           setupFiles: ["./test/setup.ts"],
           include: ["src/**/*.{test,spec}.{ts,tsx}"],
+          exclude: [
+            ...configDefaults.exclude,
+            "src/**/*.worker.{test,spec}.ts",
+          ],
         },
       },
       {
         extends: true,
         plugins: [
-          // The plugin will run tests for the stories defined in your Storybook config
-          // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-          storybookTest({
-            configDir: path.join(dirname, ".storybook"),
-          }),
+          cloudflareTest({ config: true }),
+          tanstackStart(),
+          viteReact(),
+        ],
+        test: {
+          name: "worker",
+          include: ["src/**/*.worker.{test,spec}.ts"],
+        },
+      },
+      {
+        extends: true,
+        plugins: [
+          storybookTest({ configDir: path.join(dirname, ".storybook") }),
         ],
         test: {
           name: "storybook",
@@ -55,11 +68,7 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: playwright({}),
-            instances: [
-              {
-                browser: "chromium",
-              },
-            ],
+            instances: [{ browser: "chromium" }],
           },
         },
       },
