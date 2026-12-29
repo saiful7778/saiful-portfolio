@@ -7,8 +7,10 @@ import { reliableBackgroundProcessing } from "./reliable-background-processing";
 import { resumableChunkedUploads } from "./resumable-chunked-uploads";
 import { selfHostedObservability } from "./self-hosted-observability";
 import { turnstileBotProtection } from "./turnstile-bot-protection";
+import { typeSafeRpcWithOrpc } from "./type-safe-rpc-with-orpc";
 
 export const CASE_STUDIES = [
+  typeSafeRpcWithOrpc,
   redisWebsocketScaling,
   redisPubsubNotifications,
   queuedEmailDelivery,
