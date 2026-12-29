@@ -1,5 +1,7 @@
 import z from "zod";
 
+import type { LogLevel } from "#/logger/logger";
+
 export function stringToArray(
   inputString: string,
   splitString: "," | ":" = ","
@@ -42,3 +44,19 @@ export const passwordField = ({
         .string({ error: `${fieldName} is required` })
         .min(6, `${fieldName} must be at least 6 characters long`)
         .max(20, `${fieldName} must not exceed 20 characters`);
+
+export const ENVIRONMENT_SCHEMA = z.enum([
+  "development",
+  "production",
+  "staging",
+  "test",
+] as const);
+
+export const LOG_LEVEL_SCHEMA = z.enum([
+  "fatal",
+  "error",
+  "warn",
+  "info",
+  "debug",
+  "trace",
+] as Array<LogLevel>);

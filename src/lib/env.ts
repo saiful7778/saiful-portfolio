@@ -1,27 +1,16 @@
 import { createEnv } from "@t3-oss/env-core";
 import { z } from "zod";
 
-import type { LogLevel } from "./logger";
-
-export const EnvSchema = z.enum([
-  "development",
-  "production",
-  "staging",
-  "test",
-] as const);
+import {
+  ENVIRONMENT_SCHEMA,
+  LOG_LEVEL_SCHEMA,
+} from "./zod-schemas/baseZodSchema";
 
 export const env = createEnv({
   skipValidation: process.env.SKIP_ENV_VALIDATION === "true",
   server: {
-    ENVIRONMENT: EnvSchema.default("development"),
-    LOG_LEVEL: z.enum([
-      "fatal",
-      "error",
-      "warn",
-      "info",
-      "debug",
-      "trace",
-    ] as Array<LogLevel>),
+    ENVIRONMENT: ENVIRONMENT_SCHEMA.default("development"),
+    LOG_LEVEL: LOG_LEVEL_SCHEMA,
     RESEND_API_KEY: z.string(),
     RESEND_BASE_URL: z.url(),
     RESEND_INBOUND_WEBHOOK_SECRET: z.string().trim().optional(),
@@ -32,7 +21,7 @@ export const env = createEnv({
   },
   clientPrefix: "VITE_",
   client: {
-    VITE_ENVIRONMENT: EnvSchema.default("development"),
+    VITE_ENVIRONMENT: ENVIRONMENT_SCHEMA.default("development"),
     VITE_SITE_URL: z.url(),
     VITE_SUPPORT_MAIL: z.email(),
     VITE_SYSTEM_MAIL: z.email(),
