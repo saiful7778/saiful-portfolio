@@ -33,7 +33,6 @@ import { LottieGraphic } from "#/components/lottie-graphic";
 import { Reveal } from "#/components/motion/reveal";
 import ParticleRays from "#/components/ParticleRays";
 import { PetBotLoader } from "#/components/pet-bot/loader";
-import { ProjectCard } from "#/components/ProjectCard";
 import { Section } from "#/components/Section";
 import { Button } from "#/components/ui/button";
 import { Card, CardContent } from "#/components/ui/card";
@@ -47,19 +46,36 @@ import { Separator } from "#/components/ui/separator";
 import { TechBadge } from "#/components/ui/tech-badge";
 import { TechLogo } from "#/components/ui/tech-logo";
 import { WordRotate } from "#/components/ui/text-animate";
-import { CASE_STUDIES } from "#/constant/contents/case-studies";
 import { FACTS } from "#/constant/contents/fact";
 import { PATHS } from "#/constant/contents/path";
 import { PRINCIPLES } from "#/constant/contents/principles";
-import { PROJECTS } from "#/constant/contents/projects";
 import { SERVICES } from "#/constant/contents/services";
 import { WORK_PROCESSES } from "#/constant/contents/work";
+import { ProjectCard } from "#/features/project/components/ProjectCard";
 import { pageMetadata } from "#/lib/build-metadata";
 import { isRtl } from "#/lib/i18n";
 import { webPageJsonLD } from "#/lib/json-ld";
 import { softSpring } from "#/lib/motion";
+import { orpcTQClient } from "#/oRPC/orpc";
 
 export const Route = createFileRoute("/_publicLayout/")({
+  loader: async ({ context: { queryClient } }) => {
+    const [caseStudies, projects] = await Promise.all([
+      queryClient.query(
+        orpcTQClient.caseStudy.list.queryOptions({
+          input: { limit: 6, filter: { featured: true } },
+          select: ({ data }) => data.data,
+        })
+      ),
+      queryClient.query(
+        orpcTQClient.project.list.queryOptions({
+          input: { limit: 3, filter: { featured: true } },
+          select: ({ data }) => data.data,
+        })
+      ),
+    ]);
+    return { caseStudies, projects };
+  },
   head: ({ match }) =>
     pageMetadata({
       title: {
@@ -469,6 +485,7 @@ function Paths() {
 }
 
 function Work() {
+  const { projects } = Route.useLoaderData();
   return (
     <Section
       id="work"
@@ -477,13 +494,11 @@ function Work() {
       action={<SeeMoreLink to="/works">{msg.home_work_all()}</SeeMoreLink>}
     >
       <div className="grid gap-5 lg:grid-cols-3">
-        {PROJECTS.filter((p) => p.featured)
-          .slice(0, 3)
-          .map((p, i) => (
-            <Reveal key={p.slug} delay={i * 90}>
-              <ProjectCard project={p} />
-            </Reveal>
-          ))}
+        {projects.map((p, i) => (
+          <Reveal key={p.slug} delay={i * 90}>
+            <ProjectCard project={p} />
+          </Reveal>
+        ))}
       </div>
       <Reveal className="mt-6">
         <p className="max-w-2xl mx-auto text-center text-sm text-muted-foreground">
@@ -495,6 +510,7 @@ function Work() {
 }
 
 function CaseStudiesPreview() {
+  const { caseStudies } = Route.useLoaderData();
   return (
     <Section
       id="case-studies"
@@ -513,7 +529,7 @@ function CaseStudiesPreview() {
         </p>
       </Reveal>
       <div className="grid gap-5 lg:grid-cols-3">
-        {CASE_STUDIES.slice(0, 6).map((c, i) => (
+        {caseStudies.map((c, i) => (
           <Reveal key={c.slug} delay={i * 90} className="h-full">
             <Link
               to="/case-studies/$slug"

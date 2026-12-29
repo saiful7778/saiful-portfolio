@@ -13,8 +13,6 @@ import { Reveal, RiseGroup, RiseItem } from "#/components/motion/reveal";
 import { Card, CardContent } from "#/components/ui/card";
 import { Separator } from "#/components/ui/separator";
 import { TechBadge } from "#/components/ui/tech-badge";
-import { getCaseStudiesByProject } from "#/constant/contents/case-studies";
-import { PROJECTS } from "#/constant/contents/projects";
 import { useDrawProgress } from "#/hooks/useDrawProgress";
 import { pageMetadata } from "#/lib/build-metadata";
 import {
@@ -22,35 +20,42 @@ import {
   creativeWorkJsonLD,
   webPageJsonLD,
 } from "#/lib/json-ld";
+import { orpcTQClient } from "#/oRPC/orpc";
 import { formatNumber } from "#/utils/formatNumber";
 
 export const Route = createFileRoute("/_publicLayout/works/$wordSlug")({
-  loader: ({ params }) => {
-    const totalProjectLength = PROJECTS.length;
-    const projectIdx = PROJECTS.findIndex((p) => p.slug === params.wordSlug);
-    if (projectIdx < 0) throw notFound();
-
-    const project = PROJECTS[projectIdx];
-    if (!project) throw notFound();
-
-    const prevProject =
-      PROJECTS[(projectIdx - 1 + totalProjectLength) % totalProjectLength];
-    const nextProject = PROJECTS[(projectIdx + 1) % totalProjectLength];
-
-    return { project, prevProject, nextProject };
+  loader: async ({ context: { queryClient }, params }) => {
+    try {
+      return await queryClient.query(
+        orpcTQClient.project.details.queryOptions({
+          input: { slug: params.wordSlug },
+          select: ({ data }) => data,
+        })
+      );
+    } catch (error) {
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        error.code === "NOT_FOUND"
+      )
+        throw notFound();
+      throw error;
+    }
   },
   head: ({ match, loaderData }) => {
-    const title = loaderData?.project.title ?? msg.nav_work();
-    const description = loaderData?.project.summary ?? msg.nav_work_summary();
-    const project = loaderData?.project;
+    const title = loaderData?.title ?? msg.nav_work();
+    const description = loaderData?.summary ?? msg.nav_work_summary();
     return pageMetadata({
       title,
       description,
-      keywords: project
+      keywords: loaderData
         ? [
-            project.title,
-            project.kindLabel,
-            ...project.stack.map((t) => (typeof t === "string" ? t : t.name)),
+            title,
+            loaderData.kindLabel,
+            ...loaderData.stack.map((t) =>
+              typeof t === "string" ? t : t.name
+            ),
             "Saiful Islam Rafi",
             "portfolio project",
           ]
@@ -66,13 +71,13 @@ export const Route = createFileRoute("/_publicLayout/works/$wordSlug")({
           pathname: "/works",
           name: msg.nav_work(),
         }),
-        ...(project
+        ...(loaderData
           ? [
               creativeWorkJsonLD({
                 pathname: match.pathname,
-                name: project.title,
-                description: project.summary,
-                keywords: project.stack.map((t) =>
+                name: title,
+                description,
+                keywords: loaderData.stack.map((t) =>
                   typeof t === "string" ? t : t.name
                 ),
               }),
@@ -85,7 +90,8 @@ export const Route = createFileRoute("/_publicLayout/works/$wordSlug")({
 });
 
 function RouteComponent() {
-  const { project, prevProject, nextProject } = Route.useLoaderData();
+  const project = Route.useLoaderData();
+  const { prev: prevProject, next: nextProject, relatedCases } = project;
   const listRef = useRef<HTMLOListElement>(null);
   const progress = useDrawProgress(listRef);
 
@@ -356,7 +362,7 @@ function RouteComponent() {
             </Reveal>
           )}
 
-          <RelatedCaseStudies projectSlug={project.slug} />
+          <RelatedCaseStudies cases={relatedCases} />
 
           {project.outcome && project.outcome.length > 0 && (
             <Reveal>
@@ -400,50 +406,54 @@ function RouteComponent() {
 
       <nav aria-label={msg.case_more_label()} className="border-t">
         <div className="wrap grid gap-px sm:grid-cols-2">
-          {prevProject && (
-            <Link
-              to="/works/$wordSlug"
-              params={{ wordSlug: prevProject.slug }}
-              className="group py-8 pe-4"
-            >
-              <p className="eyebrow inline-flex items-center gap-1.5">
-                <ArrowLeft
-                  size={13}
-                  className="transition-transform group-hover:-translate-x-1 rtl:-scale-x-100 rtl:group-hover:translate-x-1"
-                />
-                {msg.case_prev()}
-              </p>
-              <p className="mt-2 text-lg font-semibold tracking-tight transition-colors group-hover:text-brand">
-                {prevProject.title}
-              </p>
-            </Link>
-          )}
-          {nextProject && (
-            <Link
-              to="/works/$wordSlug"
-              params={{ wordSlug: nextProject.slug }}
-              className="group py-8 sm:ps-4 sm:text-end"
-            >
-              <p className="eyebrow inline-flex items-center gap-1.5">
-                {msg.case_next()}
-                <ArrowRight
-                  aria-hidden
-                  className="size-3 transition-transform duration-200 rtl:-scale-x-100 shrink-0 text-muted-foreground0"
-                />
-              </p>
-              <p className="mt-2 text-lg font-semibold tracking-tight transition-colors group-hover:text-brand">
-                {nextProject.title}
-              </p>
-            </Link>
-          )}
+          <Link
+            to="/works/$wordSlug"
+            params={{ wordSlug: prevProject.slug }}
+            className="group py-8 pe-4"
+          >
+            <p className="eyebrow inline-flex items-center gap-1.5">
+              <ArrowLeft
+                size={13}
+                className="transition-transform group-hover:-translate-x-1 rtl:-scale-x-100 rtl:group-hover:translate-x-1"
+              />
+              {msg.case_prev()}
+            </p>
+            <p className="mt-2 text-lg font-semibold tracking-tight transition-colors group-hover:text-brand">
+              {prevProject.title}
+            </p>
+          </Link>
+          <Link
+            to="/works/$wordSlug"
+            params={{ wordSlug: nextProject.slug }}
+            className="group py-8 sm:ps-4 sm:text-end"
+          >
+            <p className="eyebrow inline-flex items-center gap-1.5">
+              {msg.case_next()}
+              <ArrowRight
+                aria-hidden
+                className="size-3 transition-transform duration-200 rtl:-scale-x-100 shrink-0 text-muted-foreground0"
+              />
+            </p>
+            <p className="mt-2 text-lg font-semibold tracking-tight transition-colors group-hover:text-brand">
+              {nextProject.title}
+            </p>
+          </Link>
         </div>
       </nav>
     </article>
   );
 }
 
-function RelatedCaseStudies({ projectSlug }: { projectSlug: string }) {
-  const cases = getCaseStudiesByProject(projectSlug);
+function RelatedCaseStudies({
+  cases,
+}: {
+  cases: Array<{
+    slug: string;
+    title: string;
+    summary: string;
+    category: string;
+  }>;
+}) {
   return (
     <Reveal>
       <h2 className="mb-4 text-2xl font-semibold tracking-tight">

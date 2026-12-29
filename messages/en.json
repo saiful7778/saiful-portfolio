@@ -1018,5 +1018,13 @@
   "api_contact_submission_reply_failed": "Could not send the reply. Please try again.",
   "api_contact_submission_status_updated": "Contact submission status updated successfully.",
   "api_contact_submission_not_found": "Contact submission not found.",
+  "api_case_study_list": "Case studies loaded successfully.",
+  "api_case_study_category_list": "Case study categories loaded successfully.",
+  "api_project_list": "Projects loaded successfully.",
+  "api_project_experiences": "Project experiences loaded successfully.",
+  "api_project_details": "Project loaded successfully.",
+  "api_project_not_found": "Project not found.",
+  "api_case_study_details": "Case study loaded successfully.",
+  "api_case_study_not_found": "Case study not found.",
   "case_study_author": "Author"
 }

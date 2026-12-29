@@ -10,21 +10,41 @@ import { Reveal } from "#/components/motion/reveal";
 import { PageHero } from "#/components/sections/page-hero";
 import { Badge } from "#/components/ui/badge";
 import { TechBadge } from "#/components/ui/tech-badge";
-import {
-  CASE_STUDIES,
-  CASE_STUDY_CATEGORIES,
-} from "#/constant/contents/case-studies";
-import type { CaseStudy } from "#/constant/contents/case-studies/types";
+import type { CaseStudyItemType } from "#/features/case-study/caseStudy.schema";
 import { useSearchFilter } from "#/hooks/use-search-filter";
 import { pageMetadata } from "#/lib/build-metadata";
 import { breadcrumbJsonLD, itemListJsonLD, webPageJsonLD } from "#/lib/json-ld";
+import { orpcTQClient } from "#/oRPC/orpc";
 
 export const Route = createFileRoute("/_publicLayout/case-studies/")({
   validateSearch: z.object({
     category: z.string().optional().default("all"),
     view: z.enum(["list", "card"]).optional().default("card"),
   }),
-  head: ({ match }) => {
+  loaderDeps: ({ search }) => ({ category: search.category }),
+  loader: async ({ context: { queryClient }, deps }) => {
+    const [list, categories] = await Promise.all([
+      queryClient.query(
+        orpcTQClient.caseStudy.list.queryOptions({
+          input: {
+            limit: 100,
+            filter:
+              deps.category === "all"
+                ? undefined
+                : { categoryId: [deps.category] },
+          },
+          select: ({ data }) => data,
+        })
+      ),
+      queryClient.query(
+        orpcTQClient.caseStudy.categories.queryOptions({
+          select: ({ data }) => data,
+        })
+      ),
+    ]);
+    return { ...list, categories };
+  },
+  head: ({ match, loaderData }) => {
     return pageMetadata({
       title: msg.case_studies_page_title(),
       description: msg.case_studies_page_description(),
@@ -41,7 +61,7 @@ export const Route = createFileRoute("/_publicLayout/case-studies/")({
           pathname: match.pathname,
           name: msg.case_studies_page_heading(),
           type: "TechArticle",
-          items: CASE_STUDIES.map((c) => ({
+          items: (loaderData?.data ?? []).map((c) => ({
             name: c.title,
             description: c.summary,
             pathname: `/case-studies/${c.slug}`,
@@ -57,13 +77,7 @@ function CaseStudiesPage() {
   const { filters, setFilters } = useSearchFilter(
     "/_publicLayout/case-studies/"
   );
-  const cats = CASE_STUDY_CATEGORIES.filter((c) =>
-    CASE_STUDIES.some((x) => x.categoryId === c.value)
-  );
-  const items =
-    filters.category === "all"
-      ? CASE_STUDIES
-      : CASE_STUDIES.filter((c) => c.categoryId === filters.category);
+  const { data, categories } = Route.useLoaderData();
 
   return (
     <>
@@ -84,7 +98,7 @@ function CaseStudiesPage() {
           >
             {msg.case_studies_filter_all()}
           </FilterBtn>
-          {cats.map((c) => (
+          {categories.map((c) => (
             <FilterBtn
               key={c.value}
               active={filters.category === c.value}
@@ -119,7 +133,7 @@ function CaseStudiesPage() {
 
         {filters.view === "list" ? (
           <div className="divide-y border-t" dir="ltr">
-            {items.map((c, i) => (
+            {data.map((c, i) => (
               <Reveal key={c.slug} delay={i * 40}>
                 <CaseStudyRow item={c} />
               </Reveal>
@@ -127,7 +141,7 @@ function CaseStudiesPage() {
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" dir="ltr">
-            {items.map((c, i) => (
+            {data.map((c, i) => (
               <Reveal key={c.slug} delay={i * 40} className="h-full">
                 <CaseStudyCard item={c} />
               </Reveal>
@@ -195,7 +209,7 @@ function ViewBtn({
   );
 }
 
-function CaseStudyRow({ item }: { item: CaseStudy }) {
+function CaseStudyRow({ item }: { item: CaseStudyItemType }) {
   return (
     <Link
       to="/case-studies/$slug"
@@ -234,7 +248,7 @@ function CaseStudyRow({ item }: { item: CaseStudy }) {
   );
 }
 
-function CaseStudyCard({ item }: { item: CaseStudy }) {
+function CaseStudyCard({ item }: { item: CaseStudyItemType }) {
   return (
     <Spotlight className="h-full rounded-xl">
       <Link

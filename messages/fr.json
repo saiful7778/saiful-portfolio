@@ -1018,5 +1018,13 @@
   "api_contact_submission_reply_failed": "Impossible d'envoyer la réponse. Veuillez réessayer.",
   "api_contact_submission_status_updated": "Statut du message de contact mis à jour avec succès.",
   "api_contact_submission_not_found": "Message de contact introuvable.",
+  "api_case_study_list": "Études de cas chargées avec succès.",
+  "api_case_study_category_list": "Catégories d'études de cas chargées avec succès.",
+  "api_project_list": "Projets chargés avec succès.",
+  "api_project_experiences": "Expériences de projet chargées avec succès.",
+  "api_project_details": "Projet chargé avec succès.",
+  "api_project_not_found": "Projet introuvable.",
+  "api_case_study_details": "Étude de cas chargée avec succès.",
+  "api_case_study_not_found": "Étude de cas introuvable.",
   "case_study_author": "Auteur"
 }

@@ -1,8 +1,8 @@
 import pdfGenerateAnim from "#/assets/lottie/pdf-generate.json";
 
-import type { CaseStudy } from "./types";
+import type { CaseStudyDetailsType } from "../caseStudy.schema";
 
-export const browserPdfGeneration: CaseStudy = {
+export const browserPdfGeneration: CaseStudyDetailsType = {
   slug: "browser-pdf-generation",
   lottieIconData: pdfGenerateAnim,
   title: "Browser-side PDF Generation with @react-pdf/renderer",
@@ -11,6 +11,7 @@ export const browserPdfGeneration: CaseStudy = {
   category: "Performance Optimization",
   categoryId: "performance-optimization",
   caseStudyType: "Engineering exploration",
+  featured: false,
   technologies: [
     { name: "React", slug: "react" },
     { name: "TypeScript", slug: "typescript" },

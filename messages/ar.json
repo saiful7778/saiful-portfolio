@@ -1018,5 +1018,13 @@
   "api_contact_submission_reply_failed": "تعذر إرسال الرد. يرجى المحاولة مرة أخرى.",
   "api_contact_submission_status_updated": "تم تحديث حالة رسالة التواصل بنجاح.",
   "api_contact_submission_not_found": "لم يتم العثور على رسالة التواصل.",
+  "api_case_study_list": "تم تحميل دراسات الحالة بنجاح.",
+  "api_case_study_category_list": "تم تحميل فئات دراسات الحالة بنجاح.",
+  "api_project_list": "تم تحميل المشاريع بنجاح.",
+  "api_project_experiences": "تم تحميل تجارب المشاريع بنجاح.",
+  "api_project_details": "تم تحميل المشروع بنجاح.",
+  "api_project_not_found": "لم يتم العثور على المشروع.",
+  "api_case_study_details": "تم تحميل دراسة الحالة بنجاح.",
+  "api_case_study_not_found": "لم يتم العثور على دراسة الحالة.",
   "case_study_author": "الكاتب"
 }

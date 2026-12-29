@@ -1,26 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PAGES } from "#/constant";
-import { CASE_STUDIES } from "#/constant/contents/case-studies";
-import { PROJECTS } from "#/constant/contents/projects";
 import { SERVICE_DETAILS } from "#/constant/contents/service-details";
 import { makeSitemap } from "#/lib/sitemap";
 import type { SitemapUrlType } from "#/lib/sitemap";
+import { orpcClient } from "#/oRPC/orpc";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: () => {
+      GET: async () => {
+        const [
+          {
+            data: { data: caseStudies },
+          },
+          {
+            data: { data: projects },
+          },
+        ] = await Promise.all([
+          orpcClient.caseStudy.list({ limit: 100 }),
+          orpcClient.project.list({ limit: 100 }),
+        ]);
+
         const SITE_PAGES: Array<SitemapUrlType> = [
           ...PAGES(),
-          ...PROJECTS.map((p) => ({
+          ...projects.map((p) => ({
             path: `/works/${p.slug}`,
             priority: p.featured ? 0.8 : 0.6,
           })),
-          ...CASE_STUDIES.map((c) => ({
+          ...caseStudies.map((c) => ({
             path: `/case-studies/${c.slug}`,
             changeFrequency: "monthly" as const,
-            priority: 0.7,
+            priority: c.featured ? 0.8 : 0.6,
           })),
           ...SERVICE_DETAILS().map((service) => ({
             path: `/services/${service.slug}`,

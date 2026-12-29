@@ -1,8 +1,8 @@
 import imageProcessAnim from "#/assets/lottie/image-process.json";
 
-import type { CaseStudy } from "./types";
+import type { CaseStudyDetailsType } from "../caseStudy.schema";
 
-export const browserImageProcessing: CaseStudy = {
+export const browserImageProcessing: CaseStudyDetailsType = {
   slug: "browser-image-processing",
   lottieIconData: imageProcessAnim,
   title: "Moving Image Processing to the Browser",
@@ -11,6 +11,7 @@ export const browserImageProcessing: CaseStudy = {
   category: "Performance Optimization",
   categoryId: "performance-optimization",
   caseStudyType: "Engineering exploration",
+  featured: false,
   technologies: [
     { name: "TypeScript", slug: "typescript" },
     { name: "React", slug: "react" },

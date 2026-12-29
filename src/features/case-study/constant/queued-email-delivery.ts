@@ -1,8 +1,8 @@
 import mailQueueAnim from "#/assets/lottie/mail-queue.json";
 
-import type { CaseStudy } from "./types";
+import type { CaseStudyDetailsType } from "../caseStudy.schema";
 
-export const queuedEmailDelivery: CaseStudy = {
+export const queuedEmailDelivery: CaseStudyDetailsType = {
   slug: "queued-email-delivery",
   lottieIconData: mailQueueAnim,
   title: "Reliable Email Delivery with Background Queues",
@@ -11,6 +11,7 @@ export const queuedEmailDelivery: CaseStudy = {
   category: "Backend Architecture",
   categoryId: "backend-architecture",
   caseStudyType: "Engineering exploration",
+  featured: true,
   technologies: [
     { name: "Node.js", slug: "nodedotjs" },
     { name: "Redis", slug: "redis" },

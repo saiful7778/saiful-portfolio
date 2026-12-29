@@ -1,8 +1,8 @@
 import jobQueueAnim from "#/assets/lottie/job-queue.json";
 
-import type { CaseStudy } from "./types";
+import type { CaseStudyDetailsType } from "../caseStudy.schema";
 
-export const reliableBackgroundProcessing: CaseStudy = {
+export const reliableBackgroundProcessing: CaseStudyDetailsType = {
   slug: "reliable-background-processing",
   lottieIconData: jobQueueAnim,
   title: "Designing Reliable Background Job Processing",
@@ -11,6 +11,7 @@ export const reliableBackgroundProcessing: CaseStudy = {
   category: "System Design",
   categoryId: "system-design",
   caseStudyType: "System design",
+  featured: true,
   technologies: [
     { name: "Node.js", slug: "nodedotjs" },
     { name: "Redis", slug: "redis" },

@@ -1,8 +1,8 @@
 import uploadChunksAnim from "#/assets/lottie/upload-chunks.json";
 
-import type { CaseStudy } from "./types";
+import type { CaseStudyDetailsType } from "../caseStudy.schema";
 
-export const resumableChunkedUploads: CaseStudy = {
+export const resumableChunkedUploads: CaseStudyDetailsType = {
   slug: "resumable-chunked-uploads",
   lottieIconData: uploadChunksAnim,
   title: "Resumable Chunked Uploads for Large Video Files",
@@ -11,6 +11,7 @@ export const resumableChunkedUploads: CaseStudy = {
   category: "File and Media Processing",
   categoryId: "file-and-media-processing",
   caseStudyType: "Engineering exploration",
+  featured: true,
   technologies: [
     { name: "Node.js", slug: "nodedotjs" },
     { name: "TypeScript", slug: "typescript" },

@@ -12,17 +12,33 @@ import { Badge } from "#/components/ui/badge";
 import { Card } from "#/components/ui/card";
 import { TechBadge } from "#/components/ui/tech-badge";
 import { TechLogo } from "#/components/ui/tech-logo";
-import { PROJECT_EXPERIENCES, PROJECTS } from "#/constant/contents/projects";
-import type { Project } from "#/constant/contents/projects";
+import type { ProjectItemType } from "#/features/project/project.schema";
 import { useSearchFilter } from "#/hooks/use-search-filter";
 import { pageMetadata } from "#/lib/build-metadata";
 import { breadcrumbJsonLD, itemListJsonLD, webPageJsonLD } from "#/lib/json-ld";
+import { orpcTQClient } from "#/oRPC/orpc";
 
 export const Route = createFileRoute("/_publicLayout/works/")({
   validateSearch: z.object({
     view: z.enum(["list", "card"]).optional().default("list"),
   }),
-  head: ({ match }) =>
+  loader: async ({ context: { queryClient } }) => {
+    const [list, experiences] = await Promise.all([
+      queryClient.query(
+        orpcTQClient.project.list.queryOptions({
+          input: { limit: 100 },
+          select: ({ data }) => data,
+        })
+      ),
+      queryClient.query(
+        orpcTQClient.project.experiences.queryOptions({
+          select: ({ data }) => data,
+        })
+      ),
+    ]);
+    return { ...list, experiences };
+  },
+  head: ({ match, loaderData }) =>
     pageMetadata({
       title: msg.work_page_title(),
       description: msg.work_page_description(),
@@ -39,7 +55,7 @@ export const Route = createFileRoute("/_publicLayout/works/")({
           pathname: match.pathname,
           name: msg.nav_work(),
           type: "CreativeWork",
-          items: PROJECTS.map((p) => ({
+          items: (loaderData?.data ?? []).map((p) => ({
             name: p.title,
             description: p.summary,
             pathname: `/works/${p.slug}`,
@@ -58,40 +74,40 @@ const KIND_LABEL: Record<string, () => string> = {
   experiment: () => msg.work_type_experiment(),
 };
 
-const groups: Array<{
-  id: string;
-  label: () => string;
-  items: typeof PROJECTS;
-}> = [
-  {
-    id: "client",
-    label: () => msg.work_filter_client(),
-    items: PROJECTS.filter((p) => p.kind === "client"),
-  },
-  {
-    id: "personal",
-    label: () => msg.work_filter_personal(),
-    items: PROJECTS.filter((p) => p.kind === "personal"),
-  },
-  {
-    id: "product",
-    label: () => msg.work_filter_product(),
-    items: PROJECTS.filter((p) => p.kind === "product"),
-  },
-  {
-    id: "open-source",
-    label: () => msg.work_filter_open_source(),
-    items: PROJECTS.filter((p) => p.kind === "open-source"),
-  },
-  {
-    id: "experiment",
-    label: () => msg.work_filter_experiment(),
-    items: PROJECTS.filter((p) => p.kind === "experiment"),
-  },
-].filter((g) => g.items.length > 0);
-
 function WorkPage() {
+  const { data: projects, experiences } = Route.useLoaderData();
   const { filters, setFilters } = useSearchFilter("/_publicLayout/works/");
+  const groups: Array<{
+    id: string;
+    label: () => string;
+    items: Array<ProjectItemType>;
+  }> = [
+    {
+      id: "client",
+      label: () => msg.work_filter_client(),
+      items: projects.filter((p) => p.kind === "client"),
+    },
+    {
+      id: "personal",
+      label: () => msg.work_filter_personal(),
+      items: projects.filter((p) => p.kind === "personal"),
+    },
+    {
+      id: "product",
+      label: () => msg.work_filter_product(),
+      items: projects.filter((p) => p.kind === "product"),
+    },
+    {
+      id: "open-source",
+      label: () => msg.work_filter_open_source(),
+      items: projects.filter((p) => p.kind === "open-source"),
+    },
+    {
+      id: "experiment",
+      label: () => msg.work_filter_experiment(),
+      items: projects.filter((p) => p.kind === "experiment"),
+    },
+  ].filter((g) => g.items.length > 0);
 
   return (
     <>
@@ -160,7 +176,7 @@ function WorkPage() {
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PROJECT_EXPERIENCES().map((e, i) => (
+            {experiences.map((e, i) => (
               <Reveal key={e.title} delay={(i % 3) * 70}>
                 <Spotlight className="h-full rounded-2xl">
                   <Card className="h-full gap-1.5 p-5">
@@ -211,7 +227,7 @@ function ViewBtn({
   );
 }
 
-function ProjectRow({ project }: { project: Project }) {
+function ProjectRow({ project }: { project: ProjectItemType }) {
   const label = (KIND_LABEL[project.kind] ?? (() => project.kindLabel))();
   return (
     <Link
@@ -267,7 +283,7 @@ function ProjectRow({ project }: { project: Project }) {
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project }: { project: ProjectItemType }) {
   const label = (KIND_LABEL[project.kind] ?? (() => project.kindLabel))();
   return (
     <Spotlight className="h-full rounded-xl">

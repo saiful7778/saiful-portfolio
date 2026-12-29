@@ -1,8 +1,8 @@
 import wsRedisAnim from "#/assets/lottie/ws-redis.json";
 
-import type { CaseStudy } from "./types";
+import type { CaseStudyDetailsType } from "../caseStudy.schema";
 
-export const redisWebsocketScaling: CaseStudy = {
+export const redisWebsocketScaling: CaseStudyDetailsType = {
   slug: "redis-websocket-scaling",
   lottieIconData: wsRedisAnim,
   title: "Scaling WebSocket Communication with Redis",
@@ -11,6 +11,7 @@ export const redisWebsocketScaling: CaseStudy = {
   category: "Real-time Systems",
   categoryId: "real-time-systems",
   caseStudyType: "Engineering exploration",
+  featured: true,
   technologies: [
     { name: "Node.js", slug: "nodedotjs" },
     { name: "Socket.IO", slug: "socketdotio" },

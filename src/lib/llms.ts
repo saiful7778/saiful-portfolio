@@ -11,7 +11,6 @@ import {
   X_URL,
 } from "#/constant";
 import { briefsMd } from "#/constant/contents/brief";
-import { caseStudiesMd } from "#/constant/contents/case-studies";
 import { deploymentPlatformsMd } from "#/constant/contents/deployment-platforms";
 import { factsMd } from "#/constant/contents/fact";
 import { faqsMd } from "#/constant/contents/faqs";
@@ -20,12 +19,13 @@ import { growthsMd } from "#/constant/contents/growth";
 import { heroStatementsMd } from "#/constant/contents/hero";
 import { lookingForsMd } from "#/constant/contents/looking-for";
 import { principlesMd } from "#/constant/contents/principles";
-import { projectExperiencesMd, projectsMd } from "#/constant/contents/projects";
 import { serviceDetailsMd } from "#/constant/contents/service-details";
 import { servicesMd } from "#/constant/contents/services";
 import { techStacksMd } from "#/constant/contents/tech-stacks";
 import { workProcessesMd, workTimeLineMd } from "#/constant/contents/work";
 import { aiWorkflowsMd } from "#/constant/contents/workflow";
+import { caseStudiesMd } from "#/features/case-study/constant";
+import { projectExperiencesMd, projectsMd } from "#/features/project/constant";
 
 import type { AppLocale } from "./i18n";
 

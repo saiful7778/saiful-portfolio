@@ -7,7 +7,6 @@ import { reliableBackgroundProcessing } from "./reliable-background-processing";
 import { resumableChunkedUploads } from "./resumable-chunked-uploads";
 import { selfHostedObservability } from "./self-hosted-observability";
 import { turnstileBotProtection } from "./turnstile-bot-protection";
-import type { CaseStudy } from "./types";
 
 export const CASE_STUDIES = [
   redisWebsocketScaling,
@@ -20,10 +19,6 @@ export const CASE_STUDIES = [
   reliableBackgroundProcessing,
   turnstileBotProtection,
 ];
-
-export function getCaseStudiesByProject(projectSlug: string): Array<CaseStudy> {
-  return CASE_STUDIES.filter((c) => c.relatedProjects.includes(projectSlug));
-}
 
 export const CASE_STUDY_CATEGORIES: Array<{
   value: string;

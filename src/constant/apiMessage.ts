@@ -50,4 +50,16 @@ export const getApiMessages = () => ({
     STATUS_UPDATED: msg.api_contact_submission_status_updated(),
     NOT_FOUND: msg.api_contact_submission_not_found(),
   },
+  CASE_STUDY: {
+    LIST: msg.api_case_study_list(),
+    CATEGORY_LIST: msg.api_case_study_category_list(),
+    DETAILS: msg.api_case_study_details(),
+    NOT_FOUND: msg.api_case_study_not_found(),
+  },
+  PROJECT: {
+    LIST: msg.api_project_list(),
+    EXPERIENCES: msg.api_project_experiences(),
+    DETAILS: msg.api_project_details(),
+    NOT_FOUND: msg.api_project_not_found(),
+  },
 });

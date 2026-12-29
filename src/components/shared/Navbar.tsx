@@ -36,9 +36,9 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "#/components/ui/navigation-menu";
-import { CASE_STUDIES } from "#/constant/contents/case-studies";
-import { PROJECTS } from "#/constant/contents/projects";
 import { SERVICES } from "#/constant/contents/services";
+import { CASE_STUDIES } from "#/features/case-study/constant";
+import { PROJECTS } from "#/features/project/constant";
 import { spring } from "#/lib/motion";
 
 import { LangSwitcher } from "../LangSwitcher";

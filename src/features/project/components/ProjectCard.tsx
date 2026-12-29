@@ -3,15 +3,15 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { m } from "motion/react";
 
-import type { Project } from "#/constant/contents/projects";
+import { Spotlight } from "#/components/fx/spotlight";
+import { LottieGraphic } from "#/components/lottie-graphic";
+import { Card } from "#/components/ui/card";
+import { TechLogo } from "#/components/ui/tech-logo";
 import { spring } from "#/lib/motion";
 
-import { Spotlight } from "./fx/spotlight";
-import { LottieGraphic } from "./lottie-graphic";
-import { Card } from "./ui/card";
-import { TechLogo } from "./ui/tech-logo";
+import type { ProjectItemType } from "../project.schema";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project }: { project: ProjectItemType }) {
   return (
     <Link
       to="/works/$wordSlug"

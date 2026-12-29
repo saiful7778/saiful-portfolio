@@ -1,8 +1,8 @@
 import shieldCheckAnim from "#/assets/lottie/shield-check.json";
 
-import type { CaseStudy } from "./types";
+import type { CaseStudyDetailsType } from "../caseStudy.schema";
 
-export const turnstileBotProtection: CaseStudy = {
+export const turnstileBotProtection: CaseStudyDetailsType = {
   slug: "turnstile-bot-protection",
   lottieIconData: shieldCheckAnim,
   title: "Layered Bot Protection on a Public Contact Form",
@@ -11,6 +11,7 @@ export const turnstileBotProtection: CaseStudy = {
   category: "Security and Abuse Prevention",
   categoryId: "security-and-abuse-prevention",
   caseStudyType: "Implementation",
+  featured: true,
   technologies: [
     { name: "Cloudflare Turnstile", slug: "cloudflare" },
     { name: "Cloudflare Workers", slug: "cloudflareworkers" },

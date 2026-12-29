@@ -1,8 +1,8 @@
 import pubsubAnim from "#/assets/lottie/pubsub.json";
 
-import type { CaseStudy } from "./types";
+import type { CaseStudyDetailsType } from "../caseStudy.schema";
 
-export const redisPubsubNotifications: CaseStudy = {
+export const redisPubsubNotifications: CaseStudyDetailsType = {
   slug: "redis-pubsub-notifications",
   lottieIconData: pubsubAnim,
   title: "Decoupling Notification Delivery with Redis Pub/Sub",
@@ -11,6 +11,7 @@ export const redisPubsubNotifications: CaseStudy = {
   category: "Event-driven Architecture",
   categoryId: "event-driven-architecture",
   caseStudyType: "Engineering exploration",
+  featured: false,
   technologies: [
     { name: "Node.js", slug: "nodedotjs" },
     { name: "Redis", slug: "redis" },

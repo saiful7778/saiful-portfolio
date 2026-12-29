@@ -1,8 +1,8 @@
 import observabilityAnim from "#/assets/lottie/observability.json";
 
-import type { CaseStudy } from "./types";
+import type { CaseStudyDetailsType } from "../caseStudy.schema";
 
-export const selfHostedObservability: CaseStudy = {
+export const selfHostedObservability: CaseStudyDetailsType = {
   slug: "self-hosted-observability",
   lottieIconData: observabilityAnim,
   title: "Self-hosted Observability with Caddy, Grafana, Prometheus and Loki",
@@ -11,6 +11,7 @@ export const selfHostedObservability: CaseStudy = {
   category: "Infrastructure and Observability",
   categoryId: "infrastructure-and-observability",
   caseStudyType: "Engineering exploration",
+  featured: true,
   technologies: [
     { name: "Caddy", slug: "caddy" },
     { name: "Grafana", slug: "grafana" },
