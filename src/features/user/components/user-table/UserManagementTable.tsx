@@ -8,6 +8,7 @@ import { QueryStateBoundary } from "#/components/tanstack-query/query-state-boun
 import { useDebouncedCallback } from "#/hooks/use-debounced-callback";
 import { useSearchFilter } from "#/hooks/use-search-filter";
 import { orpcTQClient } from "#/oRPC/orpc";
+import { toBaseSearchFilters } from "#/utils/toBaseSearchFilters";
 
 import { UsersTable } from "./UsersTable";
 
@@ -16,7 +17,6 @@ export function UserManagementTable({
 }: {
   searchFields: Array<string>;
 }) {
-  "use no memo";
   const { filters, setFilters, setSearchFilter } = useSearchFilter(
     "/dashboard/_dashboardLayout/(admin)/users/"
   );
@@ -69,14 +69,9 @@ export function UserManagementTable({
               order: filters.order,
               orderField: filters.orderField,
             }}
-            setFilters={(updatedFilters) => {
-              setFilters({
-                page: updatedFilters.page,
-                limit: updatedFilters.limit,
-                order: updatedFilters.order ?? undefined,
-                orderField: updatedFilters.orderField ?? undefined,
-              });
-            }}
+            setFilters={(updatedFilters) =>
+              setFilters(toBaseSearchFilters(updatedFilters))
+            }
           />
         )}
       </QueryStateBoundary>

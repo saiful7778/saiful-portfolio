@@ -10,18 +10,13 @@ interface SubmissionTableProps {
   data: ListSubmissionContractType["output"]["data"];
   filters: FiltersType;
   setFilters: (filters: Omit<FiltersType, "search">) => void;
-  /** A background refetch with data already on screen. */
-  isRefreshing?: boolean;
 }
 
 export function SubmissionTable({
   data,
   filters,
   setFilters,
-  isRefreshing = false,
 }: SubmissionTableProps) {
-  "use no memo";
-
   const table = useDataTable({
     data: data.data,
     columns: submissionTableColumn,
@@ -36,13 +31,7 @@ export function SubmissionTable({
   });
 
   return (
-    <DataTable
-      table={table}
-      // Dimming the body during a refetch keeps the current rows readable while
-      // signalling that they may be stale; a skeleton would throw away context
-      // and reset scroll.
-      className={isRefreshing ? "opacity-60 transition-opacity" : undefined}
-    >
+    <DataTable table={table}>
       <DataTableToolbar table={table} />
     </DataTable>
   );

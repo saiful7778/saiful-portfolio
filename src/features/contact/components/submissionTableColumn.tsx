@@ -64,7 +64,7 @@ export const submissionTableColumn: ColumnType<SubmissionRowType> = [
     ),
     meta: {
       label: "Status",
-      variant: "select",
+      variant: "multiSelect",
       options: SUBMISSION_STATUS_OPTIONS,
     },
     enableColumnFilter: true,

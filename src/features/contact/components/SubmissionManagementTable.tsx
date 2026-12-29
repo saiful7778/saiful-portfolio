@@ -4,9 +4,12 @@ import { DataTableGlobalSearch } from "#/components/data-table/data-table-global
 import { DataTableSkeleton } from "#/components/data-table/data-table-skeleton";
 import { DataTableToolbarSkeleton } from "#/components/data-table/data-table-toolbar-skeleton";
 import { QueryStateBoundary } from "#/components/tanstack-query/query-state-boundary";
+import type { ContactSubmissionStatusEnumType } from "#/db/schemas/enums/zod-db-enums";
 import { useDebouncedCallback } from "#/hooks/use-debounced-callback";
 import { useSearchFilter } from "#/hooks/use-search-filter";
 import { orpcTQClient } from "#/oRPC/orpc";
+import type { FiltersType } from "#/types/data-table";
+import { toBaseSearchFilters } from "#/utils/toBaseSearchFilters";
 
 import { SubmissionTable } from "./SubmissionTable";
 
@@ -15,13 +18,11 @@ export function SubmissionManagementTable({
 }: {
   searchFields: Array<string>;
 }) {
-  "use no memo";
-
   const { filters, setFilters, setSearchFilter } = useSearchFilter(
     "/dashboard/_dashboardLayout/contacts/"
   );
 
-  const { data, isLoading, isError, error, refetch, isFetching } = useQuery(
+  const { data, isLoading, isError, error, refetch } = useQuery(
     orpcTQClient.contactSubmission.list.queryOptions({
       input: {
         page: filters.page,
@@ -65,7 +66,6 @@ export function SubmissionManagementTable({
         {(submissions) => (
           <SubmissionTable
             data={submissions}
-            isRefreshing={isFetching && !isLoading}
             filters={{
               page: filters.page,
               limit: filters.limit,
@@ -74,11 +74,15 @@ export function SubmissionManagementTable({
               orderField: filters.orderField,
             }}
             setFilters={(updatedFilters) => {
+              const status = updatedFilters.filter?.status as
+                null | undefined | Array<ContactSubmissionStatusEnumType>;
+              const isBot = updatedFilters.filter?.isBot as
+                null | undefined | Array<"true" | "false">;
+
               setFilters({
-                page: updatedFilters.page,
-                limit: updatedFilters.limit,
-                order: updatedFilters.order ?? undefined,
-                orderField: updatedFilters.orderField ?? undefined,
+                ...toBaseSearchFilters(updatedFilters),
+                status: status ?? undefined,
+                isBot: isBot?.length ? isBot[0] === "true" : undefined,
               });
             }}
           />

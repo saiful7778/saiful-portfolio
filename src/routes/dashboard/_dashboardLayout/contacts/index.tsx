@@ -23,16 +23,6 @@ import { orpcTQClient } from "#/oRPC/orpc";
 
 const searchFields = ["subject"];
 
-const contactsSearchSchema = querySearchSchema.extend({
-  status: z
-    .union([
-      ContactSubmissionStatusEnumSchema,
-      z.array(ContactSubmissionStatusEnumSchema),
-    ])
-    .optional(),
-  isBot: z.union([z.boolean(), z.array(z.boolean())]).optional(),
-});
-
 export const Route = createFileRoute("/dashboard/_dashboardLayout/contacts/")({
   beforeLoad: ({ context }) => {
     requirePermissions(
@@ -44,7 +34,10 @@ export const Route = createFileRoute("/dashboard/_dashboardLayout/contacts/")({
       context.user.id
     );
   },
-  validateSearch: contactsSearchSchema,
+  validateSearch: querySearchSchema.extend({
+    status: z.array(ContactSubmissionStatusEnumSchema).optional(),
+    isBot: z.boolean().optional(),
+  }),
   loaderDeps: ({ search }) => search,
   loader: async ({ context: { queryClient }, deps }) => {
     await queryClient.query(

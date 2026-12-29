@@ -129,15 +129,8 @@ const listSubmissionContract = baseContract
       searchFields: ["subject"],
       orderFields: ["createdAt", "status", "subject"],
       filter: z.object({
-        // The data table sends multi-select filters as arrays; a single value
-        // is still accepted so the API is convenient to call directly.
-        status: z
-          .union([
-            ContactSubmissionStatusEnumSchema,
-            z.array(ContactSubmissionStatusEnumSchema),
-          ])
-          .optional(),
-        isBot: z.union([z.boolean(), z.array(z.boolean())]).optional(),
+        status: z.array(ContactSubmissionStatusEnumSchema).optional(),
+        isBot: z.boolean().optional(),
       }),
     })
   )
