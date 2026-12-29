@@ -1,10 +1,11 @@
 import { APIError } from "better-auth";
 
+import { env } from "#/lib/env";
 import { passwordField } from "#/lib/zod-schemas/baseZodSchema";
 
 const passwordSchema = passwordField({
   fieldName: "password",
-  restrict: true,
+  restrict: env.VITE_ENVIRONMENT === "production",
 });
 
 export function assertPasswordPolicy(value: unknown) {
