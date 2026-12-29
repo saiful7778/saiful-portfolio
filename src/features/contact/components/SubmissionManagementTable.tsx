@@ -8,7 +8,6 @@ import type { ContactSubmissionStatusEnumType } from "#/db/schemas/enums/zod-db-
 import { useDebouncedCallback } from "#/hooks/use-debounced-callback";
 import { useSearchFilter } from "#/hooks/use-search-filter";
 import { orpcTQClient } from "#/oRPC/orpc";
-import type { FiltersType } from "#/types/data-table";
 import { toBaseSearchFilters } from "#/utils/toBaseSearchFilters";
 
 import { SubmissionTable } from "./SubmissionTable";
