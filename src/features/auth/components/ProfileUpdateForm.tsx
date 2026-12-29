@@ -16,7 +16,6 @@ import type { ProfileUpdateType } from "../auth.schema";
 import { updateUserProfile } from "../profileUpdate";
 
 export function ProfileUpdateForm() {
-  "use no memo";
   const user = useAuthStore((state) => state.user);
   const addUserData = useAuthStore((state) => state.addUserData);
   const [isPending, setIsPending] = useState(false);

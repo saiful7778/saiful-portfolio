@@ -33,7 +33,6 @@ export function DataTable<TData extends RowData>({
   emptyMessage = "No results.",
   ...props
 }: DataTableProps<TData>) {
-  "use no memo";
   return (
     <div className={cn("flex w-full flex-col gap-2.5", className)} {...props}>
       {children}

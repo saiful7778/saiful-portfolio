@@ -40,7 +40,6 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
   className,
   ...props
 }: DataTableColumnHeaderProps<TData, TValue>) {
-  "use no memo";
   const columnMeta = column.columnDef.meta;
 
   const isSorted = column.getIsSorted();

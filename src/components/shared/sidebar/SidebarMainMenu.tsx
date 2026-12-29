@@ -16,7 +16,6 @@ import { filterSidebarMenu } from "./filterSidebarMenu";
 import { NestedMenuItem } from "./NestedMenuItem";
 
 export function SidebarMainMenu() {
-  "use no memo";
   const { pathname } = useLocation();
 
   const permissions = useAuthStore((state) => state.permissions);

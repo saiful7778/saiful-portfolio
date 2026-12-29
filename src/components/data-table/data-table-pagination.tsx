@@ -37,7 +37,6 @@ export function DataTablePagination<TData extends RowData>({
   className,
   ...props
 }: DataTablePaginationProps<TData>) {
-  "use no memo";
   return (
     <div
       className={cn(

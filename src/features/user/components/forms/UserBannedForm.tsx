@@ -29,8 +29,6 @@ export function UserBannedForm({
   initialData,
   onSuccess,
 }: UserBannedFormProps) {
-  "use no memo";
-
   const user = useAuthStore((state) => state.user);
   const form = useForm<UserBannedType>({
     resolver: zodResolver(userBannedSchema),

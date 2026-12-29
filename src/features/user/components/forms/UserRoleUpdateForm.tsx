@@ -22,8 +22,6 @@ export function UserRoleUpdateForm({
   roleName: RoleEnumType;
   onSuccess?: () => void;
 }) {
-  "use no memo";
-
   const form = useForm<RoleUpdateType>({
     resolver: zodResolver(roleUpdateSchema),
     defaultValues: {

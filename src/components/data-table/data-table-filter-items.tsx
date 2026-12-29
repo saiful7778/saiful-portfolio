@@ -21,7 +21,6 @@ export function DataTableFilterItems<TData extends RowData>({
   column,
   timezone,
 }: DataTableFilterItemProps<TData>) {
-  "use no memo";
   const columnMeta = column.columnDef.meta;
   const columnVariant = columnMeta?.variant;
 

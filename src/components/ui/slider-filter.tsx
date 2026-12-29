@@ -56,7 +56,6 @@ export function SliderFilter({
   open: controlledOpen,
   onOpenChange: controlledOnOpenChange,
 }: SliderFilterProps) {
-  "use no memo";
   const isMobile = useIsMobile();
   const [open, setOpen] = useControllableState<boolean>({
     prop: controlledOpen,

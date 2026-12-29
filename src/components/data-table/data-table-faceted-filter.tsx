@@ -20,7 +20,6 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
   isMultiple,
   placeholder,
 }: DataTableFacetedFilterProps<TData, TValue>) {
-  "use no memo";
   const [open, setOpen] = useState(false);
 
   const columnFilterValue = column?.getFilterValue();

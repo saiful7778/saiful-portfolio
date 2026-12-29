@@ -62,7 +62,6 @@ export function FacetedFilter({
   open: controlledOpen,
   onOpenChange: controlledOnOpenChange,
 }: FacetedFilterProps) {
-  "use no memo";
   const isMobile = useIsMobile();
 
   const [open, setOpen] = useControllableState<boolean>({

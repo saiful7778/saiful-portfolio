@@ -48,7 +48,6 @@ export function useDataTable<TData extends RowData>({
   enableAdvancedFilter = false,
   ...props
 }: UseDataTableProps<TData>) {
-  "use no memo";
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
   const {

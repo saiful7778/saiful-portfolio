@@ -80,8 +80,6 @@ export function DataTableSliderFilter<TData extends RowData>({
   column,
   placeholder,
 }: DataTableSliderFilterProps<TData>) {
-  "use no memo";
-
   const { unit, range: defaultRange } = (column?.columnDef.meta ??
     {}) as SliderMeta;
 

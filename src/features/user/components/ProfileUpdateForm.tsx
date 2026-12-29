@@ -11,7 +11,6 @@ import { profileUpdateSchema } from "../user.schema";
 import type { ProfileUpdateType } from "../user.schema";
 
 export function ProfileUpdateForm() {
-  "use no memo";
   const user = useAuthStore((state) => state.user);
 
   const form = useForm<ProfileUpdateType>({

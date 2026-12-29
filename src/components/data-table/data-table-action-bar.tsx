@@ -28,8 +28,6 @@ function DataTableActionBar<TData extends RowData>({
   className,
   ...props
 }: DataTableActionBarProps<TData>) {
-  "use no memo";
-
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -87,7 +85,6 @@ function DataTableActionBarAction({
   children,
   ...props
 }: DataTableActionBarActionProps) {
-  "use no memo";
   const trigger = (
     <Button
       variant="secondary"
@@ -125,7 +122,6 @@ interface DataTableActionBarSelectionProps<TData extends RowData> {
 function DataTableActionBarSelection<TData extends RowData>({
   table,
 }: DataTableActionBarSelectionProps<TData>) {
-  "use no memo";
   const onClearSelection = useCallback(() => {
     table.toggleAllRowsSelected(false);
   }, [table]);

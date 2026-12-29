@@ -112,7 +112,6 @@ function PermissionMatrix({
 }
 
 export function RoleManagementTable() {
-  "use no memo";
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
 
   const { data, isLoading, isError, error } = useQuery(

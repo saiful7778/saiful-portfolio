@@ -26,7 +26,6 @@ export function DataTableViewOptions<TData extends RowData>({
   table,
   ...props
 }: DataTableViewOptionsProps<TData>) {
-  "use no memo";
   const columns = useMemo(
     () =>
       table

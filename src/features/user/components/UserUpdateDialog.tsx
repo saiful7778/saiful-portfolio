@@ -28,7 +28,6 @@ export function UserUpdateDialog({
 }: {
   userData: ListUserContractType["output"]["data"]["data"][number];
 }) {
-  "use no memo";
   const [open, setOpen] = useState<boolean>(false);
   const authUser = useAuthStore((state) => state.user);
 

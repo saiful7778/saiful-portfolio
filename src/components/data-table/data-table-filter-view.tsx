@@ -27,7 +27,6 @@ export function DataTableFilterView<TData extends RowData>({
   table,
   timezone,
 }: DataTableFilterViewProps<TData>) {
-  "use no memo";
   const isFiltered = table.state.columnFilters.length > 0;
 
   const columns = useMemo(

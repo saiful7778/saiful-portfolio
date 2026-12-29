@@ -42,8 +42,6 @@ export function DataTableDateFilter<TData extends RowData>({
   isInRange,
   timezone,
 }: DataTableDateFilterProps<TData>) {
-  "use no memo";
-
   const raw = column?.getFilterValue();
 
   const [internalValue, setInternalValue] = useState<

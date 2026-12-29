@@ -85,7 +85,6 @@ export function EmailComposer({
   "aria-label": ariaLabel,
   ...editorProps
 }: EmailComposerProps) {
-  "use no memo";
   const [editor, setEditor] = useState<Editor | null>(null);
 
   const handleEmptyChange = useCallbackRef(onEmptyChange);

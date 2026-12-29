@@ -20,7 +20,6 @@ export function DataTableToolbar<TData extends RowData>({
   timezone,
   ...props
 }: DataTableToolbarProps<TData>) {
-  "use no memo";
   return (
     <div
       role="toolbar"

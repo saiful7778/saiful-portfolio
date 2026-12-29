@@ -13,7 +13,6 @@ interface UsersTableProps {
 }
 
 export function UsersTable({ data, filters, setFilters }: UsersTableProps) {
-  "use no memo";
   const table = useDataTable({
     data: data.data,
     columns: userTableColumn,

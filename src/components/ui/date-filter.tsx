@@ -73,7 +73,6 @@ export function DateFilter({
   open: controlledOpen,
   onOpenChange: controlledOnOpenChange,
 }: DateFilterProps) {
-  "use no memo";
   const [open, setOpen] = useControllableState<boolean>({
     prop: controlledOpen,
     defaultProp: false,
