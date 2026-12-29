@@ -12,7 +12,6 @@ import {
 } from "#/db/schemas";
 import { buildPaginateOptions, buildPaginationMeta } from "#/db/utils";
 import { env } from "#/lib/env";
-import { mail } from "#/lib/mail.server";
 import {
   authMiddleware,
   userPermissionMiddleware,
@@ -95,7 +94,7 @@ export const createSubmissionProcedure =
     try {
       const result = await createContactSubmission({
         database: context.db,
-        mail,
+        mail: context.mail,
         input,
         requestMeta: {
           ip: forwardedFor ?? undefined,
@@ -248,7 +247,7 @@ export const replyToSubmissionProcedure = contactSubmissionImpl.reply
   .handler(async ({ context, input }) => {
     const submission = await loadSubmission(context.db, input.submissionId);
 
-    const result = await mail.sendMail(
+    const result = await context.mail.sendMail(
       {
         from: `${env.VITE_SUPPORT_MAIL}`,
         to: submission.email,

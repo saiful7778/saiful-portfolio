@@ -7,7 +7,8 @@ import { createTanstackQueryUtils } from "@orpc/tanstack-query";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 
-import { db } from "#/lib/db.server";
+import { getDb } from "#/lib/db.server";
+import { getMail } from "#/lib/mail.server";
 
 import { router } from "./orpc.router";
 
@@ -16,7 +17,8 @@ const getORPCClient = createIsomorphicFn()
     createRouterClient(router, {
       context: () => ({
         reqHeaders: getRequestHeaders(),
-        db,
+        db: getDb(),
+        mail: getMail(),
         user: null,
         session: null,
         roles: [],

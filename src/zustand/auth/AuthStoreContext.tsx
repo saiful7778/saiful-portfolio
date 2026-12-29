@@ -3,7 +3,7 @@ import { createContext, use, useState } from "react";
 import { useStore } from "zustand";
 import type { StoreApi } from "zustand";
 
-import type { AuthSession, AuthUser } from "#/features/auth/auth.server";
+import type { AuthSession, AuthUser } from "#/features/auth/auth.server-config";
 import type { PermissionType, RoleType } from "#/types";
 
 import { authStore } from "./authStore";

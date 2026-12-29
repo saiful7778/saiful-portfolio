@@ -1,7 +1,8 @@
 import { getApiMessages } from "#/constant/apiMessage";
+import type { DatabaseType } from "#/db/clients/drizzle-client";
 import { ApiResponseJson } from "#/helpers/ApiResponseJson";
 import { isServiceError } from "#/helpers/ServiceError";
-import { db } from "#/lib/db.server";
+import { getDb } from "#/lib/db.server";
 import { env } from "#/lib/env";
 import { MailError } from "#/mail/mail.error";
 import { verifyResendWebhook } from "#/mail/resend";
@@ -78,7 +79,7 @@ export function verifyRequest(
 export type WebhookApplier = (params: {
   event: ReturnType<typeof verifyResendWebhook>;
   emailService: EmailService;
-  database: typeof db;
+  database: DatabaseType;
 }) => Promise<{ message: string; data?: unknown }>;
 
 /**
@@ -99,8 +100,8 @@ export function createResendWebhookHandler(
 
       const { message, data } = await apply({
         event,
-        emailService: new EmailService(db),
-        database: db,
+        emailService: new EmailService(getDb()),
+        database: getDb(),
       });
 
       return ApiResponseJson(true, message, data);

@@ -5,10 +5,12 @@ import type { DatabaseType } from "#/db/clients/drizzle-client";
 import { ContactSubmissionTable, ContactSubmitterTable } from "#/db/schemas";
 import type { InsertContactSubmission } from "#/db/schemas";
 import { env } from "#/lib/env";
-import { isTrustedTurnstileResult } from "#/lib/turnstile";
+import {
+  expectedTurnstileHostnames,
+  isTrustedTurnstileResult,
+} from "#/lib/turnstile";
 import type { TurnstileVerifyResult } from "#/lib/turnstile";
-import { expectedTurnstileHostnames } from "#/lib/turnstile/turnstile.server";
-import type { IMailService } from "#/mail/services/mail.service";
+import type { MailService } from "#/mail/services/mail.service";
 
 import {
   CONTACT_SUBMISSION_LIMITS,
@@ -21,7 +23,7 @@ export type BotVerdict = { isBot: false } | { isBot: true; reason: string };
 
 export interface CreateContactSubmissionParams {
   database: DatabaseType;
-  mail: IMailService;
+  mail: MailService;
   input: ContactSubmissionCreateType;
   /** Request context worth keeping for later abuse review. */
   requestMeta?: {
@@ -114,7 +116,12 @@ async function verifyTurnstile(
   return isTrustedTurnstileResult(
     result,
     CONTACT_TURNSTILE_ACTION,
-    new Set(expectedTurnstileHostnames())
+    new Set(
+      expectedTurnstileHostnames(
+        [env.VITE_SITE_URL],
+        env.ENVIRONMENT === "development"
+      )
+    )
   );
 }
 

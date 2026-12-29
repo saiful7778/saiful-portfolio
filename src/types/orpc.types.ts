@@ -5,13 +5,15 @@ import type {
 } from "@orpc/contract";
 
 import type { DatabaseType } from "#/db/clients/drizzle-client";
-import type { AuthSession, AuthUser } from "#/features/auth/auth.server";
+import type { AuthSession, AuthUser } from "#/features/auth/auth.server-config";
+import type { MailService } from "#/mail/services/mail.service";
 
 import type { PermissionType, RoleType } from ".";
 
 export interface ORPCContext {
   reqHeaders: Readonly<Headers>;
   db: DatabaseType;
+  mail: MailService;
   user: AuthUser | null;
   session: AuthSession | null;
   permissions: Array<PermissionType>;

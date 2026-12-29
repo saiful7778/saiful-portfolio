@@ -2,7 +2,7 @@ import { ORPCError } from "@orpc/client";
 
 import type { RoleEnumType } from "#/db/schemas/enums/zod-db-enums";
 import { getAuth } from "#/features/auth/auth.server";
-import type { AuthSession, AuthUser } from "#/features/auth/auth.server";
+import type { AuthSession, AuthUser } from "#/features/auth/auth.server-config";
 import { getUserRolesAndPermission } from "#/features/auth/getUserPermission";
 import { hasPermission } from "#/features/auth/permission";
 import type { PermissionType, RoleType } from "#/types";

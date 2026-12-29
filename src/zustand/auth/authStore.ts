@@ -2,7 +2,7 @@ import { createStore } from "zustand";
 import { combine, devtools } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
-import type { AuthSession, AuthUser } from "#/features/auth/auth.server";
+import type { AuthSession, AuthUser } from "#/features/auth/auth.server-config";
 import { env } from "#/lib/env";
 import type { PermissionType, RoleType } from "#/types";
 

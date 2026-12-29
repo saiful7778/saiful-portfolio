@@ -4,6 +4,7 @@ import { z } from "zod";
 import {
   ENVIRONMENT_SCHEMA,
   LOG_LEVEL_SCHEMA,
+  stringArraySchema,
 } from "./zod-schemas/baseZodSchema";
 
 export const env = createEnv({
@@ -18,6 +19,8 @@ export const env = createEnv({
     RESEND_EVENT_WEBHOOK_SECRET: z.string().trim().optional(),
     BETTER_AUTH_SECRET: z.string(),
     TURNSTILE_SECRET_KEY: z.string().trim(),
+    TRUSTED_ORIGINS: stringArraySchema.pipe(z.array(z.url())),
+    DOMAIN: z.string(),
   },
   clientPrefix: "VITE_",
   client: {

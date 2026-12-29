@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { getApiMessages } from "#/constant/apiMessage";
 import { ApiResponseJson } from "#/helpers/ApiResponseJson";
-import { db } from "#/lib/db.server";
+import { getDb } from "#/lib/db.server";
+import { getMail } from "#/lib/mail.server";
 import { rpcHandler } from "#/oRPC/orpc.handler";
 
 export const Route = createFileRoute("/api/rpc/$")({
@@ -13,7 +14,8 @@ export const Route = createFileRoute("/api/rpc/$")({
           prefix: "/api/rpc",
           context: {
             reqHeaders: request.headers,
-            db,
+            db: getDb(),
+            mail: getMail(),
             user: null,
             session: null,
             roles: [],
