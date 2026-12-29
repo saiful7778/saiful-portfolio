@@ -26,7 +26,7 @@ import type {
 } from "#/db/schemas";
 import { RoleEnumSchema } from "#/db/schemas/enums/zod-db-enums";
 import { currentLocale } from "#/lib/i18n";
-import type { LoggerType } from "#/logger/logger";
+import type { Logger } from "#/logger/logger";
 import type { MailService } from "#/mail/services/mail.service";
 import { parseUserAgent } from "#/utils/device-fingerprint";
 import { getIp } from "#/utils/getIp";
@@ -82,7 +82,7 @@ export interface AuthConfig {
   cookieDomain: string | undefined;
   database: DatabaseType;
   mailHooks: AuthMailHooks;
-  logger: LoggerType;
+  logger: Logger;
   turnstile: TurnstileConfig;
   plugins?: Array<BetterAuthPlugin>;
 }
@@ -174,10 +174,10 @@ export function createAuth(config: AuthConfig) {
                 userAgent: session.userAgent,
               });
             } catch (error) {
-              config.logger.error(
-                { err: error, sessionId: session.id },
-                "auth.logout.activity_failed"
-              );
+              config.logger.error("auth.logout.activity_failed", {
+                error,
+                sessionId: session.id,
+              });
             }
           },
         },
@@ -344,7 +344,7 @@ export function createAuth(config: AuthConfig) {
     },
     onAPIError: {
       onError: (error) => {
-        config.logger.error({ err: error }, "auth.api_error");
+        config.logger.error("auth.api_error", { error });
       },
       errorURL: new URL("/auth/error", config.baseURL).toString(),
     },

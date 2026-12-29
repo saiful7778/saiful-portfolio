@@ -6,7 +6,8 @@ import { withSecurityHeaders } from "#/lib/security-headers";
 
 import { getDb } from "./lib/db.server";
 import { env } from "./lib/env";
-import { queueLog } from "./lib/logger.server";
+import { log, queueLog } from "./lib/logger.server";
+import { runWithRequestId } from "./lib/request-context";
 import { bindMailQueue } from "./mail";
 
 const serverEntry = createServerEntry({
@@ -32,11 +33,34 @@ const QUEUES = new Set(["mail-queue"]);
 
 export default {
   fetch(request) {
-    return serverEntry.fetch(request);
+    const requestId = crypto.randomUUID();
+    const startedAt = Date.now();
+    const path = new URL(request.url).pathname;
+
+    return runWithRequestId(requestId, async () => {
+      try {
+        const response = await serverEntry.fetch(request);
+        log.info("request.completed", {
+          method: request.method,
+          path,
+          status: response.status,
+          durationMs: Date.now() - startedAt,
+        });
+        return response;
+      } catch (error) {
+        log.error("request.failed", {
+          method: request.method,
+          path,
+          durationMs: Date.now() - startedAt,
+          error,
+        });
+        throw error;
+      }
+    });
   },
   async queue(batch): Promise<void> {
     if (!QUEUES.has(batch.queue)) {
-      queueLog.warn({ queue: batch.queue }, "queue.unknown");
+      queueLog.warn("queue.unknown", { queue: batch.queue });
       return;
     }
 
