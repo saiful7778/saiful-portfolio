@@ -1,5 +1,5 @@
 import type { DatabaseType } from "#/db/clients/drizzle-client";
-import type { LoggerType } from "#/lib/logger";
+import type { LoggerType } from "#/logger/logger";
 
 import { mailQueueEnvelopeSchema } from "../mailQueue.schema";
 import { isStatusAdvance, statusesAtOrAbove } from "../mailStatus";

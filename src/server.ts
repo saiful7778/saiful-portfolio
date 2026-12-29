@@ -5,7 +5,7 @@ import { lowercaseUrl } from "#/lib/lowercase-url";
 import { isRateLimited } from "#/lib/rate-limit";
 import { withSecurityHeaders } from "#/lib/security-headers";
 
-import { queueLog } from "./lib/logger/logger.server";
+import { queueLog } from "./lib/logger.server";
 import { bindMailQueue } from "./mail";
 
 const serverEntry = createServerEntry({

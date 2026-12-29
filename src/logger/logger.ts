@@ -2,13 +2,6 @@ import pino from "pino";
 import PinoPretty from "pino-pretty";
 
 export type LogLevel = pino.Level;
-
-/**
- * A level pino accepts, including `silent`.
- *
- * `pino.Level` omits it even though pino honours it — and silencing is exactly
- * what tests want.
- */
 export type ConfigurableLogLevel = LogLevel | "silent";
 
 export interface LoggerConfig {
@@ -18,14 +11,16 @@ export interface LoggerConfig {
 }
 
 export type LoggerType = pino.Logger<never, boolean>;
-
-/**
- * Where log lines go.
- *
- * Defaults to stdout, which is what a Worker should use. Injectable so tests
- * can capture and assert on the emitted entries.
- */
 export type LoggerDestination = pino.DestinationStream;
+
+const prettyOptions = {
+  singleLine: true,
+  colorize: true,
+  translateTime: "SYS:standard",
+  ignore: "pid,hostname",
+};
+
+const pretty = PinoPretty.prettyFactory(prettyOptions);
 
 export function logger(config: LoggerConfig, destination?: LoggerDestination) {
   const options: pino.LoggerOptions = {
@@ -44,22 +39,20 @@ export function logger(config: LoggerConfig, destination?: LoggerDestination) {
       censor: "[REDACTED]",
     },
     serializers: {
-      ...pino.stdSerializers,
       err: pino.stdSerializers.err,
+    },
+    browser: {
+      serialize: true,
+      write(log) {
+        const entry = { service: config.serviceName, ...log };
+        console.log(
+          config.isDev ? pretty(entry).trimEnd() : JSON.stringify(entry)
+        );
+      },
     },
   };
 
   if (destination) return pino(options, destination);
 
-  return pino(
-    options,
-    config.isDev
-      ? PinoPretty({
-          singleLine: true,
-          colorize: true,
-          translateTime: "SYS:standard",
-          ignore: "pid,hostname",
-        })
-      : undefined
-  );
+  return pino(options, config.isDev ? PinoPretty(prettyOptions) : undefined);
 }

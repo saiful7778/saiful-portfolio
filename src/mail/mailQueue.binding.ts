@@ -1,5 +1,5 @@
 import { createDrizzleClient } from "#/db/clients/drizzle-client";
-import { mailLog } from "#/lib/logger/logger.server";
+import { mailLog } from "#/lib/logger.server";
 
 import { MailQueueProcessor } from "./consumer/mailQueue.consumer";
 import { createMailTransport } from "./transport/mailTransport.factory";

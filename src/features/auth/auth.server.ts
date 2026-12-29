@@ -29,7 +29,7 @@ import type {
 import { RoleEnumSchema } from "#/db/schemas/enums/zod-db-enums";
 import { db } from "#/lib/db.server";
 import { currentLocale } from "#/lib/i18n";
-import { authLog } from "#/lib/logger/logger.server";
+import { authLog } from "#/lib/logger.server";
 import { expectedTurnstileHostnames } from "#/lib/turnstile/turnstile.server";
 import { parseUserAgent } from "#/utils/device-fingerprint";
 import { getIp } from "#/utils/getIp";

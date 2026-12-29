@@ -6,7 +6,7 @@ import { z } from "zod";
 import { DEFAULT_AUTH_PATH, DEFAULT_UNAUTH_PATH } from "#/constant";
 import type { PermissionType } from "#/db/seed/permission.seed";
 import { db } from "#/lib/db.server";
-import { authLog } from "#/lib/logger/logger.server";
+import { authLog } from "#/lib/logger.server";
 
 import { getAuth } from "./auth.server";
 import { getUserRolesAndPermission } from "./getUserPermission";
