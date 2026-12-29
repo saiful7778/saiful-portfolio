@@ -47,6 +47,8 @@
     "VITE_SUPPORT_MAIL": "saiful@mail.saifulislamrafi.com",
     "VITE_SYSTEM_MAIL": "notification@mail.saifulislamrafi.com",
     "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAG4MjIDkeJazmfMx",
+    "TRUSTED_ORIGINS": "http://localhost:3000",
+    "DOMAIN": "localhost",
   },
   "secrets": {
     "required": [
@@ -105,6 +107,8 @@
         "VITE_SUPPORT_MAIL": "saiful@mail.saifulislamrafi.com",
         "VITE_SYSTEM_MAIL": "notification@mail.saifulislamrafi.com",
         "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAG4MjIDkeJazmfMx",
+        "TRUSTED_ORIGINS": "https://saifulislamrafi.com",
+        "DOMAIN": "saifulislamrafi.com",
       },
       "secrets": {
         "required": [

@@ -1,18 +1,6 @@
 import { bindings, defineConfig, triggers } from "cf/config";
 
-/**
- * Secret-like files were detected but not read or migrated: .env.development.local, .env.example, .env.production.local. Only `secrets.required` entries are migrated.
- * @see https://developers.cloudflare.com/workers/configuration/secrets/
- */
-
-/**
- * Wrangler environments are selected through ctx.mode and the cf --mode flag.
- * @see https://developers.cloudflare.com/workers/wrangler/environments/
- */
-
 export default defineConfig((ctx) => {
-  // cf 1.1/1.2 rejects --mode for TanStack Start, so the case must keep Vite's
-  // default mode names: development -> dev, production -> build/deploy.
   switch (ctx.mode) {
     case "production": {
       return {
@@ -49,11 +37,12 @@ export default defineConfig((ctx) => {
             RESEND_EVENT_WEBHOOK_SECRET: bindings.secret(),
             BETTER_AUTH_SECRET: bindings.secret(),
             TURNSTILE_SECRET_KEY: bindings.secret(),
+            TRUSTED_ORIGINS: bindings.text("https://saifulislamrafi.com"),
+            DOMAIN: bindings.text("saifulislamrafi.com"),
             DB: bindings.d1({
               name: "saiful-portfolio-db",
               id: "b54c1fd4-6f7f-494b-a9e2-42c62a6d1367",
               dev: {
-                // Remote D1 keeps the prerender preview session open, so build never exits.
                 remote: false,
               },
             }),
@@ -105,6 +94,8 @@ export default defineConfig((ctx) => {
             RESEND_EVENT_WEBHOOK_SECRET: bindings.secret(),
             BETTER_AUTH_SECRET: bindings.secret(),
             TURNSTILE_SECRET_KEY: bindings.secret(),
+            TRUSTED_ORIGINS: bindings.text("http://localhost:3000"),
+            DOMAIN: bindings.text("localhost"),
             DB: bindings.d1({
               name: "saiful-portfolio-db",
               id: "00000000-0000-4000-8000-000000000000",
