@@ -64,3 +64,16 @@ export function isTrustedTurnstileResult(
     expectedHostnames.has(result.hostname)
   );
 }
+
+export function expectedTurnstileHostnames(
+  origins: Array<string>,
+  isLocal: boolean
+): Array<string> {
+  const hostnames = origins.map((origin) => new URL(origin).hostname);
+
+  if (isLocal) {
+    hostnames.push("localhost", "127.0.0.1");
+  }
+
+  return [...new Set(hostnames)];
+}
