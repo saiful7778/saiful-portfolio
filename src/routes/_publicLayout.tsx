@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 
+import { BackToTop } from "#/components/fx/back-to-top";
 import { ScrollProgress } from "#/components/fx/scroll-progress";
 import { PageTransition } from "#/components/motion/page-transition";
 import { Footer } from "#/components/shared/Footer";
@@ -20,6 +21,7 @@ function RouteComponent() {
         </PageTransition>
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
