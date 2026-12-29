@@ -29,6 +29,7 @@ export const env = createEnv({
     VITE_SUPPORT_MAIL: z.email(),
     VITE_SYSTEM_MAIL: z.email(),
     VITE_TURNSTILE_SITE_KEY: z.string().trim(),
+    VITE_SENTRY_DSN: z.url().optional(),
   },
   runtimeEnv:
     typeof window === "undefined"
