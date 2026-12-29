@@ -1,9 +1,14 @@
+import { captureException } from "@sentry/cloudflare";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { DatabaseType } from "#/db/clients/drizzle-client";
 import { createLogger } from "#/logger/logger";
 
 import { MailQueueProcessor } from "./mailQueue.consumer";
+
+vi.mock("@sentry/cloudflare", () => ({
+  captureException: vi.fn(),
+}));
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -38,6 +43,7 @@ describe("MailQueueProcessor.handleBatch", () => {
 
     expect(m.ack).toHaveBeenCalledTimes(1);
     expect(m.retry).not.toHaveBeenCalled();
+    expect(captureException).not.toHaveBeenCalled();
   });
 
   it("logs with the message requestId, reports, and retries failures", async () => {
@@ -57,6 +63,7 @@ describe("MailQueueProcessor.handleBatch", () => {
 
     expect(m.ack).not.toHaveBeenCalled();
     expect(m.retry).toHaveBeenCalledTimes(1);
+    expect(captureException).toHaveBeenCalledTimes(1);
     const entry = JSON.parse(warnSpy.mock.calls[0]?.[0] as string) as Record<
       string,
       unknown

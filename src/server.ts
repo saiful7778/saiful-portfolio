@@ -1,4 +1,6 @@
 import { paraglideMiddleware } from "#paraglide/server";
+import * as Sentry from "@sentry/cloudflare";
+import { wrapFetchWithSentry } from "@sentry/tanstackstart-react";
 import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 
 import { isRateLimited } from "#/lib/rate-limit";
@@ -8,6 +10,7 @@ import { getDb } from "./lib/db.server";
 import { env } from "./lib/env";
 import { log, queueLog } from "./lib/logger.server";
 import { runWithRequestId } from "./lib/request-context";
+import { sentryDataCollection } from "./lib/sentry-config";
 import { runWithWorkerEnv } from "./lib/worker-env";
 import { bindMailQueue } from "./mail";
 
@@ -80,4 +83,16 @@ const worker = {
   },
 } satisfies ExportedHandler<Env>;
 
-export default worker;
+wrapFetchWithSentry(
+  worker as unknown as Parameters<typeof wrapFetchWithSentry>[0]
+);
+
+export default Sentry.withSentry((workerEnv) => {
+  if (!workerEnv.SENTRY_DSN) return undefined;
+
+  return {
+    dsn: workerEnv.SENTRY_DSN,
+    tracesSampleRate: 0.1,
+    dataCollection: sentryDataCollection,
+  };
+}, worker);

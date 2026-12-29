@@ -1,3 +1,5 @@
+import * as Sentry from "@sentry/cloudflare";
+
 import type { DatabaseType } from "#/db/clients/drizzle-client";
 import { runWithOptionalRequestId } from "#/lib/request-context";
 import type { Logger } from "#/logger/logger";
@@ -123,6 +125,7 @@ export class MailQueueProcessor {
             messageId: message.id,
             error,
           });
+          Sentry.captureException(error);
           message.retry();
         }
       });
