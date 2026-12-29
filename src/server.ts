@@ -8,6 +8,7 @@ import { getDb } from "./lib/db.server";
 import { env } from "./lib/env";
 import { log, queueLog } from "./lib/logger.server";
 import { runWithRequestId } from "./lib/request-context";
+import { runWithWorkerEnv } from "./lib/worker-env";
 import { bindMailQueue } from "./mail";
 
 const serverEntry = createServerEntry({
@@ -31,46 +32,52 @@ const serverEntry = createServerEntry({
 
 const QUEUES = new Set(["mail-queue"]);
 
-export default {
-  fetch(request) {
+const worker = {
+  fetch(request, workerEnv) {
     const requestId = crypto.randomUUID();
     const startedAt = Date.now();
     const path = new URL(request.url).pathname;
 
-    return runWithRequestId(requestId, async () => {
-      try {
-        const response = await serverEntry.fetch(request);
-        log.info("request.completed", {
-          method: request.method,
-          path,
-          status: response.status,
-          durationMs: Date.now() - startedAt,
-        });
-        return response;
-      } catch (error) {
-        log.error("request.failed", {
-          method: request.method,
-          path,
-          durationMs: Date.now() - startedAt,
-          error,
-        });
-        throw error;
+    return runWithRequestId(requestId, () =>
+      runWithWorkerEnv(workerEnv, async () => {
+        try {
+          const response = await serverEntry.fetch(request);
+          log.info("request.completed", {
+            method: request.method,
+            path,
+            status: response.status,
+            durationMs: Date.now() - startedAt,
+          });
+          return response;
+        } catch (error) {
+          log.error("request.failed", {
+            method: request.method,
+            path,
+            durationMs: Date.now() - startedAt,
+            error,
+          });
+          throw error;
+        }
+      })
+    );
+  },
+  async queue(batch, workerEnv): Promise<void> {
+    await runWithWorkerEnv(workerEnv, async () => {
+      if (!QUEUES.has(batch.queue)) {
+        queueLog.warn("queue.unknown", { queue: batch.queue });
+        return;
       }
+
+      await bindMailQueue({
+        db: getDb(),
+        logger: queueLog,
+        mailTransportConfig: {
+          resendApiKey: env.RESEND_API_KEY,
+          resendBaseUrl: env.RESEND_BASE_URL,
+        },
+      }).handleBatch(batch);
     });
   },
-  async queue(batch): Promise<void> {
-    if (!QUEUES.has(batch.queue)) {
-      queueLog.warn("queue.unknown", { queue: batch.queue });
-      return;
-    }
-
-    await bindMailQueue({
-      db: getDb(),
-      logger: queueLog,
-      mailTransportConfig: {
-        resendApiKey: env.RESEND_API_KEY,
-        resendBaseUrl: env.RESEND_BASE_URL,
-      },
-    }).handleBatch(batch);
-  },
 } satisfies ExportedHandler<Env>;
+
+export default worker;
