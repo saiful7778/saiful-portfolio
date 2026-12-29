@@ -13,11 +13,16 @@ export default defineConfig((ctx) => {
           workersDev: true,
           observability: {
             enabled: true,
+            logs: { enabled: true, headSamplingRate: 1 },
+            traces: { enabled: true, headSamplingRate: 0.1 },
+            issues: { enabled: true },
           },
           domains: ["saifulislamrafi.com"],
           triggers: [
             triggers.queue({
               name: "mail-queue",
+              deadLetterQueue: "mail-queue-dlq",
+              maxRetries: 3,
             }),
           ],
           env: {
@@ -37,6 +42,7 @@ export default defineConfig((ctx) => {
             RESEND_EVENT_WEBHOOK_SECRET: bindings.secret(),
             BETTER_AUTH_SECRET: bindings.secret(),
             TURNSTILE_SECRET_KEY: bindings.secret(),
+            SENTRY_DSN: bindings.secret(),
             TRUSTED_ORIGINS: bindings.text("https://saifulislamrafi.com"),
             DOMAIN: bindings.text("saifulislamrafi.com"),
             DB: bindings.d1({
@@ -71,10 +77,15 @@ export default defineConfig((ctx) => {
           workersDev: true,
           observability: {
             enabled: true,
+            logs: { enabled: true, headSamplingRate: 1 },
+            traces: { enabled: true, headSamplingRate: 0.1 },
+            issues: { enabled: true },
           },
           triggers: [
             triggers.queue({
               name: "mail-queue",
+              deadLetterQueue: "mail-queue-dlq",
+              maxRetries: 3,
             }),
           ],
           env: {
@@ -94,6 +105,7 @@ export default defineConfig((ctx) => {
             RESEND_EVENT_WEBHOOK_SECRET: bindings.secret(),
             BETTER_AUTH_SECRET: bindings.secret(),
             TURNSTILE_SECRET_KEY: bindings.secret(),
+            SENTRY_DSN: bindings.secret(),
             TRUSTED_ORIGINS: bindings.text("http://localhost:3000"),
             DOMAIN: bindings.text("localhost"),
             DB: bindings.d1({

@@ -6,6 +6,9 @@
   "main": "src/server.ts",
   "observability": {
     "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 },
+    "issues": { "enabled": true },
   },
   "workers_dev": true,
   "upload_source_maps": true,
@@ -36,6 +39,8 @@
     "consumers": [
       {
         "queue": "mail-queue",
+        "dead_letter_queue": "mail-queue-dlq",
+        "max_retries": 3,
       },
     ],
   },
@@ -59,6 +64,7 @@
       "RESEND_EVENT_WEBHOOK_SECRET",
       "BETTER_AUTH_SECRET",
       "TURNSTILE_SECRET_KEY",
+      "SENTRY_DSN",
     ],
   },
   "env": {
