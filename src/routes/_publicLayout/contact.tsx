@@ -14,6 +14,7 @@ import {
   GITHUB_URL,
   INSTAGRAM_URL,
   LINKEDIN_URL,
+  LOCATION,
   PERSONAL_PHONE,
   WHATSAPP_URL,
   X_URL,
@@ -105,6 +106,12 @@ function ContactPage() {
                 >
                   {PERSONAL_PHONE}
                 </a>
+              </p>
+              <p>
+                <span className="text-muted-foreground">
+                  {msg.contact_location()}:{" "}
+                </span>
+                <span className="font-medium">{LOCATION}</span>
               </p>
             </div>
             <div className="mt-7 flex flex-wrap gap-3">

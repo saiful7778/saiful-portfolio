@@ -47,7 +47,12 @@ export const profilePageJsonLD = () =>
       jobTitle: msg.site_role(),
       image: new URL(profileImage, siteUrl).href,
       description: msg.site_description(),
-      address: { "@type": "PostalAddress", addressCountry: "BD" },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Lakshmipur",
+        addressRegion: "Chattogram",
+        addressCountry: "BD",
+      },
       knowsAbout: [
         ...new Set(
           TECH_STACKS.flatMap(({ items }) =>

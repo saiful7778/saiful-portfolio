@@ -12,6 +12,7 @@ import {
   GITHUB_URL,
   INSTAGRAM_URL,
   LINKEDIN_URL,
+  LOCATION,
   MEDIUM_URL,
   PAGES,
   PERSONAL_PHONE,
@@ -70,6 +71,7 @@ export function Footer() {
                 {PERSONAL_PHONE}
               </a>
             </li>
+            <li>{LOCATION}</li>
           </ul>
 
           <ul className="mt-6 flex items-center gap-2">

@@ -5,6 +5,7 @@ import {
   GITHUB_URL,
   INSTAGRAM_URL,
   LINKEDIN_URL,
+  LOCATION,
   PAGES,
   WHATSAPP_URL,
   X_URL,
@@ -38,6 +39,7 @@ const CONTACT_MD = [
   `- [X](${X_URL})`,
   `- [Instagram](${INSTAGRAM_URL})`,
   `- [WhatsApp](${WHATSAPP_URL})`,
+  `- Location: ${LOCATION}`,
 ].join("\n");
 
 export function llmsTxt(locale: AppLocale) {

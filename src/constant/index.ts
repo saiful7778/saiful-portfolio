@@ -20,7 +20,7 @@ export const MEDIUM_URL = `https://medium.com/${MEDIUM_USERNAME}`;
 export const PERSONAL_GMAIL = "saiful.islam.rafi.88@gmail.com";
 export const PERSONAL_PHONE = "+8801325977677";
 export const WHATSAPP_URL = "https://wa.me/8801325977677";
-export const LOCATION = "Dhaka, Bangladesh";
+export const LOCATION = "Lakshmipur, Chattogram, Bangladesh";
 
 export { PAGES } from "./pages";
 
