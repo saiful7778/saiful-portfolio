@@ -9,7 +9,6 @@ import type {
   QueueMailResult,
 } from "../mail.types";
 import { QueueMailService } from "../producer/mailQueue.producer";
-import type { IQueueMailService } from "../producer/mailQueue.producer";
 import {
   AccountLockedMail,
   ContactAlertMail,
@@ -45,53 +44,7 @@ type MailTemplateOptions<TProps> = Omit<
 > &
   Omit<TProps, "appName" | "supportMail">;
 
-export interface IMailService extends IQueueMailService {
-  sendWelcomeMail: (
-    options: MailTemplateOptions<WelcomeMailProps>
-  ) => Promise<QueueMailResult>;
-
-  sendEmailVerificationMail: (
-    options: MailTemplateOptions<EmailVerificationMailProps>
-  ) => Promise<QueueMailResult>;
-
-  sendPasswordResetMail: (
-    options: MailTemplateOptions<ResetPasswordMailProps>
-  ) => Promise<QueueMailResult>;
-
-  sendPasswordChangedMail: (
-    options: MailTemplateOptions<PasswordChangedMailProps>
-  ) => Promise<QueueMailResult>;
-
-  sendNewDeviceLoginMail: (
-    options: MailTemplateOptions<NewDeviceLoginMailProps>
-  ) => Promise<QueueMailResult>;
-
-  sendSuspiciousLoginMail: (
-    options: MailTemplateOptions<SuspiciousLoginMailProps>
-  ) => Promise<QueueMailResult>;
-
-  sendRoleChangedMail: (
-    options: MailTemplateOptions<RoleChangedMailProps>
-  ) => Promise<QueueMailResult>;
-
-  sendAccountLockedMail: (
-    options: MailTemplateOptions<AccountLockedMailProps>
-  ) => Promise<QueueMailResult>;
-
-  sendNotificationMail: (
-    options: MailTemplateOptions<NotificationMailProps>
-  ) => Promise<QueueMailResult>;
-
-  sendContactReceivedMail: (
-    options: MailTemplateOptions<ContactReceivedMailProps>
-  ) => Promise<QueueMailResult>;
-
-  sendContactAlertMail: (
-    options: MailTemplateOptions<ContactAlertMailProps>
-  ) => Promise<QueueMailResult>;
-}
-
-export class MailService extends QueueMailService implements IMailService {
+export class MailService extends QueueMailService {
   private readonly mailConfig: MailConfig;
 
   constructor(config: MailServiceConfig) {

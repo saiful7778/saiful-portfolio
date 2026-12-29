@@ -5,6 +5,8 @@ import { lowercaseUrl } from "#/lib/lowercase-url";
 import { isRateLimited } from "#/lib/rate-limit";
 import { withSecurityHeaders } from "#/lib/security-headers";
 
+import { getDb } from "./lib/db.server";
+import { env } from "./lib/env";
 import { queueLog } from "./lib/logger.server";
 import { bindMailQueue } from "./mail";
 
@@ -34,20 +36,25 @@ const serverEntry = createServerEntry({
   },
 });
 
+const MAIL_QUEUES = new Set(["MAIL_QUEUE"]);
+
 export default {
   fetch(request) {
     return serverEntry.fetch(request);
   },
-  async queue(batch, env): Promise<void> {
-    switch (batch.queue) {
-      case "mail-queue": {
-        await bindMailQueue(env).handleBatch(batch);
-        break;
-      }
-
-      default:
-        queueLog.warn({ queue: batch.queue }, "queue.unknown");
-        break;
+  async queue(batch): Promise<void> {
+    if (!MAIL_QUEUES.has(batch.queue)) {
+      queueLog.warn({ queue: batch.queue }, "queue.unknown");
+      return;
     }
+
+    await bindMailQueue({
+      db: getDb(),
+      logger: queueLog,
+      mailTransportConfig: {
+        resendApiKey: env.RESEND_API_KEY,
+        resendBaseUrl: env.RESEND_BASE_URL,
+      },
+    }).handleBatch(batch);
   },
 } satisfies ExportedHandler<Env>;

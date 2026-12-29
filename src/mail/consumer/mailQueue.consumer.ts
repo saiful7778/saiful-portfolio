@@ -6,14 +6,14 @@ import { isStatusAdvance, statusesAtOrAbove } from "../mailStatus";
 import { EmailService } from "../services/email.service";
 import type { IMailTransport } from "../transport/mailTransport.types";
 
-interface MailQueueMessageLike {
+export interface MailQueueMessageLike {
   id: string;
   body: unknown;
   ack: () => void;
   retry: () => void;
 }
 
-interface MailQueueBatchLike {
+export interface MailQueueBatchLike {
   queue: string;
   messages: ReadonlyArray<MailQueueMessageLike>;
 }

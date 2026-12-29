@@ -5,11 +5,18 @@ import { MailError } from "../mail.error";
 import type { IMailTransport, SendMailOption } from "./mailTransport.types";
 import { buildThreadHeaders } from "./threadHeaders";
 
+export interface ResendMailTransportConfig {
+  resendApiKey: string;
+  resendBaseUrl: string;
+}
+
 export class ResendMailTransport implements IMailTransport {
   private readonly resend: Resend;
 
-  constructor(resendApiKey: string, baseUrl?: string) {
-    this.resend = new Resend(resendApiKey, baseUrl ? { baseUrl } : undefined);
+  constructor(config: ResendMailTransportConfig) {
+    this.resend = new Resend(config.resendApiKey, {
+      baseUrl: config.resendBaseUrl,
+    });
   }
 
   public async send(options: SendMailOption): Promise<string> {

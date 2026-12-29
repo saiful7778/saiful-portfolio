@@ -1,5 +1,8 @@
 import type { IMailTransport } from "./mailTransport.types";
 import { ResendMailTransport } from "./resend.transport";
+import type { ResendMailTransportConfig } from "./resend.transport";
+
+export type MailTransportConfig = ResendMailTransportConfig;
 
 /**
  * Build the mail transport.
@@ -9,7 +12,7 @@ import { ResendMailTransport } from "./resend.transport";
  * them (the build and prerender have no secrets).
  */
 export function createMailTransport(
-  env: Pick<Env, "RESEND_API_KEY" | "RESEND_BASE_URL">
+  config: MailTransportConfig
 ): IMailTransport {
-  return new ResendMailTransport(env.RESEND_API_KEY, env.RESEND_BASE_URL);
+  return new ResendMailTransport(config);
 }
