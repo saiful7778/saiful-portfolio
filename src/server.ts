@@ -28,14 +28,14 @@ const serverEntry = createServerEntry({
   },
 });
 
-const MAIL_QUEUES = new Set(["MAIL_QUEUE"]);
+const QUEUES = new Set(["mail-queue"]);
 
 export default {
   fetch(request) {
     return serverEntry.fetch(request);
   },
   async queue(batch): Promise<void> {
-    if (!MAIL_QUEUES.has(batch.queue)) {
+    if (!QUEUES.has(batch.queue)) {
       queueLog.warn({ queue: batch.queue }, "queue.unknown");
       return;
     }
