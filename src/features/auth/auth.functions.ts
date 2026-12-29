@@ -5,7 +5,7 @@ import { z } from "zod";
 
 import { DEFAULT_AUTH_PATH, DEFAULT_UNAUTH_PATH } from "#/constant";
 import type { PermissionType } from "#/db/seed/permission.seed";
-import { db } from "#/lib/db.server";
+import { getDb } from "#/lib/db.server";
 import { authLog } from "#/lib/logger.server";
 
 import { getAuth } from "./auth.server";
@@ -52,7 +52,7 @@ async function getSessionContext() {
 
   const rolesPermissions = await getUserRolesAndPermission(
     authSession.user.id,
-    db
+    getDb()
   );
 
   return {
@@ -82,7 +82,7 @@ export const getSessions = createServerFn({ method: "GET" }).handler(
       throw redirect({ href: DEFAULT_UNAUTH_PATH, replace: true });
     }
 
-    return listUserSessions(db, context.user.id, context.session.token);
+    return listUserSessions(getDb(), context.user.id, context.session.token);
   }
 );
 
@@ -95,7 +95,11 @@ export const revokeUserSession = createServerFn({ method: "POST" })
       throw redirect({ href: DEFAULT_UNAUTH_PATH, replace: true });
     }
 
-    const session = await findUserSession(db, context.user.id, data.sessionId);
+    const session = await findUserSession(
+      getDb(),
+      context.user.id,
+      data.sessionId
+    );
 
     if (!session) {
       throw new Error("Session not found");
