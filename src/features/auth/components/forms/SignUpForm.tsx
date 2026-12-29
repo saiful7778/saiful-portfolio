@@ -47,7 +47,7 @@ export function SignUpForm({
     const toastId = "register_toast_message";
     const turnstileToken = turnstile.token;
 
-    if (!turnstileToken) return;
+    if (turnstile.enabled && !turnstileToken) return;
 
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
@@ -59,7 +59,9 @@ export function SignUpForm({
       timezone,
       locale: getLocale(),
       fetchOptions: {
-        headers: { "x-captcha-response": turnstileToken },
+        ...(turnstileToken
+          ? { headers: { "x-captcha-response": turnstileToken } }
+          : {}),
         onRequest: () => {
           toast.loading("Registering...", { id: toastId });
           setIsLoading(true);

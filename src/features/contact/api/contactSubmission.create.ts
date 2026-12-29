@@ -84,14 +84,16 @@ export function detectBot(
 /**
  * Verify a Turnstile token.
  *
- * Returns `undefined` when no secret is configured, meaning the check could not
- * run and the caller must decide how much to trust the submission.
+ * Returns `undefined` when disabled in development or when no secret is
+ * configured, meaning the check could not run and the caller must decide how
+ * much to trust the submission.
  */
 async function verifyTurnstile(
   token: string | undefined,
   secret: string | undefined,
   ip: string | undefined
 ): Promise<boolean | undefined> {
+  if (env.ENVIRONMENT === "development") return undefined;
   if (!secret) return undefined;
 
   if (!token) return false;
@@ -116,12 +118,7 @@ async function verifyTurnstile(
   return isTrustedTurnstileResult(
     result,
     CONTACT_TURNSTILE_ACTION,
-    new Set(
-      expectedTurnstileHostnames(
-        [env.VITE_SITE_URL],
-        env.ENVIRONMENT === "development"
-      )
-    )
+    new Set(expectedTurnstileHostnames([env.VITE_SITE_URL], false))
   );
 }
 

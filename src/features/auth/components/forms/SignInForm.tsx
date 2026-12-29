@@ -51,7 +51,7 @@ export function SignInForm({
     const toastId = "login_toast_message";
     const turnstileToken = turnstile.token;
 
-    if (!turnstileToken) return;
+    if (turnstile.enabled && !turnstileToken) return;
 
     await authClient.signIn.email(
       {
@@ -61,7 +61,9 @@ export function SignInForm({
         rememberMe: e.rememberMe,
       },
       {
-        headers: { "x-captcha-response": turnstileToken },
+        ...(turnstileToken
+          ? { headers: { "x-captcha-response": turnstileToken } }
+          : {}),
         onRequest: () => {
           toast.loading("Logging...", { id: toastId });
           setIsLoading(true);

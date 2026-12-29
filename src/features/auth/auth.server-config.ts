@@ -88,24 +88,21 @@ export interface AuthConfig {
 }
 
 export function createAuth(config: AuthConfig) {
-  const defaultPlugins: Array<BetterAuthPlugin> = [
-    captcha({
-      provider: "cloudflare-turnstile",
-      secretKey: config.turnstile.secretKey,
-      endpoints: ["/sign-up/email", "/sign-in/email"],
-      expectedAction: config.turnstile.action,
-      allowedHostnames: config.turnstile.allowedHostnames,
-    }),
-  ];
-
-  if (!config.isDev) {
-    defaultPlugins.push(
-      haveIBeenPwned({
-        customPasswordCompromisedMessage:
-          "This password is compromised, choose a stronger one",
-      })
-    );
-  }
+  const defaultPlugins: Array<BetterAuthPlugin> = config.isDev
+    ? []
+    : [
+        captcha({
+          provider: "cloudflare-turnstile",
+          secretKey: config.turnstile.secretKey,
+          endpoints: ["/sign-up/email", "/sign-in/email"],
+          expectedAction: config.turnstile.action,
+          allowedHostnames: config.turnstile.allowedHostnames,
+        }),
+        haveIBeenPwned({
+          customPasswordCompromisedMessage:
+            "This password is compromised, choose a stronger one",
+        }),
+      ];
 
   return betterAuth({
     baseURL: config.baseURL,

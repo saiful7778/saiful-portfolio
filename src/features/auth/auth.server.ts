@@ -6,6 +6,7 @@ import { authLog } from "#/lib/logger.server";
 import { getMail } from "#/lib/mail.server";
 import { expectedTurnstileHostnames } from "#/lib/turnstile";
 
+import { AUTH_TURNSTILE_ACTION } from "./auth.schema";
 import { createAuth } from "./auth.server-config";
 import type { AuthType } from "./auth.server-config";
 
@@ -28,7 +29,7 @@ export function getAuth(): AuthType {
     logger: authLog,
     turnstile: {
       secretKey: env.TURNSTILE_SECRET_KEY,
-      action: "auth",
+      action: AUTH_TURNSTILE_ACTION,
       allowedHostnames: expectedTurnstileHostnames([env.VITE_SITE_URL], isDev),
     },
     plugins: [tanstackStartCookies()],

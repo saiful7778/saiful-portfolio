@@ -23,6 +23,14 @@ const SCRIPT_URL =
 
 let scriptPromise: Promise<void> | undefined;
 
+/** Turnstile is skipped in development so local forms need no challenge. */
+export function isTurnstileEnabled(
+  siteKey: string | undefined,
+  environment: string
+): boolean {
+  return Boolean(siteKey) && environment !== "development";
+}
+
 /** Load the Turnstile script once per page; concurrent callers share it. */
 export function loadTurnstileScript(): Promise<void> {
   if (window.turnstile) return Promise.resolve();

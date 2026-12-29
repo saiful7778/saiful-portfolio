@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 import { env } from "#/lib/env";
 import { currentLocale } from "#/lib/i18n";
-import { loadTurnstileScript } from "#/lib/turnstile";
+import { isTurnstileEnabled, loadTurnstileScript } from "#/lib/turnstile";
 
 interface TurnstileWidgetProps {
   /** Turnstile action; siteverify must be configured with the same value. */
@@ -19,9 +19,10 @@ interface TurnstileWidgetProps {
 export function TurnstileWidget({ action, onToken }: TurnstileWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const siteKey = env.VITE_TURNSTILE_SITE_KEY;
+  const enabled = isTurnstileEnabled(siteKey, env.VITE_ENVIRONMENT);
 
   useEffect(() => {
-    if (!siteKey) return;
+    if (!enabled) return;
 
     let widgetId: string | undefined;
     let cancelled = false;
@@ -45,9 +46,9 @@ export function TurnstileWidget({ action, onToken }: TurnstileWidgetProps) {
       cancelled = true;
       if (widgetId) window.turnstile?.remove(widgetId);
     };
-  }, [siteKey, action, onToken]);
+  }, [enabled, siteKey, action, onToken]);
 
-  if (!siteKey) return null;
+  if (!enabled) return null;
 
   return <div ref={containerRef} />;
 }
