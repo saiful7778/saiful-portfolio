@@ -19,7 +19,7 @@ pnpm test         # vitest (jsdom unit tests + storybook browser tests)
 
 Verify with `pnpm typecheck && pnpm lint && pnpm check` before claiming work is done; add `pnpm build` when you touched routing, `vite.config.ts`, or `plugins/`.
 
-`pnpm generate-routes` is just an alias for `vite build` — there is no separate route-generation step to run.
+`pnpm generate:routes` is just an alias for `vite build` — there is no separate route-generation step to run.
 
 ## Testing
 

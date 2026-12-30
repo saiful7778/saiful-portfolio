@@ -13,9 +13,9 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "generate": "paraglide-js compile --project ./project.inlang --outdir ./paraglide",
+    "generate:i18n": "paraglide-js compile --project ./project.inlang --outdir ./paraglide",
     "check:i18n": "inlang check --project ./project.inlang",
-    "generate-routes": "vite build",
+    "generate:routes": "vite build",
     "build": "vite build",
     "preview": "pnpm run build && vite preview",
     "lint": "eslint",
