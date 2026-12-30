@@ -23,7 +23,7 @@
     "format": "prettier --write \"src/**/*.{ts,tsx}\" && eslint --fix",
     "check": "prettier --check \"src/**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "deploy:prod": "cf deploy",
+    "deploy:prod": "vite build --mode production && cf deploy --prebuilt --mode production",
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "cf d1 migrations apply 00000000-0000-4000-8000-000000000000 --local",
     "db:migrate:prod": "cf d1 migrations apply b54c1fd4-6f7f-494b-a9e2-42c62a6d1367 --mode production",
@@ -43,8 +43,7 @@
     "test:coverage": "vitest run --coverage",
     "email:dev": "email dev --dir=\"src/mail/templates/\" --port=8088",
     "docker:dev:up": "bash scripts/docker-compose-wrapper.sh -f ./infra/docker/docker-compose-dev.yml up -d",
-    "docker:dev:down": "bash scripts/docker-compose-wrapper.sh -f ./infra/docker/docker-compose-dev.yml down",
-    "deploy": "cf deploy"
+    "docker:dev:down": "bash scripts/docker-compose-wrapper.sh -f ./infra/docker/docker-compose-dev.yml down"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
