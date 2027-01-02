@@ -39,7 +39,9 @@ const config = defineConfig(() => {
         prerender: {
           enabled: true,
           crawlLinks: true,
-          filter: (page) => !page.path.startsWith("/dashboard"),
+          filter: (page) =>
+            !page.path.startsWith("/dashboard") &&
+            !page.path.startsWith("/assets/"),
         },
       }),
       viteReact(),
