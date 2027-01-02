@@ -39,7 +39,7 @@ export function BackToTop() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 8 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="fixed end-4 bottom-4 z-50 flex size-11 items-center justify-center rounded-full border bg-card/70 text-foreground shadow-sm backdrop-blur-md outline-none transition-colors hover:bg-brand hover:text-brand-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+          className="fixed inset-e-4 bottom-4 z-50 flex size-11 items-center justify-center rounded-full border bg-card/70 text-foreground shadow-sm backdrop-blur-md outline-none transition-colors hover:bg-brand hover:text-brand-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           <ArrowUp size={18} strokeWidth={1.75} />
         </m.button>
