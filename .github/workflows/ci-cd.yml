@@ -47,7 +47,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       # paraglide/ is generated and untracked; typecheck and tests import it.
-      - run: pnpm generate
+      - run: pnpm generate:i18n
 
       - run: pnpm typecheck
 
