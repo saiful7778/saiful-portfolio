@@ -82,7 +82,7 @@ export function Footer() {
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
                   aria-label={label}
-                  className="flex size-10 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="flex size-10 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <Icon className="size-4" />
                 </a>
@@ -94,7 +94,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Dev.to"
-                className="flex size-10 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="flex size-10 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <svg
                   fill="var(--muted-foreground)"
@@ -114,7 +114,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Medium"
-                className="flex size-10 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="flex size-10 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <svg
                   fill="var(--muted-foreground)"

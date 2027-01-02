@@ -16,7 +16,7 @@ export function ProjectCard({ project }: { project: ProjectItemType }) {
     <Link
       to="/works/$wordSlug"
       params={{ wordSlug: project.slug }}
-      className="group block h-full rounded-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="group block h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
     >
       <m.div className="h-full" whileHover={{ y: -4 }} transition={spring}>
         <Spotlight className="h-full rounded-2xl">

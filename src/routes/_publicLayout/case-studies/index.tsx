@@ -214,7 +214,7 @@ function CaseStudyRow({ item }: { item: CaseStudyItemType }) {
     <Link
       to="/case-studies/$slug"
       params={{ slug: item.slug }}
-      className="group grid gap-3 px-2 py-6 outline-none transition-colors hover:bg-card/70 focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:grid-cols-[1fr_auto] sm:gap-10"
+      className="group grid gap-3 px-2 py-6 outline-none transition-colors hover:bg-card/70 focus-visible:ring-2 focus-visible:ring-ring/50 sm:grid-cols-[1fr_auto] sm:gap-10"
     >
       <div>
         <div className="flex flex-wrap items-center gap-2">
@@ -254,7 +254,7 @@ function CaseStudyCard({ item }: { item: CaseStudyItemType }) {
       <Link
         to="/case-studies/$slug"
         params={{ slug: item.slug }}
-        className="group flex h-full flex-col rounded-xl border bg-card p-5 outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="group flex h-full flex-col rounded-xl border bg-card p-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         <div className="flex flex-wrap items-center gap-2">
           <p className="eyebrow">{item.category}</p>

@@ -534,7 +534,7 @@ function CaseStudiesPreview() {
             <Link
               to="/case-studies/$slug"
               params={{ slug: c.slug }}
-              className="group block h-full rounded-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="group block h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               <m.div
                 className="h-full"
@@ -624,7 +624,7 @@ function Help() {
               <Link
                 to="/services"
                 hash={s.id}
-                className="group block h-full rounded-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="group block h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <Card className="h-full gap-0 p-6 transition-colors duration-200 group-hover:border-foreground/40">
                   <m.span

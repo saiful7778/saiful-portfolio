@@ -69,7 +69,7 @@ function NavLink({
       aria-label={label}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative flex h-10 items-center overflow-hidden rounded-full px-3 outline-none transition-[gap,color] duration-300 ease-brand focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "relative flex h-10 items-center overflow-hidden rounded-full px-3 outline-none transition-[gap,color] duration-300 ease-brand focus-visible:ring-2 focus-visible:ring-ring/50",
         "text-muted-foreground hover:text-foreground aria-[current=page]:bg-foreground/10 aria-[current=page]:text-foreground aria-[current=page]:ring-1 aria-[current=page]:ring-border",
         pinned ? "gap-2" : "gap-0 [@media(hover:hover)]:group-hover/nav:gap-2"
       )}
@@ -108,7 +108,7 @@ function NavTrigger({
       aria-label={label}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative flex h-10 items-center overflow-hidden rounded-full px-3 outline-none transition-[gap,color] duration-300 ease-brand focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "relative flex h-10 items-center overflow-hidden rounded-full px-3 outline-none transition-[gap,color] duration-300 ease-brand focus-visible:ring-2 focus-visible:ring-ring/50",
         "text-muted-foreground hover:text-foreground aria-[current=page]:bg-foreground/10 aria-[current=page]:text-foreground aria-[current=page]:ring-1 aria-[current=page]:ring-border",
         // The primitive's trigger gives every item a filled hover/open state; this nav signals state with text colour + the ring instead.
         "group/navigation-menu-trigger hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-popup-open:hover:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent",
@@ -244,7 +244,7 @@ export function Navbar() {
           <DropdownMenu open={open} onOpenChange={setOpen}>
             <DropdownMenuTrigger
               aria-label={msg.nav_main_label()}
-              className="flex h-11 w-11 items-center justify-center rounded-full border bg-card/70 text-foreground shadow-sm backdrop-blur-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="flex h-11 w-11 items-center justify-center rounded-full border bg-card/70 text-foreground shadow-sm backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               {open ? (
                 <X size={18} strokeWidth={1.75} />
@@ -452,7 +452,7 @@ export function Navbar() {
           <Link
             to="/contact"
             aria-label={msg.nav_start()}
-            className="group flex h-13 items-center rounded-full border bg-primary p-1.5 text-sm font-medium text-primary-foreground shadow-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:ps-1.5 sm:pe-5 gap-1.5 sm:gap-2.5"
+            className="group flex h-13 items-center rounded-full border bg-primary p-1.5 text-sm font-medium text-primary-foreground shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:ps-1.5 sm:pe-5 gap-1.5 sm:gap-2.5"
           >
             <span className="inline-flex size-9 items-center justify-center rounded-full bg-background text-foreground sm:size-10">
               <Rocket size={17} strokeWidth={1.75} />
