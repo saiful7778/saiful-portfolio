@@ -5,9 +5,11 @@ import { bullets } from "#/constant/contents/md";
 import type { ProjectDetailsType } from "../project.schema";
 import { businessDataDashboard } from "./business-data-dashboard";
 import { expressDiFramework } from "./express-di-framework";
+import { jornaPharmacy } from "./jorna-pharmacy";
 
 export const PROJECTS: Array<ProjectDetailsType> = [
   businessDataDashboard,
+  jornaPharmacy,
   expressDiFramework,
 ];
 
@@ -85,6 +87,19 @@ export function projectsMd() {
       "",
       bullets(p.reflection),
       "",
+      ...(p.stagingUrl ? [`**Staging**: ${p.stagingUrl}`, ""] : []),
+      ...(p.sourceUrl ? [`**Source code**: ${p.sourceUrl}`, ""] : []),
+      ...(p.demoAccounts?.length
+        ? [
+            "**Demo login (staging)**",
+            "",
+            ...p.demoAccounts.map(
+              (account) =>
+                `- ${account.role}: ${account.email} / ${account.password}`
+            ),
+            "",
+          ]
+        : []),
       `**Not published**: ${p.notPublished}`,
       ""
     );

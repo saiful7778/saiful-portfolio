@@ -14,6 +14,18 @@ const decisionSchema = z.object({
   tradeoff: z.string().optional(),
 });
 
+const demoAccountSchema = z.object({
+  role: z.string(),
+  email: z.string(),
+  password: z.string(),
+});
+
+const galleryImageSchema = z.object({
+  src: z.string(),
+  alt: z.string(),
+  caption: z.string(),
+});
+
 export const projectKindSchema = z.enum([
   "client",
   "personal",
@@ -52,7 +64,10 @@ export const projectDetailsSchema = projectItemSchema.extend({
   reflection: z.array(z.string()),
   notPublished: z.string(),
   liveUrl: z.string().optional(),
+  stagingUrl: z.string().optional(),
   sourceUrl: z.string().optional(),
+  demoAccounts: z.array(demoAccountSchema).optional(),
+  gallery: z.array(galleryImageSchema).optional(),
   relatedCaseStudies: z.array(z.string()).optional(),
   features: z.array(z.string()).optional(),
   responsibilities: z.array(z.string()).optional(),
