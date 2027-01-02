@@ -2,7 +2,7 @@ import { useRef } from "react";
 
 import * as msg from "#paraglide/messages";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { ChipCloud } from "#/components/fx/chip-cloud";
 import { DotGrid } from "#/components/fx/dot-grid";
@@ -11,6 +11,11 @@ import { ArchitectureDiagram } from "#/components/graphics/architecture-diagram"
 import { LottieGraphic } from "#/components/lottie-graphic";
 import { Reveal, RiseGroup, RiseItem } from "#/components/motion/reveal";
 import { Card, CardContent } from "#/components/ui/card";
+import {
+  ScrollSpy,
+  ScrollSpyAnchor,
+  ScrollSpyLink,
+} from "#/components/ui/scroll-spy";
 import { Separator } from "#/components/ui/separator";
 import { TechBadge } from "#/components/ui/tech-badge";
 import { useDrawProgress } from "#/hooks/useDrawProgress";
@@ -95,6 +100,45 @@ function RouteComponent() {
   const listRef = useRef<HTMLOListElement>(null);
   const progress = useDrawProgress(listRef);
 
+  const hasTryIt =
+    Boolean(project.stagingUrl) ||
+    Boolean(project.sourceUrl) ||
+    (project.demoAccounts?.length ?? 0) > 0;
+  const toc = [
+    ...(hasTryIt ? [{ id: "try-it", label: msg.work_try_it() }] : []),
+    { id: "context", label: msg.case_context() },
+    { id: "problem", label: msg.case_problem() },
+    { id: "approach", label: msg.case_approach() },
+    { id: "decisions", label: msg.case_decisions() },
+    { id: "delivery", label: msg.case_delivery() },
+    { id: "changes", label: msg.case_changes() },
+    ...((project.features?.length ?? 0) > 0
+      ? [{ id: "features", label: msg.work_features() }]
+      : []),
+    ...((project.responsibilities?.length ?? 0) > 0
+      ? [{ id: "responsibilities", label: msg.work_responsibilities() }]
+      : []),
+    ...((project.architecture?.length ?? 0) > 0
+      ? [{ id: "architecture", label: msg.work_architecture() }]
+      : []),
+    ...((project.implementation?.length ?? 0) > 0
+      ? [{ id: "implementation", label: msg.work_implementation() }]
+      : []),
+    ...((project.challenges?.length ?? 0) > 0
+      ? [{ id: "challenges", label: msg.work_challenges() }]
+      : []),
+    { id: "related-case-studies", label: msg.work_related_case_studies() },
+    ...((project.outcome?.length ?? 0) > 0
+      ? [{ id: "outcome", label: msg.work_outcome() }]
+      : []),
+    ...((project.futureImprovements?.length ?? 0) > 0
+      ? [{ id: "future-improvements", label: msg.work_future() }]
+      : []),
+    ...((project.gallery?.length ?? 0) > 0
+      ? [{ id: "project-screenshots", label: msg.work_screenshots() }]
+      : []),
+  ];
+
   return (
     <article dir="ltr">
       <header className="wrap pb-10 pt-28 sm:pt-32 relative isolate">
@@ -143,8 +187,8 @@ function RouteComponent() {
         </Reveal>
       </div>
 
-      <div className="wrap grid gap-12 pb-20 lg:grid-cols-[17rem_1fr] lg:gap-16">
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+      <div className="wrap grid gap-10 pb-20 lg:grid-cols-[1fr_17rem]">
+        <div className="space-y-14 text-lg leading-relaxed">
           <Reveal>
             <Card>
               <CardContent>
@@ -184,11 +228,84 @@ function RouteComponent() {
               </CardContent>
             </Card>
           </Reveal>
-        </aside>
 
-        <div className="max-w-2xl space-y-14 text-[17px] leading-relaxed">
+          {(project.stagingUrl ||
+            project.sourceUrl ||
+            (project.demoAccounts && project.demoAccounts.length > 0)) && (
+            <Reveal>
+              <h2
+                id="try-it"
+                className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+              >
+                {msg.work_try_it()}
+              </h2>
+              <div className="space-y-5 rounded-2xl border p-5">
+                <div className="flex flex-wrap items-center gap-3">
+                  {project.stagingUrl && (
+                    <a
+                      href={project.stagingUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium text-brand transition-colors hover:bg-muted"
+                    >
+                      {msg.work_staging_site()}
+                      <ArrowUpRight className="size-3.5" aria-hidden />
+                    </a>
+                  )}
+                  {project.sourceUrl && (
+                    <a
+                      href={project.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium text-brand transition-colors hover:bg-muted"
+                    >
+                      {msg.work_source_code()}
+                      <ArrowUpRight className="size-3.5" aria-hidden />
+                    </a>
+                  )}
+                </div>
+                {project.demoAccounts && project.demoAccounts.length > 0 && (
+                  <div>
+                    <p className="eyebrow mb-2">{msg.work_demo_login()}</p>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-sm">
+                        <thead className="text-xs text-muted-foreground">
+                          <tr>
+                            <th className="py-1.5 pe-4 font-medium">
+                              {msg.work_demo_role()}
+                            </th>
+                            <th className="py-1.5 pe-4 font-medium">
+                              {msg.work_demo_email()}
+                            </th>
+                            <th className="py-1.5 font-medium">
+                              {msg.work_demo_password()}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="font-mono text-sm">
+                          {project.demoAccounts.map((account) => (
+                            <tr key={account.email} className="border-t">
+                              <td className="py-1.5 pe-4 font-sans text-muted-foreground">
+                                {account.role}
+                              </td>
+                              <td className="py-1.5 pe-4">{account.email}</td>
+                              <td className="py-1.5">{account.password}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </Reveal>
+          )}
+
           <Reveal>
-            <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+            <h2
+              id="context"
+              className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+            >
               {msg.case_context()}
             </h2>
             <p className="text-pretty text-muted-foreground">
@@ -197,7 +314,10 @@ function RouteComponent() {
           </Reveal>
 
           <Reveal>
-            <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+            <h2
+              id="problem"
+              className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+            >
               {msg.case_problem()}
             </h2>
             <p className="text-pretty text-muted-foreground">
@@ -206,7 +326,10 @@ function RouteComponent() {
           </Reveal>
 
           <Reveal>
-            <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+            <h2
+              id="approach"
+              className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+            >
               {msg.case_approach()}
             </h2>
             <ol ref={listRef} className="relative space-y-6 border-s ps-6.5">
@@ -231,7 +354,10 @@ function RouteComponent() {
 
           <section>
             <Reveal>
-              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+              <h2
+                id="decisions"
+                className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+              >
                 {msg.case_decisions()}
               </h2>
             </Reveal>
@@ -246,7 +372,7 @@ function RouteComponent() {
                       {d.body}
                     </p>
                     {d.tradeoff && (
-                      <p className="mt-3 text-pretty text-[15px]">
+                      <p className="mt-3 text-pretty text-sm">
                         <span className="font-medium text-brand">
                           {msg.case_tradeoff()}{" "}
                         </span>
@@ -262,7 +388,10 @@ function RouteComponent() {
           </section>
 
           <Reveal>
-            <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+            <h2
+              id="delivery"
+              className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+            >
               {msg.case_delivery()}
             </h2>
             <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
@@ -275,7 +404,10 @@ function RouteComponent() {
           </Reveal>
 
           <Reveal>
-            <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+            <h2
+              id="changes"
+              className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+            >
               {msg.case_changes()}
             </h2>
             <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
@@ -289,7 +421,10 @@ function RouteComponent() {
 
           {project.features && project.features.length > 0 && (
             <Reveal>
-              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+              <h2
+                id="features"
+                className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+              >
                 {msg.work_features()}
               </h2>
               <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
@@ -304,7 +439,10 @@ function RouteComponent() {
 
           {project.responsibilities && project.responsibilities.length > 0 && (
             <Reveal>
-              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+              <h2
+                id="responsibilities"
+                className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+              >
                 {msg.work_responsibilities()}
               </h2>
               <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
@@ -319,7 +457,10 @@ function RouteComponent() {
 
           {project.architecture && project.architecture.length > 0 && (
             <Reveal>
-              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+              <h2
+                id="architecture"
+                className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+              >
                 {msg.work_architecture()}
               </h2>
               <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
@@ -334,7 +475,10 @@ function RouteComponent() {
 
           {project.implementation && project.implementation.length > 0 && (
             <Reveal>
-              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+              <h2
+                id="implementation"
+                className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+              >
                 {msg.work_implementation()}
               </h2>
               <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
@@ -349,7 +493,10 @@ function RouteComponent() {
 
           {project.challenges && project.challenges.length > 0 && (
             <Reveal>
-              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+              <h2
+                id="challenges"
+                className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+              >
                 {msg.work_challenges()}
               </h2>
               <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
@@ -366,7 +513,10 @@ function RouteComponent() {
 
           {project.outcome && project.outcome.length > 0 && (
             <Reveal>
-              <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+              <h2
+                id="outcome"
+                className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+              >
                 {msg.work_outcome()}
               </h2>
               <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
@@ -382,7 +532,10 @@ function RouteComponent() {
           {project.futureImprovements &&
             project.futureImprovements.length > 0 && (
               <Reveal>
-                <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+                <h2
+                  id="future-improvements"
+                  className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+                >
                   {msg.work_future()}
                 </h2>
                 <ul className="list-disc space-y-3 pl-5 text-muted-foreground marker:text-border">
@@ -396,13 +549,90 @@ function RouteComponent() {
             )}
 
           <Reveal>
-            <div className="rounded-2xl border border-dashed p-5 text-[15px] text-muted-foreground">
+            <div className="rounded-2xl border border-dashed p-5 text-sm text-muted-foreground">
               <span className="eyebrow me-2">{msg.case_not_published()}</span>
               {project.notPublished}
             </div>
           </Reveal>
         </div>
+        <aside className="lg:sticky lg:top-20 lg:self-start">
+          <Reveal>
+            <Card>
+              <CardContent>
+                <p className="eyebrow mb-3">{msg.case_toc()}</p>
+                <ScrollSpy
+                  orientation="vertical"
+                  offset={100}
+                  threshold={0}
+                  defaultValue={toc[0]?.id}
+                  className="gap-0.5"
+                >
+                  {toc.map((item) => (
+                    <ScrollSpyAnchor key={item.id} value={item.id} />
+                  ))}
+                  {toc.map((item, index) => (
+                    <ScrollSpyLink
+                      key={item.id}
+                      value={item.id}
+                      className="flex items-baseline gap-2 rounded-md px-2.5 py-1.5 text-sm"
+                    >
+                      <span className="shrink-0 font-mono text-xs text-brand">
+                        {formatNumber(index + 1).padStart(2, formatNumber(0))}
+                      </span>
+                      <span>{item.label}</span>
+                    </ScrollSpyLink>
+                  ))}
+                </ScrollSpy>
+              </CardContent>
+            </Card>
+          </Reveal>
+        </aside>
       </div>
+
+      {project.gallery && project.gallery.length > 0 && (
+        <section
+          aria-labelledby="project-screenshots"
+          className="wrap border-t py-16"
+        >
+          <Reveal>
+            <h2
+              id="project-screenshots"
+              className="mb-6 scroll-mt-28 text-2xl font-semibold tracking-tight"
+            >
+              {msg.work_screenshots()}
+            </h2>
+          </Reveal>
+          <div className="grid gap-5 md:grid-cols-2">
+            {project.gallery.map((image, index) => (
+              <Reveal
+                key={image.src}
+                delay={(index % 2) * 80}
+                className={index === 0 ? "md:col-span-2" : undefined}
+              >
+                <figure className="overflow-hidden rounded-2xl border bg-muted/40">
+                  <a
+                    href={image.src}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                  >
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-auto w-full transition-transform duration-300 hover:scale-[1.01]"
+                    />
+                  </a>
+                  <figcaption className="border-t px-5 py-3 text-sm text-muted-foreground">
+                    {image.caption}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       <nav aria-label={msg.case_more_label()} className="border-t">
         <div className="wrap grid gap-px sm:grid-cols-2">
@@ -456,7 +686,10 @@ function RelatedCaseStudies({
 }) {
   return (
     <Reveal>
-      <h2 className="mb-4 text-2xl font-semibold tracking-tight">
+      <h2
+        id="related-case-studies"
+        className="mb-4 scroll-mt-28 text-2xl font-semibold tracking-tight"
+      >
         {msg.work_related_case_studies()}
       </h2>
       {cases.length === 0 ? (
