@@ -70,7 +70,7 @@ export function ConsoleDevPanel() {
               type="button"
               onClick={() => setLogFilter(f)}
               className={cn(
-                "rounded border px-2 py-0.5 text-[9px] tracking-widest uppercase transition-all hover:border-current",
+                "rounded border px-2 py-0.5 text-xs tracking-widest uppercase transition-all hover:border-current",
                 isActive &&
                   "border-neutral-600 bg-neutral-800 text-neutral-200",
                 !isActive &&
@@ -86,7 +86,7 @@ export function ConsoleDevPanel() {
         <button
           type="button"
           onClick={() => clearLogs()}
-          className="ml-auto text-[9px] tracking-widest text-neutral-700 transition-colors hover:text-red-400"
+          className="ml-auto text-xs tracking-widest text-neutral-700 transition-colors hover:text-red-400"
         >
           CLEAR
         </button>
@@ -95,7 +95,7 @@ export function ConsoleDevPanel() {
       {/* Log list */}
       <div className="flex flex-1 flex-col gap-2 overflow-y-auto px-2 py-1.5">
         {filteredLogs.length === 0 ? (
-          <p className="mt-10 text-center text-[10px] text-neutral-700">
+          <p className="mt-10 text-center text-xs text-neutral-700">
             no logs yet
           </p>
         ) : (
@@ -110,10 +110,10 @@ export function ConsoleDevPanel() {
                 log.type === "info" && "border-l-sky-400 text-sky-400"
               )}
             >
-              <span className="mt-px shrink-0 text-[9px] text-neutral-600">
+              <span className="mt-px shrink-0 text-xs text-neutral-600">
                 {log.time}
               </span>
-              <pre className="m-0 text-[10px] leading-relaxed break-all whitespace-pre-wrap">
+              <pre className="m-0 text-xs leading-relaxed break-all whitespace-pre-wrap">
                 {log.message}
               </pre>
             </div>

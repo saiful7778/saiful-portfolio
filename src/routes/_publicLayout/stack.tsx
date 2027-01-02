@@ -170,7 +170,7 @@ function StackPage() {
                   <h3 className="mt-4 text-lg font-semibold tracking-tight text-foreground">
                     {d.title}
                   </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground text-pretty">
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground text-pretty">
                     {d.body}
                   </p>
                 </CardContent>

@@ -326,7 +326,7 @@ function Hero() {
               animate={reduce ? undefined : { y: [0, -9, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
             >
-              <div className="portrait-mask relative aspect-4/5 overflow-hidden rounded-t-[999px] border border-b-0 bg-card">
+              <div className="portrait-mask relative aspect-4/5 overflow-hidden rounded-t-full border border-b-0 bg-card">
                 <img
                   src={profileImage}
                   alt={msg.common_avatar_alt({ name: msg.site_name() })}

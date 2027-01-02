@@ -35,10 +35,10 @@ export function DevPanelBody() {
       {/* Header */}
       <div className="border-b bg-neutral-950 px-3.5 pt-3 pb-0">
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-[10px] font-bold tracking-[0.16em] text-neutral-200">
+          <span className="text-xs font-bold tracking-[0.16em] text-neutral-200">
             ◈ DEV PANEL
           </span>
-          <span className="rounded border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[9px] tracking-widest text-emerald-400">
+          <span className="rounded border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-xs tracking-widest text-emerald-400">
             {currentEnv}
           </span>
         </div>
@@ -51,7 +51,7 @@ export function DevPanelBody() {
               type="button"
               onClick={() => addActiveTab(t.id)}
               className={cn(
-                "rounded-t px-3 py-1.5 text-[9px] font-bold tracking-widest uppercase transition-all",
+                "rounded-t px-3 py-1.5 text-xs font-bold tracking-widest uppercase transition-all",
                 activeTab === t.id
                   ? "bg-neutral-800 text-neutral-100"
                   : "text-neutral-600 hover:bg-neutral-900 hover:text-neutral-400"

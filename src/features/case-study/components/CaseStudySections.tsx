@@ -171,7 +171,7 @@ export function SectionBlock({ section }: { section: CaseStudySectionType }) {
                     </p>
                   )}
                   {d.tradeoff && (
-                    <p className="mt-3 text-[15px] text-muted-foreground">
+                    <p className="mt-3 text-sm text-muted-foreground">
                       <span className="font-medium text-brand">
                         Trade-off:{" "}
                       </span>

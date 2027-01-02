@@ -68,7 +68,7 @@ function ContactPage() {
             <h2 className="mt-3 text-xl font-semibold tracking-tight">
               {msg.contact_recruiters()}
             </h2>
-            <p className="mt-3 text-[15px] text-muted-foreground text-pretty">
+            <p className="mt-3 text-sm text-muted-foreground text-pretty">
               {msg.contact_recruiters_body()}
             </p>
             <div className="mt-5 space-y-2 text-sm">

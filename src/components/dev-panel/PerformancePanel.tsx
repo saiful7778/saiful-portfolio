@@ -113,14 +113,14 @@ export function PerformancePanel() {
           key={label}
           className="flex items-center justify-between rounded-md border border-neutral-800 bg-neutral-900/60 px-3 py-2"
         >
-          <span className="text-[10px] tracking-wide">{label}</span>
-          <span className="text-[11px] font-bold text-amber-400">{value}</span>
+          <span className="text-xs tracking-wide">{label}</span>
+          <span className="text-xs font-bold text-amber-400">{value}</span>
         </div>
       ))}
 
       <div className="rounded-md border border-neutral-800 bg-neutral-900/60 px-3 py-2">
-        <p className="mb-1.5 text-[9px] tracking-widest">USER AGENT</p>
-        <p className="text-[9px] leading-relaxed break-all">
+        <p className="mb-1.5 text-xs tracking-widest">USER AGENT</p>
+        <p className="text-xs leading-relaxed break-all">
           {navigator.userAgent}
         </p>
       </div>

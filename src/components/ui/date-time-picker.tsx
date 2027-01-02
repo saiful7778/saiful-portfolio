@@ -500,7 +500,7 @@ export function DateTimeDayButton({
         {bookingCount && bookingCount > 0 && (
           <span
             className={cn(
-              "inline-flex h-3 max-w-5 min-w-3 items-center justify-center truncate rounded-full px-0.5 text-[8px] leading-none font-bold",
+              "inline-flex h-3 max-w-5 min-w-3 items-center justify-center truncate rounded-full px-0.5 text-xs leading-none font-bold",
               props.modifiers.selected
                 ? "bg-primary-foreground text-primary"
                 : "bg-primary text-primary-foreground"

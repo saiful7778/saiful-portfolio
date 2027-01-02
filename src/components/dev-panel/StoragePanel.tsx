@@ -24,7 +24,7 @@ export function StoragePanel() {
   return (
     <div className="flex-1 space-y-1.5 overflow-y-auto p-3.5">
       {Object.keys(storage).length === 0 ? (
-        <p className="mt-10 text-center text-[10px] text-neutral-700">
+        <p className="mt-10 text-center text-xs text-neutral-700">
           localStorage is empty
         </p>
       ) : (
@@ -34,7 +34,7 @@ export function StoragePanel() {
             className="rounded-md border border-neutral-800 bg-neutral-900/60 px-3 py-2"
           >
             <div className="mb-1 flex items-start justify-between gap-2">
-              <span className="text-[9px] tracking-widest text-sky-400">
+              <span className="text-xs tracking-widest text-sky-400">
                 {key}
               </span>
               <button
@@ -47,13 +47,13 @@ export function StoragePanel() {
                     return n;
                   });
                 }}
-                className="text-[10px] leading-none text-neutral-700 transition-colors hover:text-red-400"
+                className="text-xs leading-none text-neutral-700 transition-colors hover:text-red-400"
                 title="Delete"
               >
                 ✕
               </button>
             </div>
-            <p className="max-h-14 overflow-hidden text-[10px] break-all text-neutral-400">
+            <p className="max-h-14 overflow-hidden text-xs break-all text-neutral-400">
               {value}
             </p>
           </div>

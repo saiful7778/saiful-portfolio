@@ -91,7 +91,7 @@ function PermissionMatrix({
                             variant={
                               p.level === "system" ? "default" : "outline"
                             }
-                            className="text-[10px] capitalize"
+                            className="text-xs capitalize"
                           >
                             {p.level}
                           </Badge>

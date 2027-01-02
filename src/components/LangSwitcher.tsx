@@ -30,7 +30,7 @@ export function LangSwitcher() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={localeMeta[current].label}
-        className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border bg-card/70 text-sm font-medium text-muted-foreground shadow-sm outline-none backdrop-blur-md transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:px-3.5"
+        className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border bg-card/70 text-sm font-medium text-muted-foreground shadow-sm outline-none backdrop-blur-md transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 sm:px-3.5"
       >
         <Languages size={16} strokeWidth={1.75} aria-hidden />
         <span className="hidden sm:inline">{localeMeta[current].label}</span>

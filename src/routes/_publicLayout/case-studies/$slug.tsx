@@ -218,7 +218,7 @@ function CaseStudyRoute() {
           </Reveal>
         </aside>
 
-        <div className="max-w-2xl space-y-14 text-[17px] leading-relaxed">
+        <div className="max-w-2xl space-y-14 text-lg leading-relaxed">
           <Reveal>
             <h2 className="mb-4 text-2xl font-semibold tracking-tight">
               {msg.case_study_tldr()}
