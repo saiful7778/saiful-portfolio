@@ -64,7 +64,7 @@
       "RESEND_EVENT_WEBHOOK_SECRET",
       "BETTER_AUTH_SECRET",
       "TURNSTILE_SECRET_KEY",
-      "SENTRY_DSN",
+      "VITE_SENTRY_DSN",
     ],
   },
   "env": {
@@ -125,6 +125,7 @@
           "RESEND_EVENT_WEBHOOK_SECRET",
           "BETTER_AUTH_SECRET",
           "TURNSTILE_SECRET_KEY",
+          "VITE_SENTRY_DSN",
         ],
       },
     },

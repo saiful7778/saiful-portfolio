@@ -88,10 +88,10 @@ wrapFetchWithSentry(
 );
 
 export default Sentry.withSentry((workerEnv) => {
-  if (!workerEnv.SENTRY_DSN) return undefined;
+  if (!workerEnv.VITE_SENTRY_DSN) return undefined;
 
   return {
-    dsn: workerEnv.SENTRY_DSN,
+    dsn: workerEnv.VITE_SENTRY_DSN,
     tracesSampleRate: 0.1,
     dataCollection: sentryDataCollection,
   };
